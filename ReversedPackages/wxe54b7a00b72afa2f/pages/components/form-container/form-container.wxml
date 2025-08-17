@@ -1,0 +1,28 @@
+<form bindsubmit="formSubmit" reportSubmit="true">
+    <button class="btn" data-type="click" formType="submit" hoverClass="none" plain="true">
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+        <slot></slot>
+    </button>
+</form>

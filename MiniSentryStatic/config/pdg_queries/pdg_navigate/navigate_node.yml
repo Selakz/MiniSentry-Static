@@ -1,0 +1,73 @@
+macro:
+  - API_NAMES
+
+main:
+  - qid: 1
+    name: Identifier
+    attr: name:API_NAMES
+    direction: PARENT
+
+  - qid: 2
+    name: MemberExpression
+    peek_parent: CallExpression
+    direction: BROTHER
+
+  - qid: 3
+    name: ObjectExpression
+    body: arguments
+    direction: CHILDREN
+
+  - qid: 4
+    name: Property
+    direction: CHILDREN
+
+  - qid: 5
+    subquery: url,success,fail,complete
+
+  - qid: 6
+
+subquery:
+  - sid: url
+    body:
+      - qid: 1
+        name: Identifier
+        attr: name:url
+        direction: BROTHER
+
+      - qid: 2
+        name: r_(Identifier|Literal)
+        body: value
+        call: URL_NODE
+
+  - sid: success
+    body:
+      - qid: 1
+        name: Identifier
+        attr: name:success
+        direction: BROTHER
+
+      - qid: 2
+        name: FunctionExpression
+        call: SUCCESS_NODE
+
+  - sid: fail
+    body:
+      - qid: 1
+        name: Identifier
+        attr: name:fail
+        direction: BROTHER
+
+      - qid: 2
+        name: FunctionExpression
+        call: FAIL_NODE
+
+  - sid: complete
+    body:
+      - qid: 1
+        name: Identifier
+        attr: name:complete
+        direction: BROTHER
+
+      - qid: 2
+        name: FunctionExpression
+        call: COMPLETE_NODE

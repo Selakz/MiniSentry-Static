@@ -1,0 +1,167 @@
+<fold-menu></fold-menu>
+<view class="tab-title-zhanwei">
+    <view class="tab-title">
+        <view bind:tap="changeOrderType" class="change-order">
+            <text>{{orderType==1?'预约订单':'商城订单'}}</text>
+            <image class="change-img" mode="" src="/images/order_change.png"></image>
+        </view>
+        <scroll-view wx:if="{{orderType==0}}">
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='all'?'active':''}}" data-fenlei="all" id="all">全部</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='nopay'?'active':''}}" data-fenlei="nopay" id="nopay">待付款</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='tuan'?'active':''}}" data-fenlei="tuan" id="tuan">待成团</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='hadpay'?'active':''}}" data-fenlei="hadpay" id="hadpay">待发货</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='ship'?'active':''}}" data-fenlei="ship" id="ship">待收货</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='refund'?'active':''}}" data-fenlei="refund" id="refund">退换货</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='finish'?'active':''}}" data-fenlei="finish" id="finish">已完成</text>
+            <text bindtap="chooseFenlei" class="{{orderfenlei=='closed'?'active':''}}" data-fenlei="closed" id="closed">已关闭</text>
+        </scroll-view>
+        <scroll-view wx:if="{{orderType==1}}">
+            <text bindtap="chooseFenlei" class="fl-name {{orderfenlei=='all'?'active':''}}" data-fenlei="all" style="width: 25%;">全部</text>
+            <text bindtap="chooseFenlei" class="fl-name {{orderfenlei=='nopay'?'active':''}}" data-fenlei="nopay" style="width: 25%;">待支付</text>
+            <text bindtap="chooseFenlei" class="fl-name {{orderfenlei=='hadpay'?'active':''}}" data-fenlei="hadpay" style="width: 25%;">预约中</text>
+            <text bindtap="chooseFenlei" class="fl-name {{orderfenlei=='finish'?'active':''}}" data-fenlei="finish" style="width: 25%;">已完成</text>
+        </scroll-view>
+    </view>
+</view>
+<view class="noorder" wx:if="{{orderList.length<=0}}">
+    <text>暂无相关订单</text>
+    <text class="tips">好东西手慢无</text>
+    <technical-support></technical-support>
+</view>
+<view class="order-list-wrap">
+    <view class="order-list">
+        <block wx:for="{{orderList}}" wx:for-item="order" wx:key="index">
+            <view class="order-item" wx:if="{{orderType==0}}">
+                <view class="good-info-wrap border-t">
+                    <view bindtap="orderDetail" class="good-box" data-orderid="{{order.tid}}">
+                        <view class="shop-name flex-wrap">
+                            <text class="flex-con">{{order.shopName}}</text>
+                            <text class="state" wx:if="{{order.feedback==0||order.statusNote=='已完成'||order.refundStatus==1}}">
+                {{order.statusNote}} </text>
+                            <text class="state" wx:if="{{order.feedback==1&&order.result!=1}}">已申请退款</text>
+                            <text class="state" wx:if="{{order.feedback==2&&order.result==2&&order.refundStatus!=1}}">退款成功</text>
+                            <text class="state" wx:if="{{order.feedback==1&&order.result==1}}">拒绝退款</text>
+                            <text class="state" wx:if="{{order.feedback==2&&order.result==3&&order.statusNote!='已完成'}}">待发货</text>
+                        </view>
+                        <view class="order-number">订单编号：{{order.tid}}</view>
+                        <view class="good-info">
+                            <view class="good-item flex-wrap">
+                                <image class="good-img" mode="aspectFill" src="{{order.goods[0].img}}"></image>
+                                <view class="good-name flex-con">
+                                    <text class="name">{{order.goods[0].title}}</text>
+                                    <text class="guige">{{order.goods[0].spec}}</text>
+                                </view>
+                                <view class="price-num">
+                                    <text>￥{{order.goods[0].price}}</text>
+                                    <text class="num">×{{order.goods[0].num}}</text>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="see-allgoods border-b" wx:if="{{order.goods.length>1}}">查看全部{{order.goods.length}}件商品</view>
+                        <view class="delivery-method flex-wrap">
+                            <view class="right-price flex-con"> 合计: <text class="price">￥{{order.total}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="opera-btn-box border-t">
+                        <text bindtap="cancelOrder" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==1}}">取消订单</text>
+                        <text bindtap="payorder" class="cus-btn red-btn" data-id="{{order.tid}}" wx:if="{{order.status==1}}">付款</text>
+                        <block wx:if="{{order.postType!=2}}">
+                            <text bindtap="remindSend" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==3}}">提醒卖家发货</text>
+                            <text bindtap="extendReceiving" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==4}}">延长收货</text>
+                        </block>
+                        <text bindtap="groupResult" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==2}}">拼团结果</text>
+                        <text bindtap="delOrder" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status>=6}}">删除订单</text>
+                        <block wx:if="{{order.postType==3}}">
+                            <text bindtap="seeWuliu" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==4}}">查看物流</text>
+                        </block>
+                        <text bindtap="confirmReceiving" class="cus-btn red-btn" data-id="{{order.tid}}" data-item="{{order}}" wx:if="{{order.status==4}}">确认收货</text>
+                        <text bindtap="goodEvalute" class="cus-btn red-btn" data-id="{{order.tid}}" wx:if="{{order.status==6&&order.iscomment==0}}">评价</text>
+                    </view>
+                </view>
+            </view>
+            <view bindtap="orderDetail" class="order-item" data-orderid="{{order.tid}}" wx:if="{{orderType==1}}">
+                <view class="good-info">
+                    <view class="good-item flex-wrap border-b" wx:for="{{order.goods}}" wx:for-item="good" wx:key="index">
+                        <image class="img-ele" mode="aspectFill" src="{{good.img}}"></image>
+                        <view class="good-intro flex-con">
+                            <view class="good-name">{{good.title}}</view>
+                            <view class="good-desc">{{good.spec}}</view>
+                            <view class="good-price">
+                                <view class="now-price">￥{{good.price}}</view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+                <view class="user-tip" wx:if="{{order.tips}}">{{order.tips}}</view>
+                <view class="opera-box" wx:if="{{order.status==1||order.status==3||order.status==6||order.status==7}}">
+                    <block wx:if="{{order.status==1}}">
+                        <view catchtap="cancelOrder" class="cus-btn gray" data-id="{{order.tid}}">取消订单</view>
+                        <view catchtap="orderPay" class="cus-btn" data-tid="{{order.tid}}">立即支付</view>
+                    </block>
+                    <view catchtap="makeCall" class="cus-btn" data-mobile="{{order.mobile}}" wx:if="{{order.status==3}}">客服电话</view>
+                    <view catchtap="delOrder" class="cus-btn gray" data-id="{{order.tid}}" wx:if="{{order.status==6||order.status==7}}">删除订单</view>
+                    <view catchtap="goodEvalute" class="cus-btn" data-id="{{order.tid}}" wx:if="{{order.status==6&&order.iscomment==0}}">评价</view>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>努力加载中...</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&orderList.length>0}}">没有更多数据了</view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>
+<view bindtap="hideModal" class="modal-mask" wx:if="{{isShowModal}}"></view>
+<view class="modal-content" wx:if="{{isShowModal}}">
+    <view class="wuliu-wrap" wx:if="{{modalType=='wuliu'}}">
+        <view class="title">物流详情 <view bindtap="copyNumber" class="company-num" data-number="{{logisticsInfo.result.number}}">{{logisticsInfo.company}}　{{logisticsInfo.result.number}} <image src="/images/icon_copy.png"></image>
+            </view>
+            <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="../../images/icon_close.png"></image>
+        </view>
+        <view class="logistics-detail">
+            <view class="logistics-list">
+                <view class="logistics-item" wx:for="{{logisticsInfo.result.list}}" wx:for-item="logistics" wx:key="index">
+                    <view class="state {{index==0?'state-new':''}}"> {{logistics.status}} <text>{{logistics.time}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="empty_tip" style="padding:60rpx 0;" wx:if="{{logisticsInfo.result.list<=0}}">
+                <image src="/images/empty_img.png"></image>
+                <text>暂无物流信息~</text>
+            </view>
+        </view>
+    </view>
+    <view class="applytk-wrap" wx:if="{{modalType=='tuikuan'}}">
+        <view class="title">退款申请 <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="../../images/icon_close.png"></image>
+        </view>
+        <view class="tk-input-row">
+            <text>退款金额</text>
+            <input bindinput="tkMoneyChange" class="cus-input" placeholder="请输入退款金额" type="digit" value="{{tkMoney}}"></input>
+        </view>
+        <view class="tk-input-row">
+            <text>退款原因</text>
+            <textarea autoHeight bindinput="tkReasonChange" class="cus-input" maxlength="50" placeholder="请输入您的退款原因哦~" value="{{tkReason}}"></textarea>
+        </view>
+        <view class="tk-input-row">
+            <text>联系方式</text>
+            <input bindinput="tkContactChange" class="cus-input" placeholder="请输入您的联系方式~" type="digit" value="{{tkContact}}"></input>
+        </view>
+        <view class="btn-box">
+            <text bindtap="submitTkapply" class="cus-btn red-btn">提交申请</text>
+        </view>
+    </view>
+</view>

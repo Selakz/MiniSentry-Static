@@ -1,0 +1,27 @@
+<view class="teams-wrap">
+    <view class="teams-fltitle">
+        <scroll-view scrollX class="{{teams.length<=4?'styleone':''}}" scrollIntoView="{{curFildId}}">
+            <view bindtap="toggleTeams" class="fl-name border-r {{team.id==curFlid?'active':''}}" data-teams="{{team}}" id="curFild{{team.id}}" wx:for="{{teams}}" wx:for-item="team" wx:key="index">{{team.name}}</view>
+        </scroll-view>
+    </view>
+    <view class="no-data" wx:if="{{teamsList.length<=0}}">
+        <image mode="aspectFit" src="/images/no-good.png"></image>
+        <text>暂无相关内容哦~</text>
+    </view>
+    <view class="teams-list" wx:if="{{teamsList.length>0}}">
+        <view bindtap="toTeamsDetail" class="teams-item flex-wrap" data-id="{{item.id}}" wx:for="{{teamsList}}" wx:key="index">
+            <image class="team-img" mode="aspectFill" src="{{item.cover}}"></image>
+            <view class="team-intro flex-con">
+                <view class="name">{{item.name}}</view>
+                <view class="position">{{item.label}}　从业{{item.year}}年</view>
+                <view class="desc">擅长：{{item.brief}}</view>
+            </view>
+            <view catchtap="makePhone" class="mobile-wrap" data-mobile="{{item.mobile}}">
+                <image mode="aspectFit" src="/images/icon_tel2.png"></image>
+                <text>电话</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

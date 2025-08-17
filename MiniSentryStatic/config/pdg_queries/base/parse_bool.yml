@@ -1,0 +1,9 @@
+main:
+  - qid: 1
+    name: UnaryExpression
+    attr: operator:!
+    direction: CHILDREN
+
+  - qid: 2
+    name: Literal
+    attr: raw:r_(0|1)

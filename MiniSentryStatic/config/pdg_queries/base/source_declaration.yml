@@ -1,0 +1,64 @@
+# 找到某个Identifier对应的最顶层的定义
+
+macro:
+  - SOURCE_NAME
+
+main:
+  - qid: 1
+    name: r_(Identifier|Literal)
+    loop: true
+    subquery: source,one_level_upper
+
+  - qid: 2
+    name: SOURCE_NAME
+    has_data_dep_parent: false
+
+subquery:
+  - sid: var_dec
+    body:
+      - qid: 1
+        name: Identifier
+        peek_parent: r_(VariableDeclarator|AssignmentExpression)
+        direction: BROTHER
+
+      - qid: 2
+        name: r_(Identifier|Literal)
+
+  - sid: func_param
+    body:
+      - qid: 1
+        body: params
+        name: Identifier
+
+  - sid: mem_exp
+    body:
+      - qid: 1
+        name: Identifier
+        direction: BROTHER
+
+      - qid: 2
+        name: MemberExpression
+        loop: true
+        direction: CHILDREN
+
+      - qid: 3
+        name: Identifier
+        body: object
+
+  - sid: source
+    body:
+      - qid: 1
+        has_data_dep_parent: false
+
+  - sid: one_level_upper
+    body:
+      - qid: 1
+        name: Identifier
+        has_data_dep_parent: true
+        direction: DATA_DEP_PARENT
+
+      - qid: 2
+        subquery: var_dec,func_param,mem_exp
+
+      - qid: 3
+

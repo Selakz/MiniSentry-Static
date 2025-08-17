@@ -1,0 +1,86 @@
+<view class="info-opera-wrap">
+    <view bindtap="chooseImage" class="info-item">
+        <view class="info-item-show flex-wrap">
+            <view class="left-label flex-con flex-wrap">
+                <text class="flex-con">头像</text>
+            </view>
+            <view class="right-enter">
+                <image class="avatar" mode="aspectFill" src="{{memberInfo.avatar}}" wx:if="{{memberInfo.avatar.length>0}}"></image>
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="info-opera-wrap">
+    <view class="info-item myprofile">
+        <button catchgetphonenumber="getPhoneNumber" openType="getPhoneNumber" wx:if="{{!mobile}}"></button>
+        <view class="info-item-show flex-wrap border-b">
+            <view class="left-label flex-con flex-wrap">
+                <text class="flex-con">手机号</text>
+            </view>
+            <view class="right-enter">
+                <text>{{!mobile?'点击绑定手机号':mobile}}</text>
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png" wx:if="{{!mobile}}"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="showModal" class="info-item" data-type="name">
+        <view class="info-item-show flex-wrap border-b">
+            <view class="left-label flex-con flex-wrap">
+                <text class="flex-con">昵称</text>
+            </view>
+            <view class="right-enter">
+                <text>{{memberInfo.nickname}}</text>
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="showModal" class="info-item" data-type="sex">
+        <view class="info-item-show flex-wrap">
+            <view class="left-label flex-con flex-wrap">
+                <text class="flex-con">性别</text>
+            </view>
+            <view class="right-enter">
+                <text>{{memberInfo.sex}}</text>
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="save-box border-t">
+    <view bindtap="confirmModify" class="save-btn">确认修改</view>
+</view>
+<view catchtap="hideModal" class="modal-mask fade_in" wx:if="{{isShowModal}}"></view>
+<view class="modal-content fade_in" wx:if="{{isShowModal}}">
+    <block wx:if="{{curEdittype=='name'}}">
+        <view class="title-name border-b">修改昵称<text catchtap="hideModal" class="close">×</text>
+        </view>
+        <view class="main-con">
+            <view class="name-input">
+                <input bindinput="nameChange" class="name" cursorSpacing="30" maxlength="16" placeholder="请输入新昵称" type="text" value="{{getName}}"></input>
+            </view>
+        </view>
+        <view class="btn-box">
+            <text catchtap="hideModal" class="btn cancel-btn">取消</text>
+            <text catchtap="confirmName" class="btn">确定</text>
+        </view>
+    </block>
+    <block wx:if="{{curEdittype=='sex'}}">
+        <view class="title-name border-b">选择性别<text catchtap="hideModal" class="close">×</text>
+        </view>
+        <view class="main-con">
+            <radio-group bindchange="sexChange" class="radio-group">
+                <label class="radio">
+                    <radio checked="{{getSex=='男'}}" value="男"></radio>男 </label>
+                <label class="radio">
+                    <radio checked="{{getSex=='女'}}" value="女"></radio>女 </label>
+            </radio-group>
+        </view>
+        <view class="btn-box">
+            <text catchtap="hideModal" class="btn cancel-btn">取消</text>
+            <text catchtap="confirmSex" class="btn">确定</text>
+        </view>
+    </block>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

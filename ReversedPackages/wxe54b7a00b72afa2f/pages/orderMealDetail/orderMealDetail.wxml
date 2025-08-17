@@ -1,0 +1,144 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}" sendMessage="{{sendMessage?sendMessage:''}}"></kefu-replytip>
+<view class="banner-wrap {{goodDetail.slide.length>0?'':'height0'}}">
+    <block wx:if="{{goodDetail.slide.length>0}}">
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item wx:for="{{goodDetail.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFill" src="{{item}}"></image>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap">
+            <view class="curIndex-show">{{curSlideIndex+1}}/{{goodDetail.slide.length}}</view>
+        </view>
+    </block>
+    <image class="cover" mode="widthFix" src="{{goodDetail.cover}}" wx:else></image>
+</view>
+<view class="good-infor">
+    <view class="price-box flex-wrap border-b">
+        <view class="flex-con">
+            <view class="price" wx:if="{{goodDetail.isDiscuss==1}}">
+                <text class="big">面议</text>
+            </view>
+            <view class="price" wx:else>
+                <text wx:if="{{goodDetail.couponMoney<=0}}">￥</text>
+                <text class="big">
+                    <block wx:if="{{goodDetail.maxPrice>0&&goodDetail.minPrice>0&&goodDetail.maxPrice!=goodDetail.minPrice}}">{{goodDetail.minPrice}}-{{goodDetail.maxPrice}} </block>
+                    <block wx:elif="{{goodDetail.couponMoney>0}}">劵后￥{{goodDetail.price-goodDetail.couponMoney}}</block>
+                    <block wx:else>{{goodDetail.price}} </block>
+                </text>
+                <text class="vip-tag" wx:if="{{goodDetail.isVipPrice==1&&goodDetail.isVip==1}}">{{goodDetail.vipLabel}}</text>
+                <block wx:if="{{goodDetail.isVipPrice!=1&&goodDetail.isVip==0&&goodDetail.showVipList==1}}">
+                    <text class="vip-tag">VIP</text>
+                    <text class="vip-price-show">￥{{vipPriceArr[0].price}}</text>
+                    <text class="vip-price-show" style="font-size:20rpx;">起</text>
+                </block>
+                <view wx:if="{{goodDetail.isVipPrice==1&&goodDetail.isVip==1}}">
+                    <text class="ori-price" wx:if="{{goodDetail.noVipPrice>0}}">非会员价 <text>￥<block wx:if="{{goodDetail.maxNoVipPrice>0&&goodDetail.minNoVipPrice>0&&goodDetail.maxNoVipPrice!=goodDetail.minNoVipPrice}}">{{goodDetail.minNoVipPrice}}-{{goodDetail.maxNoVipPrice}}</block>
+                            <block wx:else>{{goodDetail.noVipPrice}}</block>
+                        </text>
+                    </text>
+                </view>
+                <view wx:else>
+                    <text class="ori-price" wx:if="{{goodDetail.oriPrice>0&&goodDetail.isVip==0}}">原价 <text>￥<block wx:if="{{goodDetail.maxOriPrice>0&&goodDetail.minOriPrice>0&&goodDetail.maxOriPrice!=goodDetail.minOriPrice}}">{{goodDetail.minOriPrice}}-{{goodDetail.maxOriPrice}}</block>
+                            <block wx:else>{{goodDetail.oriPrice}}</block>
+                        </text>
+                    </text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="good-title">{{goodDetail.name}}</view>
+</view>
+<view class="good-infon" wx:if="{{goodDetail.showNumShow==1||goodDetail.soldShow==1||goodDetail.stockShow==1}}">
+    <view class="infon_img" wx:if="{{goodDetail.showNumShow==1}}">
+        <image mode="" src="/images/icon_fangwen.png"></image>
+        <text>访问 {{goodDetail.showNum}}</text>
+    </view>
+    <view class="infon_img" wx:if="{{goodDetail.soldShow==1}}">
+        <image mode="" src="/images/icon_xiangliang.png"></image>
+        <text>销量 {{goodDetail.sold}}</text>
+    </view>
+    <view class="infon_img" wx:if="{{goodDetail.stockShow==1}}">
+        <image mode="" src="/images/icon_kucun.png"></image>
+        <text>库存{{goodDetail.stock}}</text>
+    </view>
+</view>
+<view class="detail-wrap" wx:if="{{goodDetail.detail!=''}}">
+    <view class="title">
+        <text>商品详情</text>
+    </view>
+    <view class="wxParse">
+        <mp-html lazyLoad scrollTable selectable content="{{goodDetail.detail}}"></mp-html>
+    </view>
+</view>
+<view class="bottom-zhanwei">
+    <view class="bottom-opreation flex-wrap border-t">
+        <view bindtap="backIndex" class="btn">
+            <view class="icon">
+                <image mode="aspectFit" src="/images/icon_home1.png"></image>
+            </view>
+            <text>首页</text>
+        </view>
+        <view class="btn">
+            <view class="icon">
+                <image mode="aspectFit" src="/images/icon_kf1.png"></image>
+            </view>
+            <text>客服</text>
+            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" sendMessage="{{sendMessage?sendMessage:''}}"></kefu-info>
+        </view>
+        <view class="btn">
+            <view class="icon">
+                <image mode="aspectFit" src="/images/icon_share1.png"></image>
+            </view>
+            <text>分享</text>
+            <button openType="share"></button>
+        </view>
+        <view bindtap="nextStep" class="buy-btn cart-btn flex-con" data-type="addcart"> 加入购物车 </view>
+        <view bindtap="nextStep" class="buy-btn flex-con" data-type="buy"> 立即购买 </view>
+    </view>
+</view>
+<view bindtap="hideModal" class="modal-mask {{isShowModal?'show':''}}"></view>
+<view class="buy-modal  {{isShowModal?'show':''}}">
+    <view class="good-info-choose border-b">
+        <view class="good-pic-name">
+            <image bindtap="singlePeiviewImg" class="good-pic" data-curimg="{{curImgformat.img?curImgformat.img:goodDetail.cover}}" data-imgs="{{curImgformat.img?curImgformat.img:goodDetail.cover}}" mode="aspectFill" src="{{curImgformat.img?curImgformat.img:goodDetail.cover}}"></image>
+            <view class="name-info">
+                <text class="name">{{goodDetail.name}}</text>
+                <text class="price">￥<block wx:if="{{chooseGuige.price}}">{{chooseGuige.price}}</block>
+                    <block wx:elif="{{goodDetail.maxPrice>0&&goodDetail.minPrice>0&&goodDetail.seckill!=1}}">{{goodDetail.minPrice}}-{{goodDetail.maxPrice}}</block>
+                    <block wx:else>{{goodDetail.price}}</block>　<text class="ori-price" wx:if="{{chooseGuige.oriPrice>0}}">原价: ￥{{chooseGuige.oriPrice}}</text>
+                </text>
+            </view>
+            <image bindtap="hideModal" class="close-btn" mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <scroll-view scrollY class="format-wrap" style="padding:10rpx 0;max-height:560rpx;" wx:if="{{goodDetail.formatList.length>0}}">
+            <view class="guige-info" wx:for="{{goodDetail.formatList}}" wx:key="index">
+                <view class="guige-item">
+                    <text class="guige-name">{{item.name}}</text>
+                    <view class="guige-detail">
+                        <text catchtap="chooseGuige" class="{{format.checked?'active':''}}" data-findex="{{format.fIndex}}" data-index="{{index}}" wx:for="{{item.value}}" wx:for-item="format" wx:key="index">{{format.name}}</text>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view class="buy-number flex-wrap border-t">
+            <view class="remain-number flex-con">
+                <text>购买数量:</text>
+                <text class="remain">剩余{{chooseGuige.stock}}件</text>
+            </view>
+            <view class="change-num">
+                <text catchtap="goodChange" class="minus {{goodDetail.cartNum<=1?'disabled':''}}" data-type="sub">-</text>
+                <input bindinput="numChange" class="number" type="number" value="{{goodDetail.cartNum}}"></input>
+                <text catchtap="goodChange" class="add {{goodDetail.cartNum>=chooseGuige.stock?'disabled':''}}" data-type="add">+</text>
+            </view>
+        </view>
+    </view>
+    <view class="btn-area">
+        <view bindtap="confirmAddcart" class="btn confirm-addcart" data-gid="{{goodDetail.id}}" wx:if="{{modalOperaType=='addcart'}}">加入购物车</view>
+        <view bindtap="submitOrder" class="btn next-step" wx:if="{{modalOperaType=='buy'}}">立即购买</view>
+    </view>
+</view>
+<view bindtap="toCart" class="cart-enter">
+    <image mode="aspetcFit" src="/images/icon_cart_white.png"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

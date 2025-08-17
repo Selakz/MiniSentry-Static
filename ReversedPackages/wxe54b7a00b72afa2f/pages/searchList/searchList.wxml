@@ -1,0 +1,2 @@
+<nav-bar pageName="{{title}}"></nav-bar>
+<search-list isBottom="{{isReachbottom}}" isRefresh="{{isRefresh}}" queryData="{{queryData}}" wx:if="{{showComponent}}"></search-list>

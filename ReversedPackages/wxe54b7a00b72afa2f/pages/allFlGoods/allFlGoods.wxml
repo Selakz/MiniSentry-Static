@@ -1,0 +1,40 @@
+<view class="flgoods-wrap" id="bottomOpera" wx:if="{{goodsFlList.length>0}}">
+	<scroll-view class="left-scroll-view border-r" scrollIntoView="{{flintoView}}" scrollWithAnimation="true" scrollY="{{true}}">
+		<view class="left-good-fl">
+			<view bindtap="toggleGoodfl" class="good-flname {{curGoodFl==goodfl.id?'active':''}}" data-id="{{goodfl.id}}" data-onefl="{{goodfl}}" id="leftfl{{goodfl.id}}" style="color:{{curGoodFl==goodfl.id?navColor:'#333'}}" wx:for="{{goodsFlList}}" wx:for-item="goodfl" wx:key="index"> {{goodfl.name}} </view>
+		</view>
+	</scroll-view>
+	<scroll-view class="right-scroll-view" scrollY="{{true}}">
+		<view class="right-good-list">
+			<block wx:if="{{isShowall}}" wx:for="{{goodsFlList}}" wx:for-item="goodfl" wx:key="index">
+				<view class="good-list-item" data-id="{{goodfl.id}}" id="goodfl{{goodfl.id}}" wx:if="{{goodfl.subordinate.length>0}}">
+					<image class="fl-img" src="{{goodfl.logo}}" wx:if="{{goodfl.logo!=''}}"></image>
+					<view class="flname-title">
+						<text>{{goodfl.name}}</text>
+					</view>
+					<view class="second-goodfl">
+						<view bindtap="flGoods" class="second-item" data-oneid="{{goodfl.id}}" data-secondid="{{secondfl.id}}" data-title="{{secondfl.name}}" wx:for="{{goodfl.subordinate}}" wx:for-item="secondfl" wx:key="index">
+							<image src="{{secondfl.logo}}"></image>
+							<text>{{secondfl.name}}</text>
+						</view>
+					</view>
+				</view>
+			</block>
+			<view class="good-list-item" data-id="{{curGooddata.id}}" id="goodfl{{curGooddata.id}}" wx:if="{{!isShowall}}">
+				<image class="fl-img" src="{{curGooddata.logo}}" wx:if="{{curGooddata.logo!=''}}"></image>
+				<view class="flname-title">
+					<text>{{curGooddata.name}}</text>
+				</view>
+				<view class="second-goodfl">
+					<view bindtap="flGoods" class="second-item" data-oneid="{{curGooddata.id}}" data-secondid="{{secondfl.id}}" data-title="{{secondfl.name}}" wx:for="{{curGooddata.subordinate}}" wx:for-item="secondfl" wx:key="index">
+						<image src="{{secondfl.logo}}"></image>
+						<text>{{secondfl.name}}</text>
+					</view>
+				</view>
+			</view>
+		</view>
+	</scroll-view>
+</view>
+<view bindtap="backsy" class="cart-enter" style="background-color:{{navColor?navColor:'#ff8132'}};bottom:120rpx;padding:16rpx;">
+	<image mode="aspectFit" src="/images/icon_backIndex.png"></image>
+</view>

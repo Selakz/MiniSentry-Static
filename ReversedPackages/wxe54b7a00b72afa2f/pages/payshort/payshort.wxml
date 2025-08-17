@@ -1,0 +1,62 @@
+<fold-menu></fold-menu>
+<view class="collection-wrap">
+    <view class="logo-info flex-wrap border-b">
+        <image class="logo" src="{{shopLogo}}" wx:if="{{shopLogo.length>0}}"></image>
+        <view class="name-wrap flex-con">
+            <text class="name">{{shopName}}</text>
+        </view>
+        <view bindtap="payCodePage" class="collection-code">
+            <image class="aspectFit" src="/images/collection-code.png"></image>
+            <text>收款码</text>
+        </view>
+    </view>
+    <view class="monetary">
+        <view class="input-item flex-wrap">
+            <view class="label-name">消费总金额(元)</view>
+            <view class="flex-con">
+                <input bindinput="moneyChange" class="money {{bigFontsize?'big-fontsize':''}}" data-type="money" focus="true" placeholder="询问服务员后输入" placeholderStyle="color:#999;font-size:30rpx;" type="digit" value="{{moneyVal}}"></input>
+            </view>
+        </view>
+        <view bindtap="toggleNoyh" class="no-preferential-money" wx:if="{{fullAmount>0&&reducedAmount>0}}">
+            <image mode="aspectFit" src="/images/icon_show.png" wx:if="{{!isNoyhmoney}}"></image>
+            <image mode="aspectFit" src="/images/icon_hide.png" wx:if="{{isNoyhmoney}}"></image>
+            <text>输入不参与优惠金额</text>
+        </view>
+        <view class="input-item flex-wrap" wx:if="{{fullAmount>0&&reducedAmount>0&&isNoyhmoney}}">
+            <view class="label-name">不参与优惠金额(元)</view>
+            <view class="flex-con">
+                <input bindinput="noyhmoneyChange" class="noyh-money" data-type="noyhmoney" placeholder="询问服务员后输入" placeholderStyle="color:#999;font-size:30rpx;" type="digit" value="{{noyhmoneyVal}}"></input>
+            </view>
+        </view>
+    </view>
+    <view class="full-minus flex-wrap" wx:if="{{fullAmount>0&&reducedAmount>0}}">
+        <view class="flex-con">每满{{fullAmount}}元减{{reducedAmount}}元</view>
+        <view class="minus-money">
+            <block wx:if="{{minusMoney>0}}">-￥{{minusMoney}}</block>
+        </view>
+    </view>
+    <view class="highAmount-tip" wx:if="{{fullAmount>0&&reducedAmount>0&&highAmount>0}}">最高优惠金额￥{{highAmount}}元</view>
+    <view class="remain-pay flex-wrap" wx:if="{{balance>0}}">
+        <view class="flex-con">余额抵扣<view class="avail-amount">(可抵扣 <text>{{balance}}</text> 元)</view>
+        </view>
+        <switch checked bindchange="payWayChange"></switch>
+    </view>
+    <button bindtap="orderPay" class="pay-btn" disabled="{{isDisable}}" type="primary">立即支付<block wx:if="{{payMoney>0}}">：￥{{payMoney}}</block>
+    </button>
+</view>
+<view class="pay-safe">
+    <view class="safe-item">
+        <image src="/images/icon_kjzf.png"></image>
+        <text>快捷支付</text>
+    </view>
+    <view class="safe-item">
+        <image src="/images/icon_aqjy.png"></image>
+        <text>安全交易</text>
+    </view>
+    <view class="safe-item">
+        <image src="/images/icon_jxyh.png"></image>
+        <text>尽享优惠</text>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

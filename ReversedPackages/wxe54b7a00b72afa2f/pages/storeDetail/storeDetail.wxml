@@ -1,0 +1,41 @@
+<fold-menu></fold-menu>
+<view class="shop-detail">
+    <image class="shop-cover" mode="aspectFill" src="{{detailInfo.cover}}"></image>
+    <view class="intro-info">
+        <view class="shop-name">{{detailInfo.name}}</view>
+        <view catchtap="seemap" class="info-item flex-wrap border-b" data-address="{{detailInfo.addr}}" data-latitude="{{detailInfo.lat}}" data-longitude="{{detailInfo.lng}}" data-name="{{detailInfo.name}}">
+            <view class="label-box">
+                <image mode="aspectFit" src="/images/storeicon/icon_md_address.png"></image>
+                <text>地　　址</text>
+            </view>
+            <text class="flex-con">{{detailInfo.addr}}</text>
+            <image class="right-jiantou" mode="aspectFit" src="/images/storeicon/img_right_jiantou.png"></image>
+        </view>
+        <view catchtap="contactTa" class="info-item flex-wrap border-b" data-tel="{{detailInfo.mobile}}">
+            <view class="label-box">
+                <image mode="aspectFit" src="/images/storeicon/icon_md_dianhua.png"></image>
+                <text>电　　话</text>
+            </view>
+            <text class="flex-con">{{detailInfo.mobile}}</text>
+            <image class="right-jiantou" mode="aspectFit" src="/images/storeicon/img_right_jiantou.png"></image>
+        </view>
+        <view class="info-item flex-wrap border-b">
+            <view class="label-box">
+                <image mode="aspectFit" src="/images/storeicon/icon_md_time.png"></image>
+                <text>营业时间</text>
+            </view>
+            <text class="flex-con">{{detailInfo.openTime}}-{{detailInfo.closeTime}}</text>
+        </view>
+        <view class="info-item">
+            <view class="brief-title">店铺简介</view>
+            <view class="shop-brief">
+                <view class="wxParse">
+                    <mp-html lazyLoad scrollTable selectable content="{{detailInfo.detail}}"></mp-html>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<technical-support></technical-support>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

@@ -1,0 +1,39 @@
+<view class="expert-info">
+    <image class="info_bg" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/yy_ditu.png"></image>
+    <view class="info-con">
+        <image class="avatar" mode="aspectFit" src="{{teamsDetail.cover}}"></image>
+        <view class="name">{{teamsDetail.name}}</view>
+        <view class="desc">从业{{teamsDetail.year}}年</view>
+        <view class="label">{{teamsDetail.label}}</view>
+        <text class="desc" style="margin-top:20rpx;">擅长：{{teamsDetail.brief}}</text>
+        <view class="mobile">咨询电话：{{teamsDetail.mobile?teamsDetail.mobile:'无'}}</view>
+        <view bindtap="makePhone" class="mobile-icon" data-mobile="{{teamsDetail.mobile}}">
+            <image mode="aspectFit" src="/images/icon_tel_white.png"></image>
+        </view>
+    </view>
+</view>
+<view class="intro-part" wx:if="{{teamsDetail.detail!=''}}">
+    <view class="intro-detail">
+        <view class="wxParse">
+            <mp-html lazyLoad scrollTable selectable content="{{teamsDetail.detail}}"></mp-html>
+        </view>
+    </view>
+</view>
+<view class="intro-part" style="margin-top:16rpx;" wx:if="{{teamsDetail.goods.length>0}}">
+    <view class="label-title border-b">服务项目</view>
+    <view class="goods-list">
+        <view bindtap="toGoodsDetail" class="good-item flex-wrap border-b" data-id="{{good.gid}}" wx:for="{{teamsDetail.goods}}" wx:for-item="good" wx:key="index">
+            <image class="img-ele" mode="aspectFill" src="{{good.img}}"></image>
+            <view class="good-intro flex-con">
+                <view class="good-name">{{good.name}}</view>
+                <view class="good-desc">{{good.brief}}</view>
+                <view class="good-price">
+                    <view class="now-price">￥{{good.price}}</view>
+                    <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

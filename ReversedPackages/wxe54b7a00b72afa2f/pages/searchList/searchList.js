@@ -1,0 +1,1 @@
+getApp();Page({data:{title:"商品搜索"},onLoad:function(t){t&&this.setData({queryData:t}),t&&t.title&&this.setData({title:t.title}),this.setData({showComponent:!0})},onShow:function(){},onPullDownRefresh:function(){this.setData({isRefresh:!this.data.isRefresh})},onReachBottom:function(){this.setData({isReachbottom:!this.data.isReachbottom})}});

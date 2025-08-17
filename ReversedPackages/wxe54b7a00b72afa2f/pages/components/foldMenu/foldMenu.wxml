@@ -1,0 +1,28 @@
+<block wx:if="{{isIndex==0&&menuAllShow==1||isIndex==1&&suspensionMenu.length>0}}">
+    <view bindtap="_moremenu_toggleMenu" bindtouchend="_touchend" bindtouchstart="_touchstart" catchtouchmove="_touchmove" class="addmenu {{isShowmenu?'is-active':''}} {{btnImg&&!isShowmenu?'img':''}}" style="left:{{left}}px;top:{{top}}px;background-color:{{btnImg&&!isShowmenu?'rgba(0,0,0,0)':navColor}};">
+        <image class="btnImg" src="{{btnImg}}" wx:if="{{btnImg&&!isShowmenu}}"></image>
+        <view class="line-box" wx:if="{{btnImg&&isShowmenu||!btnImg}}">
+            <text class="line"></text>
+            <text class="line"></text>
+            <text class="line"></text>
+        </view>
+    </view>
+    <view bindtap="_moremenu_toggleMenu" catchtouchstart="_catchtouchstart" class="more-menu-mask fade_in" wx:if="{{isShowmenu}}"></view>
+    <view class="more-menu {{isShowmenu?'show':''}}">
+        <scroll-view>
+            <view bindtap="_moremenu_menuOpera" class="menu-item border-b" data-type="index" wx:if="{{!isIndex}}">
+                <image class="fade_in" mode="aspectFit" src="/images/icon_sy.png"></image>
+                <text>返回首页</text>
+            </view>
+            <view bindtap="_moremenu_menuOpera" class="menu-item border-b" data-mobile="{{mobile}}" data-type="{{menu.type}}" data-url="{{menu.link}}" wx:for="{{suspensionMenu}}" wx:for-item="menu" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{menu.type=='101'}}"></kefu-info>
+                <navigator appId="{{menu.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{menu.type=='106'}}"></navigator>
+                <image class="fade_in" mode="aspectFit" src="{{menu.imgsrc}}"></image>
+                <text>{{menu.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+</block>
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

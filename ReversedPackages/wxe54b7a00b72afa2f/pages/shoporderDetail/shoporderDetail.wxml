@@ -1,0 +1,240 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<view class="order-detail-wrap">
+    <view class="order-state shadow">
+        <text class="state-txt" wx:if="{{orderdetail.feedback==0||orderdetail.statusNote=='已完成'||orderdetail.refundStatus==1}}">{{orderdetail.statusNote}}</text>
+        <text class="state-txt" wx:if="{{order.feedback==2&&order.result==3&&order.statusNote!='已完成'}}">待发货</text>
+        <text class="state-txt" wx:if="{{orderdetail.feedback==1&&orderdetail.result!=1}}">已申请退款</text>
+        <text class="state-txt" wx:if="{{orderdetail.feedback==2&&orderdetail.result==2&&orderdetail.refundStatus!=1}}">退款成功</text>
+        <text class="state-txt" wx:if="{{orderdetail.feedback==1&&orderdetail.result==1}}">拒绝退款</text>
+        <text class="tip-txt" wx:if="{{orderdetail.feedback==0||orderdetail.result==3}}">{{orderdetail.statusDesc}}</text>
+        <text class="tip-txt" wx:if="{{orderdetail.feedback==1&&orderdetail.result!=1}}">您已申请退款，如有特殊情况请致电客服人员</text>
+        <text class="tip-txt" wx:if="{{orderdetail.feedback==2&&orderdetail.result==2}}">已退款成功，如有特殊情况请致电客服人员</text>
+        <text class="tip-txt" wx:if="{{orderdetail.feedback==1&&orderdetail.result==1}}">商家拒绝退款，如有特殊情况请致电客服人员</text>
+    </view>
+    <view class="widget-item shadow order-good">
+        <view class="item-wrap">
+            <view class="order-type">
+                <image src="{{nameLogo.logo}}"></image>
+                <text>{{nameLogo.name}}</text>
+                <view bindtap="codeModelShow" class="hexiao-enter {{orderdetail.status==6?'active':''}}" wx:if="{{(orderdetail.status==3||orderdetail.status==4||orderdetail.status==5||orderdetail.status==6)&&orderdetail.postType==2}}">
+                    <block wx:if="{{orderdetail.status==6}}">
+                        <image mode="aspectFit" src="/images/icon_ma3.png"></image>
+                        <text class="no-text">已核销</text>
+                    </block>
+                    <block wx:else>
+                        <image mode="aspectFit" src="/images/icon_ma2.png"></image>
+                        <text class="text">未核销</text>
+                    </block>
+                </view>
+            </view>
+            <view class="good-list">
+                <view class="good-item flex-wrap border-b" wx:for="{{orderdetail.goods}}" wx:for-item="good" wx:key="index">
+                    <image class="fade_in good-img" src="{{good.img}}"></image>
+                    <view class="flex-con">
+                        <view class="good-name">
+                            <text class="name">{{good.title}}</text>
+                            <text class="price">￥{{good.total}}</text>
+                        </view>
+                        <view class="mark-tip">{{good.spec}}</view>
+                        <view class="good-num">×{{good.num}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label flex-con">配送方式</view>
+                <view class="fujia-price text-right">{{orderdetail.postTypeNote}}</view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.postType==1||orderdetail.postType==3}}">
+                <view class="fujia-label flex-con">{{orderdetail.postType==1?'配送费':'运 费'}}</view>
+                <view class="fujia-price text-right">￥{{orderdetail.freight}}</view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.newPromotion>0}}">
+                <view class="fujia-label flex-con">
+                    <image src="/images/xinyonghu2@2x.png"></image> 新用户立减 </view>
+                <view class="fujia-price text-right red">-￥{{orderdetail.newPromotion}}</view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.promotion>0}}">
+                <view class="fujia-label flex-con">
+                    <image src="/images/jian1@2x.png"></image> 满减优惠 </view>
+                <view class="fujia-price text-right red">-￥{{orderdetail.promotion}}</view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.discount>0}}">
+                <view class="fujia-label flex-con">
+                    <image src="/images/coupon.png"></image> 优惠金额 </view>
+                <view class="fujia-price text-right red">-￥{{orderdetail.discount}}</view>
+            </view>
+            <view class="contact-box flex-wrap">
+                <view bindtap="makeCall" class="contact-seller">
+                    <image mode="aspectFit" src="/images/icon_tel_green.png"></image>
+                    <text>联系商家</text>
+                </view>
+                <view class="real-pay flex-con text-right"> 实付<text>￥{{orderdetail.total}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="widget-item shadow widget-box" wx:if="{{orderdetail.postType==1||orderdetail.postType==3}}">
+        <view class="item-wrap">
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">配送地址</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.consignee}} {{orderdetail.phoneNew}}</text>
+                    <text>{{orderdetail.addressNew}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="widget-item shadow widget-box" wx:if="{{orderdetail.postType==2}}">
+        <view class="item-wrap">
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">取货人</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.expressCompany}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">联系电话</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.expressCode}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.receiveStore&&orderdetail.receiveStore.name}}">
+                <view class="fujia-label">自提门店</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.receiveStore.name}}</text>
+                </view>
+            </view>
+            <view bindtap="shopDetail" class="see-deliveryarea flex-wrap" data-id="{{orderdetail.receiveStore.id}}" wx:if="{{orderdetail.postType==2}}">
+                <text class="flex-con">查看门店详情</text>
+                <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+    </view>
+    <view class="widget-item shadow widget-box">
+        <view class="item-wrap">
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">订单号码</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.tid}}</text>
+                </view>
+                <view bindtap="copy" class="copy-btn" data-ordernum="{{orderdetail.tid}}">复制</view>
+            </view>
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">订单时间</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.createTime}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{tableName}}">
+                <view class="fujia-label">包间名称</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{tableName}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">支付方式</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.payTypeNote}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.feedback==1||orderdetail.feedback==2}}">
+                <view class="fujia-label">退款原因</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.reason?orderdetail.reason:'暂未填写'}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap" wx:if="{{orderdetail.feedback==1||orderdetail.feedback==2}}">
+                <view class="fujia-label">联系方式</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.contact}}</text>
+                </view>
+            </view>
+            <view class="fujia-item flex-wrap">
+                <view class="fujia-label">备　　注</view>
+                <view class="fujia-txt flex-con">
+                    <text>{{orderdetail.note?orderdetail.note:'无'}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="bottom-zhanwei safe-padding" hidden="{{orderdetail.status==2}}">
+    <view class="bottom-opera border-t safe-padding">
+        <view class="order-opera flex-wrap" wx:if="{{orderdetail.status==1}}">
+            <view class="flex-con sumprice" style="font-size:32rpx;">
+                <text class="price"></text>
+            </view>
+            <text bindtap="orderPay" class="buy-btn">立即支付</text>
+        </view>
+        <view class="opera-btn" hidden="{{orderdetail.status==1||orderdetail.status==2}}">
+            <scroll-view class="scroll-view_H" scrollX="true" style="width:100%">
+                <block wx:if="{{orderdetail.postType!=2}}">
+                    <text bindtap="toRemindSend" class="cus-btn" wx:if="{{orderdetail.status==3}}">提醒发货</text>
+                    <text bindtap="extendReceiving" class="cus-btn" wx:if="{{orderdetail.status==4}}">延长收货</text>
+                </block>
+                <text bindtap="applyTuikuan" class="cus-btn {{orderdetail.status==4?'':'red-btn'}}" wx:if="{{(orderdetail.status==3||orderdetail.status==4||orderdetail.status==5)&&orderdetail.feedback==0}}">申请退款</text>
+                <text bindtap="cancelTk" class="cus-btn" data-tid="{{orderdetail.tid}}" wx:if="{{(orderdetail.status==3||orderdetail.status==4||orderdetail.status==5)&&orderdetail.feedback==1}}">撤销维权</text>
+                <text bindtap="delOrder" class="cus-btn" wx:if="{{orderdetail.status>=6}}">删除订单</text>
+                <block wx:if="{{orderdetail.postType==3}}">
+                    <text bindtap="seeWuliu" class="cus-btn" wx:if="{{(orderdetail.status==4||orderdetail.status==6)&&orderdetail.needExpress==1}}">查看物流</text>
+                </block>
+                <text bindtap="seeWeiquan" class="cus-btn" wx:if="{{(orderdetail.status==3||orderdetail.status==4||orderdetail.status==5)&&orderdetail.feedback>0}}">维权记录</text>
+                <text bindtap="confirmReceiving" class="cus-btn red-btn" wx:if="{{orderdetail.status==4}}">确认收货</text>
+            </scroll-view>
+        </view>
+    </view>
+</view>
+<technical-support></technical-support>
+<view bindtap="closeCodeModel" class="code-model" wx:if="{{codeShow}}"></view>
+<view class="code-con" wx:if="{{codeShow}}">
+    <image class="code-img" mode="aspectFit" src="{{orderdetail.verifyQrcode}}"></image>
+    <view class="code-num">{{orderdetail.verifyCode}}</view>
+    <view class="notice">请商家扫描上方二维码进行验券</view>
+    <view bindtap="closeCodeModel" class="close-wrap">关闭</view>
+</view>
+<view class="contact-wrap" wx:if="{{customerService==1}}">
+    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}"></kefu-info>
+    <image class="icon-kf" mode="aspectFit" src="/images/icon_kefu.png"></image>
+</view>
+<view bindtap="hideModal" class="modal-mask" wx:if="{{isShowModal}}"></view>
+<view class="modal-content" wx:if="{{isShowModal}}">
+    <view class="wuliu-wrap" wx:if="{{modalType=='wuliu'}}">
+        <view class="title">物流详情 <view bindtap="copyNumber" class="company-num" data-number="{{logisticsInfo.result.number}}"> {{logisticsInfo.company}}　{{logisticsInfo.result.number}} <image src="/images/icon_copy.png"></image>
+            </view>
+            <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <view class="logistics-detail">
+            <view class="logistics-list">
+                <view class="logistics-item" wx:for="{{logisticsInfo.result.list}}" wx:for-item="logistics" wx:key="index">
+                    <view class="state {{index==0?'state-new':''}}"> {{logistics.status}} <text>{{logistics.time}}</text>
+                    </view>
+                </view>
+            </view>
+            <view class="empty_tip" style="padding:60rpx 0;" wx:if="{{logisticsInfo.result.list<=0}}">
+                <image src="/images/empty_img.png"></image>
+                <text>暂无物流信息~</text>
+            </view>
+        </view>
+    </view>
+    <view class="applytk-wrap" wx:if="{{modalType=='tuikuan'}}">
+        <view class="title">退款申请 <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <view class="tk-input-row">
+            <text>退款金额</text>
+            <input bindinput="tkMoneyChange" class="cus-input" placeholder="请输入退款金额" type="digit" value="{{tkMoney}}"></input>
+        </view>
+        <view class="tk-input-row">
+            <text>退款原因</text>
+            <textarea autoHeight bindinput="tkReasonChange" class="cus-input" fixed="{{true}}" maxlength="50" placeholder="请输入您的退款原因哦~" value="{{tkReason}}"></textarea>
+        </view>
+        <view class="tk-input-row">
+            <text>联系方式</text>
+            <input bindinput="tkContactChange" class="cus-input" maxlength="11" placeholder="请输入您的联系方式~" type="digit" value="{{tkContact}}"></input>
+        </view>
+        <view class="btn-box">
+            <text bindtap="toSubmitTkapply" class="cus-btn red-btn">提交申请</text>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

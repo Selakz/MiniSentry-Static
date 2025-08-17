@@ -1,0 +1,20 @@
+main:
+  - qid: 1
+    name: Identifier
+    attr: name:setData
+    direction: PARENT
+
+  - qid: 2
+    name: MemberExpression
+    direction: PARENT
+
+  - qid: 3
+    name: CallExpression
+    direction: CHILDREN
+
+  - qid: 4
+    name: ObjectExpression
+    direction: CHILDREN
+
+  - qid: 5
+    name: Property

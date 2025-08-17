@@ -1,0 +1,29 @@
+<view class="setting-wrap">
+    <view class="setting-item flex-wrap border-b">
+        <button catchtap="getUserInfo"></button>
+        <view class="desc flex-con">
+            <text>重新授权</text>
+        </view>
+        <view class="right-icon">
+            <image mode="aspectFit" src="/images/jiantou.png"></image>
+        </view>
+    </view>
+    <view bindtap="openAuthorize" class="setting-item flex-wrap border-b">
+        <view class="desc flex-con">
+            <text>授权设置</text>
+        </view>
+        <view class="right-icon">
+            <image mode="aspectFit" src="/images/jiantou.png"></image>
+        </view>
+    </view>
+    <view bindtap="clearstorage" class="setting-item flex-wrap">
+        <view class="desc flex-con">
+            <text>清除缓存</text>
+        </view>
+        <view class="right-icon">
+            <image mode="aspectFit" src="/images/jiantou.png"></image>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

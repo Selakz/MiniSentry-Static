@@ -1,0 +1,29 @@
+# 找到Page()里定义的property: Property, 有两种形式
+
+macro:
+  - PAGE_OBJECT_ID
+
+main:
+  - qid: 1
+    id: PAGE_OBJECT_ID
+    name: ObjectExpression
+    direction: CHILDREN
+
+  - qid: 2
+    name: Property
+    direction: CHILDREN
+
+  - qid: 3
+    name: Identifier
+    attr: name:properties
+    direction: PARENT
+
+  - qid: 4
+    direction: CHILDREN
+
+  - qid: 5
+    name: ObjectExpression
+    direction: CHILDREN
+
+  - qid: 6
+    name: Property

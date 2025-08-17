@@ -1,0 +1,12 @@
+main:
+  - qid: 1
+    loop: true
+    direction: PARENT
+
+  - qid: 2
+    name: FunctionDeclaration
+    direction: CHILDREN
+
+  - qid: 3
+    name: Identifier
+    body: id

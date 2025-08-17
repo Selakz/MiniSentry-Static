@@ -1,0 +1,79 @@
+<view class="location-search flex-wrap">
+    <view bindtap="chooseLocation" class="location flex-wrap">
+        <image mode="aspectFit" src="/images/storeicon/icon_dw_address.png"></image>
+        <text class="flex-con">{{curLocation}}</text>
+    </view>
+    <view class="search-con flex-con flex-wrap">
+        <view class="search-input flex-con">
+            <image class="icon-search" mode="aspectFit" src="/images/storeicon/icon_md_search.png"></image>
+            <input bindblur="blurChange" bindconfirm="submitSearch" bindfocus="focusChange" bindinput="searchKeyChange" confirmType="搜索" placeholder="请输入关键字" type="text" value="{{searchTxt}}"></input>
+        </view>
+        <text catchtap="submitSearch" class="search-btn" hidden="{{!showSearchbtn}}">搜索</text>
+    </view>
+</view>
+<view class="near-nav" wx:if="{{shopCategory.length>0}}">
+    <view class="nav-wrap">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{shopCategory[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#009DDA" indicatorColor="#ddd" indicatorDots="{{shopCategory.length>1}}">
+            <swiper-item wx:for="{{shopCategory}}" wx:for-item="categoryitem" wx:key="index">
+                <view bindtap="toggleShopFl" class="nav-item" data-id="{{service.id}}" data-title="{{service.name}}" wx:for="{{categoryitem}}" wx:for-item="service" wx:key="index">
+                    <image class="fade_in" mode="aspectFill" src="{{service.icon}}"></image>
+                    <text>{{service.name}}</text>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+</view>
+<view class="near-shop">
+    <view class="shop-list" wx:if="{{shopList.length>0}}">
+        <view bindtap="shopDetail" class="shop-item border-b flex-wrap" data-id="{{shop.id}}" wx:for="{{shopList}}" wx:for-item="shop" wx:key="index">
+            <image class="shop-logo fade_in" mode="aspectFill" src="{{shop.logo}}"></image>
+            <view class="right-intro flex-con">
+                <view class="title">{{shop.name}}</view>
+                <view class="tag">{{shop.mobile}}</view>
+                <view class="time-distance flex-wrap">
+                    <view class="flex-con">
+                        <view class="store-address">
+                            <image mode="aspectFit" src="/images/storeicon/icon_md_address.png"></image>
+                            <text>{{shop.addr}}</text>
+                        </view>
+                    </view>
+                    <view class="distance">{{shop.distance}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>数据加载中</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&shopList.length>0}}">没有更多了</view>
+    <view class="empty_tip" style="padding:50rpx 0;" wx:if="{{shopList.length<=0}}">
+        <image src="/images/storeicon/empty_img.png"></image>
+        <text>暂无相关内容~</text>
+    </view>
+</view>
+<view class="location-tip-modal fade_in" wx:if="{{showLocationtip}}">
+    <view class="location-tip">
+        <image mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_dingwei.gif"></image>
+        <view class="tips-txt">{{locationTips}}</view>
+        <view bindtap="chooseLocation" class="location-btn">手动定位</view>
+    </view>
+</view>
+<view class="contact-wrap" wx:if="{{customerService==1}}">
+    <contact-button sessionFrom="{{sessionForm}}" size="40" type="default-light" wx:if="{{customerMobile==0||customerMobile==1&&contactPhone!=''}}"></contact-button>
+    <button bindgetphonenumber="getPhoneNumber" openType="getPhoneNumber" wx:if="{{customerMobile==1&&contactPhone==''}}"></button>
+    <image class="icon-kf" mode="aspectFit" src="/images/icon_kefu.png"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

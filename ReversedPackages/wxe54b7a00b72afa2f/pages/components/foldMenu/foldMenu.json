@@ -1,0 +1,7 @@
+{
+  "component": true,
+  "usingComponents": {
+    "kefu-info": "/pages/components/kefuInfo/kefuInfo",
+    "kefu-replytip": "/pages/components/kefuReplytip/kefuReplytip"
+  }
+}

@@ -1,0 +1,96 @@
+<fold-menu></fold-menu>
+<view class="banner-wrap" wx:if="{{slideImgUrls.length>0}}">
+    <swiper autoplay="true" circular="true" duration="1000" indicatorActiveColor="#fff" indicatorColor="#cdced0" indicatorDots="true" interval="3000">
+        <swiper-item wx:for="{{slideImgUrls}}" wx:key="index">
+            <image class="slide-image" mode="aspectFill" src="{{item.img}}"></image>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="nav-swiper" wx:if="{{category.length>0}}">
+    <view class="nav-list flex-wrap {{category.length==4?'styletwo':''}} {{category.length==5?'stylethree':''}}" wx:if="{{category.length<=5}}">
+        <view bindtap="openLink" class="nav-item flex-con" data-id="{{category.id}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{category}}" wx:for-item="category" wx:key="index">
+            <image mode="aspectFill" src="{{category.icon}}"></image>
+            <text>{{category.name}}</text>
+            <navigator appId="{{category.link}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+        </view>
+    </view>
+    <view class="nav-list twoline" wx:elif="{{category.length<=8}}">
+        <view bindtap="openLink" class="nav-item flex-con" data-id="{{category.id}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{category}}" wx:for-item="category" wx:key="index">
+            <image mode="aspectFill" src="{{category.icon}}"></image>
+            <text>{{category.name}}</text>
+            <navigator appId="{{category.link}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+        </view>
+    </view>
+    <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=5?'singleH':''}}" duration="600" indicatorActiveColor="#009DDA" indicatorColor="#ddd" indicatorDots="{{categoryList.length>1}}" wx:else>
+        <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+            <view class="fl-nav-wrap">
+                <view bindtap="openLink" class="fl-nav-item" data-id="{{category.id}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                    <image mode="aspectFill" src="{{category.icon}}"></image>
+                    <text>{{category.name}}</text>
+                    <navigator appId="{{category.link}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                </view>
+            </view>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="menu-list">
+    <view bindtap="tomyParticipate" class="menu-item flex-wrap border-r">
+        <image mode="aspectFit" src="/images/bargain/icon_myjoin.png"></image>
+        <view class="right-intro flex-con">
+            <view class="menu-title">我的参与</view>
+            <view class="menu-brief">参与的活动</view>
+        </view>
+    </view>
+    <view bindtap="tomyOrder" class="menu-item flex-wrap border-r">
+        <image mode="aspectFit" src="/images/bargain/icon_myorder.png"></image>
+        <view class="right-intro flex-con">
+            <view class="menu-title">我的订单</view>
+            <view class="menu-brief">查看订单详情</view>
+        </view>
+    </view>
+</view>
+<ad unitId="{{adInfo.bargainAdId}}" wx:if="{{adInfo.bargainAdOpen==1&&adInfo.bargainAdId!=''}}"></ad>
+<view class="no-data" style="padding:50rpx 0;" wx:if="{{bargainGoodslist&&bargainGoodslist.length<=0}}">
+    <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/zw_shop.png" style="width:120rpx;height:120rpx;"></image>
+    <text>暂无相关活动哦~</text>
+</view>
+<view class="bargain-goods" wx:if="{{bargainGoodslist.length>0}}">
+    <view bindtap="tobargainGoodDetail" class="goods-item" data-id="{{good.id}}" wx:for="{{bargainGoodslist}}" wx:for-item="good" wx:key="index">
+        <image class="good-img fade_in" mode="aspectFill" src="{{good.cover}}"></image>
+        <view class="goods-intro">
+            <view class="good-title">{{good.name}}</view>
+            <view class="user-avatar-box flex-wrap" wx:if="{{good.avatars.length>0}}">
+                <image class="user-avatar" mode="aspectFill" src="{{item}}" wx:if="{{index<9}}" wx:for="{{good.avatars}}" wx:key="index"></image>
+                <image class="user-avatar" mode="aspectFill" src="/images/more-avatar.png" wx:if="{{good.avatars.length>=9}}"></image>
+                <view class="flex-con">共<text>{{good.sold}}</text>人参与</view>
+            </view>
+            <view class="good-price">
+                <view class="now-price">最低￥<text>{{good.minPrice}}</text>
+                </view>
+                <view class="ori-price" wx:if="{{good.oriPrice>0}}">原价￥{{good.oriPrice}}</view>
+            </view>
+            <view class="btn-area">
+                <view class="join-btn end" wx:if="{{good.status==2}}">已结束</view>
+                <view class="join-btn" wx:else>我要参加</view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>努力加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&bargainGoodslist.length>0}}">没有更多数据了</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

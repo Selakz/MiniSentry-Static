@@ -1,0 +1,65 @@
+<block wx:if="{{loginFail}}">
+    <image class="login-fail-img" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/login_fail_tip.png"></image>
+    <view class="login-fail-text">遇到了一些问题，请稍后再试</view>
+</block>
+<view class="main" wx:if="{{isauth}}">
+    <view class="banner-wrap">
+        <swiper autoplay="true" circular="true" duration="800" indicatorActiveColor="#fff" indicatorColor="#C5C9C9" indicatorDots="true" interval="4000">
+            <swiper-item wx:for="{{detail.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFill" src="{{item.img}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="infor-box">
+        <view class="infor">
+            <view class="title clearfix">
+                <view class="left">名称：</view>
+                <view class="right">{{detail.name}}</view>
+            </view>
+            <view class="address clearfix">
+                <view class="left">地址：</view>
+                <view class="right">{{detail.address}}</view>
+            </view>
+            <view class="phone clearfix">
+                <view class="left">电话：</view>
+                <view class="right"> {{detail.mobile}}</view>
+            </view>
+        </view>
+        <view class="infor-row border-t">
+            <view bindtap="openLocation" class="col border-r" data-lat="{{detail.lat}}" data-lng="{{detail.lng}}">
+                <view class="col-con">
+                    <image mode="aspectFill" src="/images/icon_about_dw.png"></image>
+                    <view>地图导航</view>
+                </view>
+            </view>
+            <view bindtap="makeCall" class="col" data-phone="{{detail.mobile}}">
+                <view class="col-con">
+                    <image mode="aspectFill" src="/images/icon_about_dh.png"></image>
+                    <view>拨打电话</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="detail-box">
+        <view class="wxParse">
+            <mp-html lazyLoad scrollTable selectable content="{{detail.content}}"></mp-html>
+        </view>
+    </view>
+</view>
+<view class="start-img" wx:if="{{showStart}}">
+    <view class="count-down">
+        <view class="time-show">{{remainTime}}s</view>
+        <view class="circleProgress_wrapper">
+            <view class="wrapper right">
+                <view class="circleProgress rightcircle" style="-webkit-animation:{{rightCircle}};"></view>
+            </view>
+            <view class="wrapper left">
+                <view class="circleProgress leftcircle" style="-webkit-animation:{{leftCircle}};"></view>
+            </view>
+        </view>
+    </view>
+    <view catchtap="jumpPage" class="skip-btn">跳过</view>
+    <image class="slide-image" src="{{showStartImg.cover}}"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

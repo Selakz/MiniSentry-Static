@@ -1,0 +1,12 @@
+<view class="detail-con">
+    <view class="title">{{articleInfo.title}}</view>
+    <view class="fu-title">
+        <text class="time">{{articleInfo.time}}</text>
+        <text class="name">{{articleInfo.shopName}}</text>
+    </view>
+    <view class="wxParse">
+        <mp-html lazyLoad scrollTable selectable content="{{articleInfo.content}}"></mp-html>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

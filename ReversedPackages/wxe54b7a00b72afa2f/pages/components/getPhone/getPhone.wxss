@@ -1,0 +1,1 @@
+.phone-button{box-sizing:border-box;height:100%;left:0;margin:0;opacity:0;position:absolute;top:0;width:100%}.error-tip{background-color:rgba(0,0,0,.7);border-radius:4px;color:#fff;display:inline-block;left:50%;max-width:80%;padding:20rpx 25rpx;position:fixed;text-align:center;top:50%;transform:translate(-50%,-50%);z-index:1000}

@@ -1,0 +1,999 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<addDesktopTip></addDesktopTip>
+<bgMusic isPlay="{{isPlay}}" musicTitle="{{musicTitle}}" musicUrl="{{musicUrl}}"></bgMusic>
+<view style="background-color:#fff;padding:0 20rpx;" wx:if="{{followOpen==1}}">
+    <official-account></official-account>
+</view>
+<view wx:if="{{indexInfo.template.temp=='0'}}">
+    <indexCustom pullRefresh="{{isPullDownRefresh}}"></indexCustom>
+</view>
+<view class="index-temp1" wx:if="{{tempInfo.temp==33}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap">
+            <view class="dot-item" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image mode="aspectFit" src="/images/dot_active.png" wx:if="{{curSlideIndex==index}}"></image>
+                <text wx:else></text>
+            </view>
+        </view>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="index_new flex-wrap">
+        <image class="icon_dw" mode="aspectFit" src="/images/dingwei.png"></image>
+        <view class="flex-con {{isShow?'show':''}}">
+            <text bindtap="addressActionMenu" data-address="{{store.address}}" data-id="{{store.id}}" data-lat="{{store.lat}}" data-lng="{{store.lng}}" data-mobile="{{store.mobile}}" data-name="{{store.name}}" style="color:{{indexInfo.template.fontColor}};font-size:{{indexInfo.template.fontSize*2}}rpx;" wx:for="{{indexInfo.storeList}}" wx:for-item="store" wx:key="index">[{{store.name}}] {{store.address}}</text>
+        </view>
+        <view catchtap="toggleShow" class="jiantou" wx:if="{{indexInfo.storeList.length>1}}">
+            <image class="{{isShow?'':'show'}}" mode="aspectFit" src="/images/jiantoubttom.png"></image>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#5BB5FB" indicatorColor="#BDBFBF" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                        <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">
+                                <block wx:if="{{coupon.newLimit==1}}">新人专享 </block>{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="notice-wrap flex-wrap">
+        <view class="tt-title">{{tempInfo.noticeTitle}}</view>
+        <view class="beauty-toutiao flex-con">
+            <swiper autoplay="true" circular="true" duration="600" interval="4000" vertical="true">
+                <swiper-item wx:for="{{indexInfo.notice}}" wx:for-item="noticeitem" wx:key="index">
+                    <view bindtap="toInformationDetail" class="toutiao-item" data-id="{{noticeitem.link}}">{{noticeitem.title}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="activity-wrap">
+        <view bindtap="toCuslink" class="left-img" data-link="{{activity[0].url}}" data-type="{{activity[0].type}}">
+            <image class="fade_in" data-id="{{activity[0].link}}" mode="aspectFill" src="{{activity[0].cover}}"></image>
+            <navigator appId="{{activity[0].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[0].type=='106'}}"></navigator>
+        </view>
+        <view class="right-img">
+            <view bindtap="toCuslink" class="img-wrap" data-link="{{activity[1].url}}" data-type="{{activity[1].type}}">
+                <image class="top_img fade_in" data-id="{{activity[1].link}}" mode="aspectFill" src="{{activity[1].cover}}"></image>
+                <navigator appId="{{activity[1].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[1].type=='106'}}"></navigator>
+            </view>
+            <view bindtap="toCuslink" class="img-wrap" data-link="{{activity[2].url}}" data-type="{{activity[2].type}}">
+                <image class="bottom_img fade_in" data-id="{{activity[2].link}}" mode="aspectFill" src="{{activity[2].cover}}"></image>
+                <navigator appId="{{activity[2].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[2].type=='106'}}"></navigator>
+            </view>
+        </view>
+    </view>
+    <view class="team-wrap">
+        <view class="part-title">
+            <image class="title_bg fade_in" mode="widthFix" src="/images/tuan.png"></image>
+            <view class="title_name">{{tempInfo.teamTitle}}</view>
+            <view bindtap="toTeams" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <image bindtap="toTeams" class="tuan_cover" src="{{tempInfo.teamImg}}"></image>
+    </view>
+    <view class="goods-flshow">
+        <scroll-view scrollX class="good-fltitle {{indexInfo.category.length<=5?'style1':''}}">
+            <view bindtap="toggleCateGoods" class="fltitle-item {{curCateGoods.id==cate.id?'active':''}}" data-categoods="{{cate}}" wx:for="{{indexInfo.category}}" wx:for-item="cate" wx:key="index">{{cate.name}}</view>
+        </scroll-view>
+        <view class="goods-list">
+            <view bindtap="toGoodsDetail" class="good-item flex-wrap" data-id="{{good.id}}" wx:for="{{curCateGoods.goods}}" wx:for-item="good" wx:key="index">
+                <image class="img-ele" mode="aspectFill" src="{{good.cover}}"></image>
+                <view class="good-intro flex-con">
+                    <view class="good-name">{{good.name}}</view>
+                    <view class="good-desc">{{good.brief}}</view>
+                    <view class="good-price">
+                        <view class="now-price">￥{{good.price}}</view>
+                        <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                    </view>
+                </view>
+            </view>
+            <view class="no-data" style="padding:50rpx 0;" wx:if="{{curCateGoods.goods.length<=0}}">
+                <image mode="aspectFit" src="../../images/no-good.png" style="width:120rpx;height:120rpx;"></image>
+                <text>暂无相关产品哦~</text>
+            </view>
+        </view>
+    </view>
+    <view class="team-wrap">
+        <view class="part-title">
+            <image class="title_bg fade_in" mode="widthFix" src="/images/tuan.png"></image>
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+            <view bindtap="toCase" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="daily-record style_1">
+            <view bindtap="toInformationDetail" class="news-item border-b" data-id="{{journal.link}}" wx:for="{{indexInfo.journal}}" wx:for-item="journal" wx:key="index">
+                <image mode="aspectFill" src="{{journal.cover}}"></image>
+                <view class="news-intro">
+                    <view class="title">{{journal.name}}</view>
+                    <view class="intro">{{journal.brief}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp2" wx:if="{{tempInfo.temp==36}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap">
+            <view class="dot-item" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <text class="{{curSlideIndex==index?'active':''}}"></text>
+            </view>
+        </view>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="index_new flex-wrap">
+        <image class="icon_dw" mode="aspectFit" src="/images/dingwei.png"></image>
+        <view class="flex-con {{isShow?'show':''}}">
+            <text bindtap="addressActionMenu" data-address="{{store.address}}" data-id="{{store.id}}" data-lat="{{store.lat}}" data-lng="{{store.lng}}" data-mobile="{{store.mobile}}" data-name="{{store.name}}" style="color:{{indexInfo.template.fontColor}};font-size:{{indexInfo.template.fontSize*2}}rpx;" wx:for="{{indexInfo.storeList}}" wx:for-item="store" wx:key="index">[{{store.name}}] {{store.address}}</text>
+        </view>
+        <view catchtap="toggleShow" class="jiantou" wx:if="{{indexInfo.storeList.length>1}}">
+            <image class="{{isShow?'':'show'}}" mode="aspectFit" src="/images/jiantoubttom.png"></image>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#5BB5FB" indicatorColor="#BDBFBF" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                        <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="team-wrap">
+        <view class="part-title">
+            <image class="title_bg fade_in" mode="widthFix" src="/images/ktv_title_bg.png"></image>
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+        </view>
+        <view class="goods-flshow">
+            <scroll-view scrollX class="good-fltitle {{indexInfo.category.length<=5?'style1':''}}">
+                <view bindtap="toggleCateGoods" class="fltitle-item {{curCateGoods.id==cate.id?'active':''}}" data-categoods="{{cate}}" wx:for="{{indexInfo.category}}" wx:for-item="cate" wx:key="index">{{cate.name}}</view>
+            </scroll-view>
+            <view class="goods-list">
+                <view bindtap="toGoodsDetail" class="good-item flex-wrap" data-id="{{good.id}}" wx:for="{{curCateGoods.goods}}" wx:for-item="good" wx:key="index">
+                    <image class="img-ele" mode="aspectFill" src="{{good.cover}}"></image>
+                    <view class="good-intro flex-con">
+                        <view class="good-name">{{good.name}}</view>
+                        <view class="good-desc">{{good.brief}}</view>
+                        <view class="good-price">
+                            <view class="now-price">￥{{good.price}}</view>
+                            <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="no-data" style="padding:50rpx 0;" wx:if="{{curCateGoods.goods.length<=0}}">
+                    <image mode="aspectFit" src="../../images/no-good.png" style="width:120rpx;height:120rpx;"></image>
+                    <text>暂无相关产品哦~</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp3" wx:if="{{tempInfo.temp==38}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap">
+            <view class="dot-item" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <text class="{{curSlideIndex==index?'active':''}}"></text>
+            </view>
+        </view>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="index_new flex-wrap">
+        <image class="icon_dw" mode="aspectFit" src="/images/icon_jz_dw.png"></image>
+        <view class="flex-con {{isShow?'show':''}}">
+            <text bindtap="addressActionMenu" data-address="{{store.address}}" data-id="{{store.id}}" data-lat="{{store.lat}}" data-lng="{{store.lng}}" data-mobile="{{store.mobile}}" data-name="{{store.name}}" style="color:{{indexInfo.template.fontColor}};font-size:{{indexInfo.template.fontSize*2}}rpx;" wx:for="{{indexInfo.storeList}}" wx:for-item="store" wx:key="index">[{{store.name}}] {{store.address}}</text>
+        </view>
+        <view catchtap="toggleShow" class="jiantou" wx:if="{{indexInfo.storeList.length>1}}">
+            <image class="{{isShow?'':'show'}}" mode="aspectFit" src="/images/jiantoubttom.png"></image>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#5BB5FB" indicatorColor="#BDBFBF" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                        <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="notice-wrap flex-wrap border-t">
+        <view class="tt-title">{{tempInfo.noticeTitle}}</view>
+        <view class="beauty-toutiao flex-con">
+            <swiper autoplay="true" circular="true" duration="600" interval="4000" vertical="true">
+                <swiper-item wx:for="{{noticeList}}" wx:for-item="noticeitem" wx:key="index">
+                    <view bindtap="toInformationDetail" class="toutiao-item" data-id="{{notice.link}}" wx:for="{{noticeitem}}" wx:for-item="notice" wx:key="index">{{notice.title}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="activity-wrap">
+        <view bindtap="toCuslink" class="left-img" data-link="{{activity[0].url}}" data-type="{{activity[0].type}}">
+            <image class="fade_in" data-id="{{activity[0].link}}" mode="aspectFill" src="{{activity[0].cover}}"></image>
+            <navigator appId="{{activity[0].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[0].type=='106'}}"></navigator>
+        </view>
+        <view class="right-img">
+            <view bindtap="toCuslink" class="img-wrap" data-link="{{activity[1].url}}" data-type="{{activity[1].type}}">
+                <image class="top_img fade_in" data-id="{{activity[1].link}}" mode="aspectFill" src="{{activity[1].cover}}"></image>
+                <navigator appId="{{activity[1].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[1].type=='106'}}"></navigator>
+            </view>
+            <view bindtap="toCuslink" class="img-wrap" data-link="{{activity[2].url}}" data-type="{{activity[2].type}}">
+                <image class="bottom_img fade_in" data-id="{{activity[2].link}}" mode="aspectFill" src="{{activity[2].cover}}"></image>
+                <navigator appId="{{activity[2].url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{activity[2].type=='106'}}"></navigator>
+            </view>
+        </view>
+    </view>
+    <view class="team-wrap">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+            <view bindtap="toCase" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <scroll-view scrollX class="rqhd-scrollview">
+            <view bindtap="toInformationDetail" class="rqshop-item" data-id="{{journal.link}}" wx:for="{{indexInfo.journal}}" wx:for-item="journal" wx:key="index">
+                <image mode="aspectFill" src="{{journal.cover}}"></image>
+                <view class="title">{{journal.name}}</view>
+                <view class="brief">{{journal.brief}}</view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="goods-flshow">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.teamTitle}}</view>
+            <view bindtap="toTeams" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="goods-list">
+            <view bindtap="toTeamsDetail" class="good-item flex-wrap border-b" data-id="{{team.id}}" wx:for="{{indexInfo.teamList}}" wx:for-item="team" wx:key="index">
+                <image class="img-ele" mode="aspectFill" src="{{team.cover}}"></image>
+                <view class="good-intro flex-con">
+                    <view class="name">{{team.name}}</view>
+                    <view class="job">{{team.label}}　从业{{team.year}}年</view>
+                    <view class="brief">{{team.brief}}</view>
+                </view>
+                <view catchtap="makePhone" class="mobile-wrap" data-mobile="{{team.mobile}}">
+                    <image mode="aspectFit" src="/images/icon_tel2.png"></image>
+                    <text>电话</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp4" wx:if="{{tempInfo.temp==37}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap"> {{curSlideIndex+1}}/{{indexInfo.slide.length}} </view>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#5BB5FB" indicatorColor="#BDBFBF" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                        <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="team-wrap" style="margin-top:12rpx;">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+        </view>
+        <scroll-view scrollX class="rqhd-scrollview">
+            <view bindtap="toCuslink" class="rqshop-item" data-link="{{active.url}}" data-type="{{active.type}}" wx:for="{{activity}}" wx:for-item="active" wx:key="index">
+                <image mode="aspectFill" src="{{active.cover}}"></image>
+                <view class="intro">
+                    <view class="title">{{active.title}}</view>
+                    <view class="price">{{active.brief}}</view>
+                    <view class="appoint-btn">预约</view>
+                </view>
+                <navigator appId="{{active.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{active.type=='106'}}"></navigator>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="goods-flshow" wx:if="{{indexInfo.goodsList.length>0}}">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.teamTitle}}</view>
+            <view bindtap="toGoods" class="more_enter" data-id="" data-title="{{tempInfo.teamTitle}}">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="goods-list">
+            <view bindtap="toGoodsDetail" class="good-item flex-wrap border-b" data-id="{{good.id}}" wx:for="{{indexInfo.goodsList}}" wx:for-item="good" wx:key="index">
+                <image class="img-ele" mode="aspectFill" src="{{good.cover}}"></image>
+                <view class="good-intro flex-con">
+                    <view class="name">{{good.name}}</view>
+                    <view class="brief">{{good.brief}}</view>
+                    <view class="service-price">
+                        <view class="now-price">￥{{good.price}} <block wx:if="{{good.unit}}">/{{good.unit}}</block>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp5" wx:if="{{tempInfo.temp==39}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view class="dots-wrap">
+            <view class="dot-item" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <text class="{{curSlideIndex==index?'active':''}}"></text>
+            </view>
+        </view>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="index_new flex-wrap">
+        <image class="icon_dw" mode="aspectFit" src="/images/icon_mfmj_dw.png"></image>
+        <view class="flex-con {{isShow?'show':''}}">
+            <text bindtap="addressActionMenu" data-address="{{store.address}}" data-id="{{store.id}}" data-lat="{{store.lat}}" data-lng="{{store.lng}}" data-mobile="{{store.mobile}}" data-name="{{store.name}}" style="color:{{indexInfo.template.fontColor}};font-size:{{indexInfo.template.fontSize*2}}rpx;" wx:for="{{indexInfo.storeList}}" wx:for-item="store" wx:key="index">[{{store.name}}] {{store.address}}</text>
+        </view>
+        <view catchtap="toggleShow" class="jiantou" wx:if="{{indexInfo.storeList.length>1}}">
+            <image class="{{isShow?'':'show'}}" mode="aspectFit" src="/images/jiantoubttom.png"></image>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length<=4?'singleH':''}}" duration="600" indicatorActiveColor="#5BB5FB" indicatorColor="#BDBFBF" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="index">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                        <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="notice-wrap flex-wrap border-b">
+        <view class="tt-title">{{tempInfo.noticeTitle}}</view>
+        <view class="beauty-toutiao flex-con">
+            <swiper autoplay="true" circular="true" duration="600" interval="4000" vertical="true">
+                <swiper-item wx:for="{{indexInfo.notice}}" wx:for-item="noticeitem" wx:key="index">
+                    <view bindtap="toInformationDetail" class="toutiao-item" data-id="{{noticeitem.link}}">{{noticeitem.title}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="team-wrap" wx:if="{{activity.length>0}}">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+        </view>
+        <scroll-view scrollX class="rqhd-scrollview">
+            <view bindtap="toCuslink" class="rqshop-item" data-link="{{active.url}}" data-type="{{active.type}}" wx:for="{{activity}}" wx:for-item="active" wx:key="index">
+                <image mode="aspectFill" src="{{active.cover}}"></image>
+                <view class="title">{{active.title}}</view>
+                <navigator appId="{{active.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{active.type=='106'}}"></navigator>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="goods-flshow">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.teamTitle}}</view>
+            <view bindtap="toGoods" class="more_enter" data-id="" data-title="{{tempInfo.teamTitle}}">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="goods-list" wx:if="{{indexInfo.goodsList.length>0}}">
+            <view bindtap="toGoodsDetail" class="good-item flex-wrap border-b" data-id="{{good.id}}" wx:for="{{indexInfo.goodsList}}" wx:for-item="good" wx:key="index">
+                <image class="img-ele" mode="aspectFill" src="{{good.cover}}"></image>
+                <view class="good-intro flex-con">
+                    <view class="name">{{good.name}}</view>
+                    <view class="now-price">￥{{good.price}}</view>
+                    <view class="appoint-btn">预约</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp6" wx:if="{{tempInfo.temp==49}}">
+    <view class="banner-wrap">
+        <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+            <image mode="aspecFit" src="/images/icon_vr.png"></image>
+            <text>全景图</text>
+        </view>
+        <swiper autoplay="true" circular="true" duration="1000" indicatorActiveColor="#fdfffe" indicatorColor="#bebcba" indicatorDots="{{true}}" interval="3000">
+            <swiper-item bindtap="seeInfoDetail" data-type="{{item.type}}" data-url="{{item.url}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </swiper-item>
+        </swiper>
+        <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+            <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+            <text class="video-duration">{{videoInfo.time}}</text>
+        </view>
+        <view class="video-box" wx:if="{{isShowVideo}}">
+            <view bindtap="hideVideo" class="video-modal">
+                <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+            </view>
+            <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+        </view>
+    </view>
+    <view class="index_new flex-wrap">
+        <image class="icon_dw" mode="aspectFit" src="/images/icon_dv_ls.png"></image>
+        <view class="flex-con {{isShow?'show':''}}">
+            <text bindtap="addressActionMenu" data-address="{{store.address}}" data-id="{{store.id}}" data-lat="{{store.lat}}" data-lng="{{store.lng}}" data-mobile="{{store.mobile}}" data-name="{{store.name}}" style="color:{{indexInfo.template.fontColor}};font-size:{{indexInfo.template.fontSize*2}}rpx;" wx:for="{{indexInfo.storeList}}" wx:for-item="store" wx:key="index">[{{store.name}}] {{store.address}}</text>
+        </view>
+        <view catchtap="toggleShow" class="jiantou" wx:if="{{indexInfo.storeList.length>1}}">
+            <image class="{{isShow?'':'show'}}" mode="aspectFit" src="/images/jiantoubttom.png"></image>
+        </view>
+    </view>
+    <view class="nav-swiper">
+        <scroll-view>
+            <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" data-title="{{category.name}}" data-type="{{category.type}}" wx:for="{{indexInfo.navList}}" wx:for-item="category" wx:key="index">
+                <image mode="aspectFill" src="{{category.icon}}"></image>
+                <text>{{category.name}}</text>
+                <navigator appId="{{category.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{category.type=='106'}}"></navigator>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+        <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="notice-wrap flex-wrap border-t">
+        <view class="tt-title">
+            <image mode="aspectFit" src="/images/icon_gg_ls.png"></image>
+        </view>
+        <view class="beauty-toutiao flex-con">
+            <swiper autoplay="true" circular="true" duration="600" interval="4000" vertical="true">
+                <swiper-item wx:for="{{indexInfo.notice}}" wx:for-item="noticeitem" wx:key="index">
+                    <view bindtap="toInformationDetail" class="toutiao-item" data-id="{{noticeitem.link}}">{{noticeitem.title}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+        <view class="fenlei-nav-title">
+            <text>{{fenleiTitle}}</text>
+        </view>
+        <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+            <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                <image src="{{item.imgsrc}}"></image>
+                <text>{{item.title}}</text>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="goods-flshow">
+        <view class="part-title border-b">
+            <view class="title_name">{{tempInfo.journalTitle}}</view>
+            <view bindtap="toCase" class="more_enter" data-id="" data-title="{{tempInfo.journalTitle}}">查看全部 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="case-list">
+            <view bindtap="toInformationDetail" class="case-item flex-wrap border-b" data-id="{{case.link}}" wx:for="{{indexInfo.journal}}" wx:for-item="case" wx:key="index">
+                <image class="case-img" mode="aspectFill" src="{{case.cover}}"></image>
+                <view class="case-info flex-con">
+                    <view class="title">{{case.name}}</view>
+                    <view class="brief">{{case.brief}}</view>
+                    <view class="time">{{case.time}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="goods-flshow" wx:if="{{indexInfo.teamList.length>0}}">
+        <view class="part-title">
+            <view class="title_name">{{tempInfo.teamTitle}}</view>
+            <view bindtap="toTeams" class="more_enter" data-id="" data-title="{{tempInfo.teamTitle}}">查看全部 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+            </view>
+        </view>
+        <view class="teams-list">
+            <view bindtap="toTeamsDetail" class="teams-item flex-wrap border-t" data-id="{{item.id}}" wx:for="{{indexInfo.teamList}}" wx:key="index">
+                <image class="team-img" mode="aspectFill" src="{{item.cover}}"></image>
+                <view class="team-intro flex-con">
+                    <view class="name">{{item.name}}</view>
+                    <view class="position">{{item.label}}　从业{{item.year}}年</view>
+                    <view class="desc">擅长：{{item.brief}}</view>
+                </view>
+                <view catchtap="makePhone" class="mobile-wrap" data-mobile="{{item.mobile}}">
+                    <image mode="aspectFit" src="/images/icon_tel2.png"></image>
+                    <text>电话</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="index-temp7" wx:if="{{tempInfo.temp==50}}">
+    <view class="top-tab-zw" wx:if="{{teamCategory.length>0}}">
+        <scroll-view scrollX class="top-tab">
+            <text bindtap="toggleToptab" class="{{curToptabid==0?'active':''}}" data-id="0">推荐</text>
+            <text bindtap="toggleToptab" class="{{curToptabid==item.id?'active':''}}" data-id="{{item.id}}" wx:for="{{teamCategory}}" wx:key="index">{{item.name}}</text>
+        </scroll-view>
+    </view>
+    <block wx:if="{{curToptabid==0}}">
+        <view class="banner-wrap">
+            <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+                <image mode="aspecFit" src="/images/icon_vr.png"></image>
+                <text>全景图</text>
+            </view>
+            <swiper autoplay="true" circular="true" duration="1000" indicatorActiveColor="rgba(0,0,0,.6)" indicatorColor="rgba(0,0,0,.2)" indicatorDots="{{true}}" interval="3000">
+                <swiper-item bindtap="toCuslink" data-link="{{item.url}}" data-type="{{item.type}}" wx:for="{{indexInfo.slide}}" wx:key="index">
+                    <image class="slide-image" mode="aspectFit" src="{{item.img}}"></image>
+                    <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                </swiper-item>
+            </swiper>
+            <view bindtap="playVideo" class="video-play" hoverClass="video_hover" wx:if="{{showPlaybtn}}">
+                <image class="play-btn fade_in" mode="aspectFit" src="../../images/play.png"></image>
+                <text class="video-duration">{{videoInfo.time}}</text>
+            </view>
+            <view class="video-box" wx:if="{{isShowVideo}}">
+                <view bindtap="hideVideo" class="video-modal">
+                    <image class="close" mode="aspextFit" src="../../images/close.png"></image>
+                </view>
+                <video id="myVideo" objectFit="contain" src="{{videoInfo.url}}" wx:if="{{isShowVideo}}"></video>
+            </view>
+        </view>
+        <view class="menu-list">
+            <view bindtap="toCuslink" class="menu-item flex-wrap border-r" data-link="{{item.url}}" data-type="{{item.type}}" wx:for="{{indexInfo.navList}}" wx:key="index">
+                <image mode="aspectFit" src="{{item.icon}}"></image>
+                <view class="right-intro flex-con">
+                    <view class="menu-title">{{item.name}}</view>
+                    <view class="menu-brief">{{item.subtitle}}</view>
+                </view>
+                <navigator appId="{{item.url}}" class="skip-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+            </view>
+        </view>
+        <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{couponInfo.length>0}}">
+            <scroll-view scrollX class="scroll-view {{couponInfo.length==1?'style1':''}} {{couponInfo.length==2?'style2':''}} {{couponInfo.length>2?'style3':''}}">
+                <view class="common-coupon-item" wx:for="{{couponInfo}}" wx:for-item="coupon" wx:key="id">
+                    <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                    <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                    <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                    <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                        <view class="flex-con">
+                            <view class="left-info">
+                                <view class="coupon-val" wx:if="{{couponInfo.length==1}}">{{coupon.value}}<text> 元</text>
+                                    <text class="big">　{{coupon.name}}</text>
+                                </view>
+                                <block wx:else>
+                                    <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                    </view>
+                                    <view class="coupon-name">{{coupon.name}}</view>
+                                </block>
+                                <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                            </view>
+                        </view>
+                        <view class="get-area">
+                            <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="fenlei-nav" wx:if="{{fenleiMenu.length>0&&fenleiOpen==1}}">
+            <view class="fenlei-nav-title">
+                <text>{{fenleiTitle}}</text>
+            </view>
+            <scroll-view scrollX class="{{fenleiMenu.length<=2?'lesstwo':''}}">
+                <view bindtap="openFenleiLink" class="fenlei-item" data-mobile="{{indexInfo.mobile}}" data-type="{{item.type}}" data-url="{{item.link}}" wx:for="{{fenleiMenu}}" wx:key="index">
+                    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.type=='101'}}"></kefu-info>
+                    <navigator appId="{{item.link}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.type=='106'}}"></navigator>
+                    <image src="{{item.imgsrc}}"></image>
+                    <text>{{item.title}}</text>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="team-wrap">
+            <view class="part-title">
+                <view class="title_name">{{tempInfo.journalTitle}}</view>
+                <view bindtap="toCase" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+                </view>
+            </view>
+            <scroll-view scrollX class="rqhd-scrollview">
+                <view bindtap="toInformationDetail" class="rqshop-item" data-id="{{journal.link}}" wx:for="{{indexInfo.journal}}" wx:for-item="journal" wx:key="index">
+                    <image mode="aspectFill" src="{{journal.cover}}"></image>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="goods-flshow">
+            <view class="part-title">
+                <view class="title_name">{{tempInfo.teamTitle}}</view>
+                <view bindtap="toTeams" class="more_enter">更多 <image mode="aspectFit" src="/images/icon_more_enter.png"></image>
+                </view>
+            </view>
+            <view class="goods-list">
+                <view bindtap="toTeamsDetail" class="good-item flex-wrap border-b" data-id="{{team.id}}" wx:for="{{indexInfo.teamList}}" wx:for-item="team" wx:key="index">
+                    <image class="img-ele" mode="aspectFill" src="{{team.cover}}"></image>
+                    <view class="good-intro flex-con">
+                        <view class="name-wrap flex-wrap">
+                            <view class="name">{{team.name}}</view>
+                            <view class="year">教龄{{team.year}}年</view>
+                        </view>
+                        <view class="brief">{{team.brief}}</view>
+                        <view class="job">
+                            <text wx:for="{{team.tag}}" wx:key="index">{{item}}</text>
+                        </view>
+                    </view>
+                    <view catchtap="makePhone" class="mobile-wrap" data-mobile="{{team.mobile}}">
+                        <image mode="aspectFit" src="/images/icon_tel2.png"></image>
+                        <text>电话</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <block wx:if="{{curToptabid==item.id}}" wx:for="{{teamCategory}}" wx:key="index">
+        <view class="no-data" wx:if="{{item.teamList.length<=0}}">
+            <image mode="aspectFit" src="../../images/no-good.png" style="width:120rpx;height:120rpx;"></image>
+            <text>暂无相关内容哦~</text>
+        </view>
+        <view class="goods-flshow" wx:if="{{item.teamList.length>0}}">
+            <view class="goods-list">
+                <view bindtap="toTeamsDetail" class="good-item flex-wrap border-b" data-id="{{team.id}}" wx:for="{{item.teamList}}" wx:for-item="team" wx:key="index">
+                    <image class="img-ele" mode="aspectFill" src="{{team.cover}}"></image>
+                    <view class="good-intro flex-con">
+                        <view class="name">{{team.name}}</view>
+                        <view class="year">教龄{{team.year}}年</view>
+                        <view class="brief">{{team.brief}}</view>
+                        <view class="job">
+                            <text wx:for="{{team.tag}}" wx:key="index">{{item}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </block>
+</view>
+<view class="reward-modal fade_in" wx:if="{{isShowreward&&hasReward==1}}">
+    <view class="modal-content">
+        <view bindtap="toLottery" class="award-enter animated {{isShowreward?'zoomIn':''}}">
+            <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/rukou.png"></image>
+        </view>
+        <view catchtap="hideAward" class="close">
+            <image class="close" src="/images/rewardimg/icon_guanbi.png"></image>
+        </view>
+    </view>
+</view>
+<view bindtap="toLottery" class="reward-enter" wx:if="{{!isShowreward&&hasReward==1}}">
+    <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/img_rk.png"></image>
+</view>
+<view class="img-jump-modal fade_in" wx:if="{{showImgjump}}">
+    <view class="img-jump-modal-con">
+        <view bindtap="closeImgjump" class="close-btn">
+            <image mode="aspectFit" src="/images/icon_chose_white.png"></image>
+        </view>
+        <image bindtap="openFenleiLink" class="jump-img fade_in" data-type="{{popup.type}}" data-url="{{popup.url}}" mode="widthFix" src="{{popup.cover}}"></image>
+        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{popup.type==101}}"></kefu-info>
+        <navigator appId="{{popup.url}}" class="button" openType="navigate" target="miniProgram" wx:if="{{popup.type=='106'}}"></navigator>
+    </view>
+</view>
+<view class="contact-wrap" style="background-color:{{navColor}};" wx:if="{{customerService==1}}">
+    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}"></kefu-info>
+    <image class="icon-kf" mode="aspectFit" src="/images/icon_kefu.png"></image>
+</view>
+<view bindtap="makeCall" class="makecall" style="background-color:{{navColor}};" wx:if="{{phoneOpen==1}}">
+    <image mode="aspectFit" src="/images/icon_bddh.png"></image>
+</view>
+<view catchtap="sharePage" class="makeservice" style="background-color:{{navColor}};" wx:if="{{shareOpen==1}}">
+    <image mode="aspectFit" src="/images/icon_fenx.png"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

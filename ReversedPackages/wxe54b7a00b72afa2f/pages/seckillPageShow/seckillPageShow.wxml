@@ -1,0 +1,128 @@
+<fold-menu></fold-menu>
+<view class="seckill-wrap">
+    <view class="banner-wrap">
+        <swiper autoplay="true" circular="true" duration="1000" indicatorActiveColor="#4F6485" indicatorColor="#B5B6B7" indicatorDots="true" interval="3000">
+            <swiper-item wx:for="{{slideImgUrls}}" wx:key="id">
+                <image class="slide-image" src="{{item.img}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="nav-swiper" style="margin-bottom:15rpx;" wx:if="{{categoryList.length>0}}">
+        <swiper autoplay="{{false}}" circular="{{false}}" class="{{categoryList[0].length>4?'':'singleH'}}" duration="600" indicatorActiveColor="#009DDA" indicatorColor="#ddd" indicatorDots="{{categoryList.length>1}}">
+            <swiper-item wx:for="{{categoryList}}" wx:for-item="categoryitem" wx:key="id">
+                <view class="fl-nav-wrap">
+                    <view bindtap="toCuslink" class="fl-nav-item" data-id="{{category.link}}" data-link="{{category.url}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="id">
+                        <image mode="aspectFill" src="{{category.icon}}"></image>
+                        <text>{{category.name}}</text>
+                    </view>
+                </view>
+            </swiper-item>
+        </swiper>
+    </view>
+    <ad style="margin-bottom:16rpx;" unitId="{{adInfo.limitAdId}}" wx:if="{{adInfo.limitAdOpen==1&&adInfo.limitAdId!=''}}"></ad>
+    <view class="common-coupon-wrap" style="margin-bottom:16rpx;" wx:if="{{coupon.length>0}}">
+        <scroll-view scrollX class="scroll-view {{coupon.length==1?'style1':''}} {{coupon.length==2?'style2':''}} {{coupon.length>2?'style3':''}}">
+            <view class="common-coupon-item" wx:for="{{coupon}}" wx:for-item="coupon" wx:key="id">
+                <image class="img-top-right" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_up.png"></image>
+                <image class="img-bottom-left" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_down.png"></image>
+                <image class="img-right" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/img_jc.png"></image>
+                <view bindtap="getCoupon" class="common-coupon-info flex-wrap" data-id="{{coupon.id}}">
+                    <view class="flex-con">
+                        <view class="left-info">
+                            <view class="coupon-val" wx:if="{{coupon.length==1}}">{{coupon.value}}<text> 元</text>
+                                <text class="big">　{{coupon.name}}</text>
+                            </view>
+                            <block wx:else>
+                                <view class="coupon-val">{{coupon.value}}<text> 元</text>
+                                </view>
+                                <view class="coupon-name">{{coupon.name}}</view>
+                            </block>
+                            <view class="coupon-limit">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'元可用'}}</view>
+                        </view>
+                    </view>
+                    <view class="get-area">
+                        <view class="get-btn">{{coupon.received==1?'已':'立即'}}领取</view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="seckill-part" wx:if="{{activity.length>0}}">
+        <view class="tab-experience">
+            <view class="line"></view>
+            <scroll-view class="{{activity.length<4?'style1':''}}" scrollX="true">
+                <view class="item-box {{timeactive==index?'active':''}}" wx:for="{{activity}}" wx:key="id">
+                    <text bindtap="timeToggle" class="activity-title" data-endtime="{{item.endTime}}" data-goods="{{item.goodsList}}" data-id="{{index}}" data-starttime="{{item.startTime}}" data-status="{{item.status}}">{{item.name}}</text>
+                    <view class="desc">{{item.statusNote}}</view>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="remain-time flex-wrap" wx:if="{{!isEnd}}">
+            <view class="fl-title">正在疯抢</view>
+            <image class="icon-time" mode="aspectFit" src="/images/icon_time.png"></image>
+            <text class="label-title">距{{start}}</text>
+            <view class="time-show">
+                <view class="time-part time-bg">
+                    <text class="number">{{days}}</text>
+                </view>
+                <view class="time-part gray">
+                    <text class="number">:</text>
+                </view>
+                <view class="time-part time-bg">
+                    <text class="number">{{hours}}</text>
+                </view>
+                <view class="time-part gray">
+                    <text class="number">:</text>
+                </view>
+                <view class="time-part time-bg">
+                    <text class="number">{{minutes}}</text>
+                </view>
+                <view class="time-part gray">
+                    <text class="number">:</text>
+                </view>
+                <view class="time-part time-bg">
+                    <text class="number">{{seconds}}</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="no-data" wx:if="{{shopGoods.length<=0}}">
+        <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/zw_shop.png"></image>
+        <text>暂无秒杀活动哦~</text>
+    </view>
+    <view class="good-part" wx:if="{{activity.length>0}}">
+        <view bindtap="openGoodDetail" class="good-item flex-wrap border-b" data-goodStatus="{{good.yuyueGoods}}" data-id="{{good.id}}" data-laid="{{good.laid}}" wx:for="{{shopGoods}}" wx:for-item="good" wx:key="id">
+            <view class="left-img">
+                <image class="good-img fade_in" mode="aspectFit" src="{{good.cover}}"></image>
+            </view>
+            <view class="right-intro flex-con">
+                <view class="good-title">{{good.name}}</view>
+                <view class="sold-empty" wx:if="{{good.status==1&&good.limitStock<=0}}">{{good.limitSold}}件已抢光</view>
+                <view style="height:40rpx;" wx:if="{{good.limitStock>0}}">
+                    <view class="sold-percent flex-wrap" wx:if="{{good.status==1}}">
+                        <view class="flex-con">
+                            <view class="percent-show">
+                                <text class="percent-progress" style="width:{{good.limitHadSale}}"></text>
+                                <text class="percent-number">{{good.limitHadSale}}</text>
+                            </view>
+                        </view>
+                        <text class="percent-num">已抢{{good.limitSold}}件</text>
+                    </view>
+                </view>
+                <view class="price" style="margin-top:50rpx;">
+                    <view class="now-price">
+                        <text>￥</text>{{good.price}}</view>
+                    <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                </view>
+                <view class="btn-box">
+                    <view class="cus-btn" wx:if="{{good.status==1&&good.limitStock>0}}">马上抢<image mode="aspectFit" src="/images/icon_white_jiantou.png"></image>
+                    </view>
+                    <view class="cus-btn" wx:if="{{good.status==0}}">即将开抢</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="nomore-tip" wx:if="{{shopGoods.length>0}}">没有更多数据了</view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

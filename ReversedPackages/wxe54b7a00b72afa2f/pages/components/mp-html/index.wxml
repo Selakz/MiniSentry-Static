@@ -1,0 +1,2 @@
+<slot wx:if="{{!nodes[0]}}"></slot>
+<node childs="{{nodes}}" class="_root {{selectable?'_select':''}}" opts="{{[lazyLoad,loadingImg,errorImg,showImgMenu]}}"></node>

@@ -1,0 +1,44 @@
+<view class="teams-wrap">
+    <view class="user-comment">
+        <view class="label-title">全部评论({{commentNum}})</view>
+        <view class="comment-list">
+            <view class="comment-item border-b" wx:for="{{commentList}}" wx:for-item="comment" wx:key="index">
+                <view class="flex-wrap">
+                    <image class="avatar" mode="aspectFill" src="{{comment.avatar}}"></image>
+                    <view class="flex-con">
+                        <text class="name">{{comment.nickname}}</text>
+                    </view>
+                    <text class="time">{{comment.time}}</text>
+                </view>
+                <view class="comment-txt">{{comment.content}}</view>
+                <view class="comment-img" wx:if="{{comment.imgList.length>0}}">
+                    <view catchtap="peiviewImg" class="image-item" data-curimg="{{img}}" data-imgs="{{comment.imgList}}" wx:for="{{comment.imgList}}" wx:for-item="img" wx:key="index">
+                        <image mode="aspectFill" src="{{img}}"></image>
+                    </view>
+                </view>
+                <view class="date-format" hidden="{{!comment.format}}">
+                    <view>规格:{{comment.format}}</view>
+                </view>
+                <view class="merchant-reply" wx:if="{{comment.reply}}"> 掌柜回复：{{comment.reply}} </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>数据加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&commentList.length>0}}">没有更多评价了</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

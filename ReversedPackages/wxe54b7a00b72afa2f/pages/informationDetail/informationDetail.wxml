@@ -1,0 +1,319 @@
+<web-view src="{{articleInfo.wxRealLink}}" wx:if="{{articleInfo.wxRealLink}}"></web-view>
+<block wx:if="{{!articleInfo.wxRealLink}}">
+    <view class="{{fixedShow?'fixed':''}}">
+        <view class="no-data" wx:if="{{articleInfo.length<=0}}">
+            <image mode="aspectFit" src="/images/empty_img.png"></image>
+            <text>暂无相应内容哦~</text>
+        </view>
+        <block wx:else>
+            <block wx:if="{{articleInfo.displayType==1}}">
+                <fold-menu></fold-menu>
+                <block wx:if="{{isPay==0}}">
+                    <view id="topPart">
+                        <view class="detail-video-box" wx:if="{{articleInfo.video}}">
+                            <video controls danmuBtn enableDanmu bindplay="playVideo" id="myVideo" src="{{articleInfo.video}}"></video>
+                        </view>
+                        <view class="detail-con">
+                            <view class="title">{{articleInfo.title}}</view>
+                            <view class="fu-title">
+                                <text class="time">{{articleInfo.time}}</text>
+                                <text class="name">{{articleInfo.from?articleInfo.from:articleInfo.shopName}}</text>
+                                <view class="scan-num">
+                                    <image mode="aspectFit" src="/images/newsimg/icon_brwse1.png"></image>
+                                    <text>{{articleInfo.showNum}}</text>
+                                </view>
+                            </view>
+                            <view class="music-box-wrap" wx:if="{{articleInfo.musicUrl!=''}}">
+                                <view class="music-box">
+                                    <view class="music-name flex-wrap">
+                                        <view bindtap="togglePlay" class="play-btn {{isPlay?'play':''}}">
+                                            <image mode="aspectFit" src="/images/icon_green_play.png"></image>
+                                            <view class="music-symbol">
+                                                <text></text>
+                                                <text></text>
+                                                <text></text>
+                                                <text></text>
+                                                <text></text>
+                                            </view>
+                                        </view>
+                                        <view class="flex-con">
+                                            <view class="name">{{articleInfo.title}}</view>
+                                            <view class="music-progress-wrap">
+                                                <slider activeColor="#09bb07" backgroundColor="#ebebeb" bindchange="musicTimeChange" blockColor="#09bb07" blockSize="{{15}}" disabled="{{playProgressDis}}" max="{{sumPlayTime}}" value="{{curTimeStep}}"></slider>
+                                                <view class="time-show">
+                                                    <text class="past-time">{{curPlaytime}}</text>
+                                                    <text class="sum-time">{{durationTime}}</text>
+                                                </view>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="wxParse">
+                                <mp-html lazyLoad scrollTable selectable content="{{articleInfo.content}}"></mp-html>
+                            </view>
+                        </view>
+                        <view class="recommend-good" wx:if="{{articleInfo.goodsInfo.length>0}}">
+                            <scroll-view class="style{{goodStyle}}" scrollX="{{goodStyle==3}}">
+                                <view bindtap="goodDetail" class="good-item" data-id="{{good.gid}}" wx:for="{{articleInfo.goodsInfo}}" wx:for-item="good" wx:key="index">
+                                    <image mode="aspectFill" src="{{good.cover}}"></image>
+                                    <view class="good-intro">
+                                        <view class="good-name">{{good.name}}</view>
+                                        <view class="good-price">￥<text>{{good.price}}</text>
+                                        </view>
+                                    </view>
+                                </view>
+                            </scroll-view>
+                        </view>
+                        <view class="related-article" wx:if="{{articleInfo.relatedInfo.length>0}}">
+                            <view class="aricle-label">相关推荐</view>
+                            <view class="article-list">
+                                <view bindtap="toInfodetail" class="article-item flex-wrap border-b" data-id="{{item.id}}" wx:for="{{articleInfo.relatedInfo}}" wx:key="index">
+                                    <image class="article-img" mode="aspectFill" src="{{item.cover}}"></image>
+                                    <view class="article-intro flex-con">
+                                        <view class="article-title">{{item.title}}</view>
+                                        <view class="article-scan">
+                                            <image mode="aspectFit" src="/images/newsimg/icon_yd.png"></image>
+                                            <text>{{item.showNum}}</text>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                    <ad style="margin:16rpx auto;" unitId="{{adInfo.informationDetailAdId}}" wx:if="{{adInfo.informationDetailAdOpen==1&&adInfo.informationDetailAdId!=''}}"></ad>
+                    <view class="admire-area" wx:if="{{articleInfo.openReward==1}}">
+                        <view bindtap="showAdmireModal" class="admire-btn">赞赏支持</view>
+                        <view bindtap="showAdmireListModal" class="admire-list" wx:if="{{admireCount!=0}}">
+                            <view class="admire-avatar">
+                                <image class="avatar" mode="aspectFill" src="{{item.avatar}}" wx:if="{{index<10}}" wx:for="{{admireList}}" wx:key="index"></image>
+                            </view>
+                            <view class="admire-tip">{{admireList[0].nickname}}等{{admireCount}}人赞赏过</view>
+                        </view>
+                    </view>
+                    <view class="comment-wrap" id="comment">
+                        <view class="comment-list" wx:if="{{commentList.length>0}}">
+                            <view class="comment-title">热门评论({{articleInfo.commentNum}})</view>
+                            <view class="comment-item flex-wrap border-b" wx:for="{{commentList}}" wx:for-item="comment" wx:key="index">
+                                <image class="avatar fade_in" mode="aspectFit" src="{{comment.avatar}}"></image>
+                                <view class="other-intro flex-con">
+                                    <view class="user-info flex-wrap">
+                                        <text class="name">{{comment.nickname}}</text>
+                                    </view>
+                                    <view catchtap="showCommentmodal" class="comment-txt" data-cid="{{comment.id}}" data-mid="{{comment.mid}}">{{comment.comment}}</view>
+                                    <view class="message-wrap" wx:if="{{comment.replyList.length>0}}">
+                                        <view class="message-info" wx:if="{{comment.replyList.length>0}}">
+                                            <view catchtap="showCommentmodal" class="message-txt" data-cid="{{comment.id}}" data-id="{{comment.id}}" data-mid="{{reply.mid}}" data-nickname="{{reply.nickname}}" wx:for="{{comment.replyList}}" wx:for-item="reply" wx:key="index">
+                                                <text class="nickname">
+                                                    <text class="admin-tag" wx:if="{{reply.mark&&reply.mark.length>0}}">{{reply.mark}}</text>{{reply.nickname}}</text>
+                                                <block wx:if="{{reply.replyMid.length>0}}">
+                                                    <text style="padding:0 6rpx;">回复</text>
+                                                    <text class="nickname">
+                                                        <text class="admin-tag" wx:if="{{reply.replyMark&&reply.replyMark.length>0}}">{{reply.replyMark}}</text>{{reply.replyNickname}}</text>
+                                                </block>
+                                                <text class="mao">：</text>
+                                                <text style="display:inline;">{{reply.comment}}</text>
+                                            </view>
+                                        </view>
+                                        <view class="more-tip" wx:if="{{reply.commentNum.length>20}}">
+                                            <image mode="aspectFit" src="/images/icon_more_tip.png"></image>
+                                        </view>
+                                    </view>
+                                    <view class="comment-time">{{comment.time}}</view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="loading-tip" wx:if="{{showLoading}}">
+                            <view class="icon_load">
+                                <view id="floatingBarsG">
+                                    <view class="blockG" id="rotateG_01"></view>
+                                    <view class="blockG" id="rotateG_02"></view>
+                                    <view class="blockG" id="rotateG_03"></view>
+                                    <view class="blockG" id="rotateG_04"></view>
+                                    <view class="blockG" id="rotateG_05"></view>
+                                    <view class="blockG" id="rotateG_06"></view>
+                                    <view class="blockG" id="rotateG_07"></view>
+                                    <view class="blockG" id="rotateG_08"></view>
+                                </view>
+                            </view>
+                            <text>努力加载中...</text>
+                        </view>
+                        <view class="nomore-tip" wx:if="{{noMoretip&&commentList.length>0}}">没有更多数据了</view>
+                        <view class="no-comment-tip" wx:if="{{commentList.length<=0}}">暂无评论，快来抢沙发~</view>
+                    </view>
+                    <technical-support></technical-support>
+                    <view class="bottom-zhanwei" wx:if="{{articleInfo.allowComment==1}}">
+                        <view class="bottom-opera flex-wrap border-t">
+                            <view bindtap="backIndex" class="opera-icon backindex">
+                                <image mode="aspectFit" src="/images/newsimg/icon_index.png"></image>
+                                <view>首页</view>
+                            </view>
+                            <view class="flex-con">
+                                <view class="pl-tip flex-wrap">
+                                    <image mode="aspectFit" src="/images/newsimg/icon_xpl.png"></image>
+                                    <view class="input-box flex-con">
+                                        <text catchtap="showCommentmodal" class="input">写评论...</text>
+                                    </view>
+                                </view>
+                            </view>
+                            <view bindtap="submitCollection" class="opera-icon">
+                                <image class="pulse {{articleInfo.isCollection==1?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_shoucang_d.png" wx:if="{{articleInfo.isCollection==1}}"></image>
+                                <image class="pulse {{articleInfo.isCollection==0?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_shoucang.png" wx:else></image>
+                                <text class="txt">收藏</text>
+                            </view>
+                            <view bindtap="submitLike" class="opera-icon">
+                                <text class="num" wx:if="{{articleInfo.likeNum!=0}}">{{articleInfo.likeNum}}</text>
+                                <image class="pulse {{articleInfo.isLike==1?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_xqdz_d.png" wx:if="{{articleInfo.isLike==1}}"></image>
+                                <image class="pulse {{articleInfo.isLike==0?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_xqdz.png" wx:else></image>
+                                <text class="txt">点赞</text>
+                            </view>
+                            <view catchtap="showSharemodal" class="opera-icon share-btn">
+                                <text class="num" wx:if="{{articleInfo.shareNum!=0}}">{{articleInfo.shareNum}}</text>
+                                <image mode="aspectFit" src="/images/newsimg/icon_xqfx.png"></image>
+                                <text class="txt">分享</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="hideCommentmodal" class="comment-modal-mask fade_in" wx:if="{{isShowcommentmodal}}"></view>
+                    <view class="comment-modal-con fade_in" wx:if="{{isShowcommentmodal}}">
+                        <input autoFocus="{{isShowcommentmodal}}" bindconfirm="submitComment" bindinput="commentChange" confirmType="send" cursorSpacing="10" placeholder="说点儿什么吧..." value="{{commentTxt}}"></input>
+                    </view>
+                </block>
+                <block wx:if="{{isPay==1}}">
+                    <view class="pay-show-tip">
+                        <view class="detail-con">
+                            <view class="title">{{articleInfo.title}}</view>
+                            <view class="fu-title">
+                                <text class="time">{{articleInfo.time}}</text>
+                                <text class="name">{{articleInfo.from?articleInfo.from:articleInfo.shopName}}</text>
+                            </view>
+                        </view>
+                        <view class="charge-tip"> 本篇收费 <text class="price">￥{{articleInfo.price}}</text>
+                            <text class="tip">(建议开通专属会员免费阅读)</text>
+                        </view>
+                        <view class="pay-tips">
+                            <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/info-pay-tip.png"></image>
+                            <text>本页面为付费阅览，您的打赏是我们更新的最大动力</text>
+                        </view>
+                    </view>
+                    <technical-support></technical-support>
+                    <view class="bottom-zhanwei" style="height:110rpx;">
+                        <view class="bottom-opera border-t" style="height:110rpx;">
+                            <view class="pay-bottom-opera flex-wrap">
+                                <view class="flex-con">
+                                    <view bindtap="paySingleread" class="cus-btn cus-btn-outline" data-id="{{articleInfo.id}}" data-type="single">支付 <text>￥{{articleInfo.price}}</text>
+                                    </view>
+                                </view>
+                                <view class="flex-con">
+                                    <view bindtap="openPayread" class="cus-btn">开通专属会员</view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+            </block>
+            <view class="album-wrap" wx:if="{{articleInfo.displayType==2}}">
+                <view class="photo-wrap">
+                    <swiper bindchange="currentChange">
+                        <swiper-item wx:for="{{phtotImgs}}" wx:key="index">
+                            <image bindtap="peiviewImg" class="slide-image" data-curimg="{{item}}" data-imgs="{{phtotImgs}}" mode="aspectFit" src="{{item}}"></image>
+                        </swiper-item>
+                    </swiper>
+                    <view class="num-label">{{currentImg+1}} / {{phtotImgs.length}}</view>
+                </view>
+                <view class="footer-wrap">
+                    <view class="title">{{articleInfo.title}}</view>
+                    <view class="brow-zan flex-wrap">
+                        <view class="brow flex-con">{{articleInfo.showNum}}人浏览</view>
+                        <view bindtap="submitLike" class="zan-wrap">
+                            <image class="pulse {{articleInfo.isLike==1?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_dzw2.png" wx:if="{{articleInfo.isLike==1}}"></image>
+                            <image class="pulse {{articleInfo.isLike==0?'animated':''}}" mode="aspectFit" src="/images/newsimg/icon_dzw.png" wx:else></image>
+                            <text>{{articleInfo.likeNum}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view bindtap="hideModal" class="admire-modal-mask fade_in" wx:if="{{isShowadmire}}"></view>
+    <view class="admire-modal-con fade_in" wx:if="{{isShowadmire}}">
+        <view bindtap="hideModal" class="close-btn">
+            <image mode="aspectFit" src="/images/newsimg/icon_close.png"></image>
+        </view>
+        <view class="admire-con">
+            <image class="shop-logo" mode="aspectFill" src="{{articleInfo.shopLogo}}"></image>
+            <text class="admire-tips">点赞是美意，打赏是鼓励</text>
+            <view class="admire-input border-b">
+                <text>￥</text>
+                <input bindinput="admireValChange" placeholder="请输入金额" type="digit" value="{{admireVal}}"></input>
+            </view>
+            <view class="paytype-wrap" wx:if="{{payType.length>1}}">
+                <radio-group bindchange="payRadioChange" class="radio-group" wx:if="{{!orderstatus}}">
+                    <view class="radio-wrap">
+                        <label class="radio" wx:if="{{pay.type!=2}}" wx:for="{{payType}}" wx:for-item="pay" wx:key="index">
+                            <radio checked="{{payWay==pay.type}}" color="#fdb052" disabled="{{pay.type==3&&pay.balance<admireVal}}" value="{{pay.type}}"></radio>
+                            <view class="typenote">{{pay.typeNote}} <text wx:if="{{pay.type==3}}">({{pay.balance}})</text>
+                            </view>
+                        </label>
+                    </view>
+                </radio-group>
+            </view>
+            <view bindtap="confirmAdmire" class="admire-btn {{admireVal>0?'':'gray'}}">赞赏支持</view>
+        </view>
+    </view>
+    <view bindtap="hideModal" class="admire-modal-mask fade_in" wx:if="{{isShowadmireList}}"></view>
+    <view class="admire-modal-list" wx:if="{{isShowadmireList}}">
+        <view class="admire-title border-b">
+            <text bindtap="hideModal" class="close">关闭</text>
+        </view>
+        <scroll-view scrollY class="admire-list">
+            <view class="admire-item flex-wrap border-b" wx:for="{{admireList}}" wx:key="index">
+                <image class="avatar" mode="aspectFill" src="{{item.avatar}}"></image>
+                <view class="admire-user">
+                    <text class="user-name">{{item.nickname}}</text>
+                    <text class="time">{{item.time}}</text>
+                </view>
+            </view>
+            <view catchtap="requestAdmirelist" class="load-more" wx:if="{{awardIsmore&&admireList.length>0}}">点击加载更多</view>
+            <view class="no-more" wx:if="{{!awardIsmore&&admireList.length>0}}">没有更多啦~</view>
+        </scroll-view>
+    </view>
+    <view catchtap="hideSharemodal" class="share-modal-mask fade_in" wx:if="{{isShowshare}}"></view>
+    <view class="share-modal fadeInUp" wx:if="{{isShowshare}}">
+        <view class="share-con">
+            <view class="share-style">
+                <view class="style-item">
+                    <button openType="share"></button>
+                    <image mode="aspectFit" src="/images/bargain/icon_share1.png"></image>
+                    <text>发送给朋友</text>
+                </view>
+                <view bindtap="showPoster" class="style-item" data-id="{{goodDetail.id}}">
+                    <image mode="aspectFit" src="/images/bargain/icon_share2.png"></image>
+                    <text>生成海报分享</text>
+                </view>
+            </view>
+            <view catchtap="hideSharemodal" class="cancel-btn border-t">取消分享</view>
+        </view>
+    </view>
+    <view catchtap="hidePoster" class="poster-modal-mask" hidden="{{!isShowposter}}"></view>
+    <view class="poster-modal fadeInUp" hidden="{{!isShowposter}}">
+        <view catchtap="hidePoster" class="close-btn">
+            <image mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <view class="poster-con">
+            <view class="empty_tip" wx:if="{{isDrawfinish==false}}">
+                <image src="/images/empty_img.png"></image>
+                <text>{{tips?tips:'暂无相关海报'}}~</text>
+            </view>
+            <view class="tips" wx:elif="{{!isDrawfinish}}">海报绘制中...</view>
+            <canvas canvasId="myCanvas" class="pic_con" style="width:80%;height:{{canvasH}}px;background-color:#fff;margin:0 auto;" wx:elif="{{isDrawfinish}}"></canvas>
+            <view class="opera-box">
+                <view bindtap="saveImage" class="btn-box bg-orange">
+                    <button type="primary"></button>
+                    <text>保存图片</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}} </view>
+</block>

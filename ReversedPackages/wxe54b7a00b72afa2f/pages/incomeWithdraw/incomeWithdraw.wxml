@@ -1,0 +1,176 @@
+<fold-menu></fold-menu>
+<view class="main-info-show border-b">
+    <view class="info-item border-r">
+        <text>可提现</text>
+        <text class="money" style="color:#15B83B;">￥{{memberInfo.deduct_ktx}}</text>
+    </view>
+    <view class="info-item border-r">
+        <text>已提现</text>
+        <text class="money" style="color:#0094F8;">￥{{memberInfo.deduct_ytx}}</text>
+    </view>
+    <view class="info-item border-r">
+        <text>待审核</text>
+        <text class="money" style="color:#FF2433;">￥{{memberInfo.deduct_dsh}}</text>
+    </view>
+</view>
+<view class="info-opera-wrap">
+    <view class="info-item" wx:if="{{cfgInfo.wxOpen==1}}">
+        <view bindtap="clickUnfold" class="info-item-show flex-wrap border-b" data-type="wechat">
+            <view class="left-label flex-con">
+                <text>微信提现</text>
+            </view>
+            <view class="right-enter">
+                <text>强烈推荐</text>
+                <image class="icon-more" mode="aspectFit" src="/images/icon_xiala_red.png" wx:if="{{isUnfold}}"></image>
+                <image class="icon-more" mode="aspectFit" src="/images/icon_fold_gray.png" wx:if="{{!isUnfold}}"></image>
+            </view>
+        </view>
+        <view class="second-item border-b {{isUnfold?'show':''}}">
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>提现金额</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="moneyChange" placeholder="请输入提现金额" type="digit" value="{{money}}"></input>
+                    <view class="tips" style="padding:0;margin-top:5rpx;color:#999;font-size:24rpx;" wx:if="{{cfgInfo.serviceMsg}}">{{cfgInfo.serviceMsg}}</view>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>姓　　名</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="nameChange" placeholder="请输入姓名" type="text" value="{{name}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap" wx:if="{{cfgInfo.mobileOpen==1}}">
+                <view class="left-label">
+                    <text>手　　机</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="phoneChange" maxlength="11" placeholder="请输入手机" type="number" value="{{phone}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap" wx:if="{{cfgInfo.accountOpen==1}}">
+                <view class="left-label">
+                    <text>账号信息</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="accountChange" placeholder="请输入账号信息" type="text" value="{{account}}"></input>
+                </view>
+            </view>
+            <view bindtap="confirmSubmit" class="confirm-btn">确定提交</view>
+        </view>
+    </view>
+    <view class="info-item" wx:if="{{cfgInfo.zfbOpen==1}}">
+        <view bindtap="clickUnfold" class="info-item-show flex-wrap border-b" data-type="alixcx">
+            <view class="left-label flex-con">
+                <text>支付宝提现</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more" mode="aspectFit" src="/images/icon_xiala_red.png" wx:if="{{isAlixcx}}"></image>
+                <image class="icon-more" mode="aspectFit" src="/images/icon_fold_gray.png" wx:if="{{!isAlixcx}}"></image>
+            </view>
+        </view>
+        <view class="second-item border-b {{isAlixcx?'show':''}}">
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>提现金额</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="alipayChange" data-type="alipayMoney" placeholder="请输入提现金额" type="digit" value="{{alipayMoney}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>姓　　名</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="alipayChange" data-type="alipayName" placeholder="请输入姓名" type="text" value="{{alipayName}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap" wx:if="{{cfgInfo.zfbOpen==1}}">
+                <view class="left-label">
+                    <text>账号信息</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="alipayChange" data-type="alipayAccount" placeholder="请输入账号信息" type="text" value="{{alipayAccount}}"></input>
+                </view>
+            </view>
+            <button bindtap="confirmZfbSubmit" class="confirm-btn">确定提交</button>
+        </view>
+    </view>
+    <view class="info-item" wx:if="{{cfgInfo.bankOen==1}}">
+        <view bindtap="clickUnfold" class="info-item-show flex-wrap border-b" data-type="bank">
+            <view class="left-label flex-con">
+                <text>银行卡提现</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more" mode="aspectFit" src="/images/icon_xiala_red.png" wx:if="{{isBankUnfold}}"></image>
+                <image class="icon-more" mode="aspectFit" src="/images/icon_fold_gray.png" wx:if="{{!isBankUnfold}}"></image>
+            </view>
+        </view>
+        <view class="second-item border-b {{isBankUnfold?'show':''}}">
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>提现金额</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="bankmoneyChange" placeholder="请输入提现金额" type="digit" value="{{bankmoney}}"></input>
+                    <view class="tips" style="padding:0;margin-top:5rpx;color:#999;font-size:24rpx;" wx:if="{{cfgInfo.serviceMsg}}">{{cfgInfo.serviceMsg}}</view>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>姓　　名</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="usernameChange" placeholder="请输入姓名" type="text" value="{{username}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap" wx:if="{{cfgInfo.bankMobileOpen==1}}">
+                <view class="left-label">
+                    <text>手　　机</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="userphoneChange" maxlength="11" placeholder="请输入手机" type="number" value="{{userphone}}"></input>
+                </view>
+            </view>
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>银行名称</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <picker bindchange="bindBankChange" range="{{bankList}}" rangeKey="bank" value="{{bankIndex}}">
+                        <view class="picker {{bankList[bankIndex].bank?'':'gray'}}"> {{bankList[bankIndex].bank?bankList[bankIndex].bank:'请选择银行名称'}} </view>
+                        <image mode="aspectFit" src="/images/icon_fold_gray.png"></image>
+                    </picker>
+                </view>
+            </view>
+            <view style="color:red;font-size:24rpx;color:#999;padding-left:230rpx;margin-bottom:10rpx;">注：仅支持可选银行</view>
+            <view class="info-item-show flex-wrap">
+                <view class="left-label">
+                    <text>银行账号</text>
+                </view>
+                <view class="right-enter flex-con">
+                    <input bindinput="cardnumChange" placeholder="请输入银行卡号" type="number" value="{{cardnum}}"></input>
+                </view>
+            </view>
+            <view bindtap="confirmBankSubmit" class="confirm-btn">确定提交</view>
+        </view>
+    </view>
+    <view bindtap="towithdrawRecord" class="info-item">
+        <view class="info-item-show flex-wrap border-b">
+            <view class="left-label flex-con">
+                <text>提现申请记录</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+            </view>
+        </view>
+    </view>
+    <view class="withdraw-tips" wx:if="{{cfgInfo.desc!=''}}">提现说明：<text>{{cfgInfo.desc}}</text>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

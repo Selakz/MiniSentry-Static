@@ -1,0 +1,7 @@
+<view bindtap="hideTip" class="reply-modal-mask" wx:if="{{isShowkfreply}}"></view>
+<view class="reply-modal" wx:if="{{isShowkfreply}}">
+    <view class="reply-title">客服提示</view>
+    <text class="reply-tips">{{replyTips}}</text>
+    <view class="kefu-btn" style="background-color:{{navColor?navColor:''}};">立即回复 <button bindcontact="contactRecord" class="contact-btn" openType="contact" sendMessageImg="{{sendMessage&&sendMessage.img?sendMessage.img:''}}" sendMessagePath="{{sendMessage&&sendMessage.path?sendMessage.path:''}}" sendMessageTitle="{{sendMessage&&sendMessage.title?sendMessage.title:''}}" sessionFrom="{{sessionForm}}" showMessageCard="{{sendMessage?true:false}}"></button>
+    </view>
+</view>

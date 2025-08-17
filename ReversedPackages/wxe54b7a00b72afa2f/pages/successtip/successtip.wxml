@@ -1,0 +1,18 @@
+<view class="pay-success" wx:if="{{orderDetail}}">
+    <view class="success-tip">
+        <view class="title">{{orderDetail.shopName}}</view>
+        <view class="img-box">
+            <image mode="aspectFit" src="/images/icon_chenggong.png"></image>
+        </view>
+        <view class="desc">支付成功</view>
+        <view class="money">￥{{orderDetail.money}}</view>
+        <view class="infor-wrap">
+            <view class="infor-item">支付方式：{{orderDetail.payType}}</view>
+            <view class="infor-item">支付时间：{{orderDetail.payTime}}</view>
+        </view>
+        <view class="btn-wrap">
+            <view bindtap="backIndex" class="btn">完成</view>
+        </view>
+    </view>
+    <ad style="margin:16rpx auto;" unitId="{{adInfo.payShortAdId}}" wx:if="{{adInfo.payShortAdOpen==1&&adInfo.payShortAdId!=''}}"></ad>
+</view>

@@ -1,0 +1,3 @@
+<button catchgetphonenumber="getPhoneNumber" class="phone-button" openType="getPhoneNumber"></button>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

@@ -1,0 +1,70 @@
+<fold-menu></fold-menu>
+<view class="page-con">
+    <view class="goodlist-container">
+        <view class="search-wrap flex-wrap">
+            <view class="search-box flex-con">
+                <view catchtap="showSearchtype" class="search-type">
+                    <text wx:if="{{type==2}}">全部</text>
+                    <text wx:if="{{type==0}}">产品</text>
+                    <text wx:if="{{type==1}}">商品</text>
+                    <image mode="aspectFit" src="/images/xiala_more.png"></image>
+                </view>
+                <view class="search-modal" wx:if="{{isShowtype}}">
+                    <text catchtap="chooseSearchtype" class="border-b" data-type="2">全部</text>
+                    <text catchtap="chooseSearchtype" data-type="0">产品</text>
+                    <text catchtap="chooseSearchtype" data-type="1">商品</text>
+                </view>
+                <input bindconfirm="searchGood" bindinput="searchValChange" confirmType="search" placeholder="请输入搜索关键字" placeholderStyle="color:#bbb;" type="text" value="{{searchVal}}"></input>
+            </view>
+            <view bindtap="searchGood" class="search-btn">搜索</view>
+        </view>
+        <view class="no-data" wx:if="{{shopGoods.length<=0}}">
+            <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/zw_shop.png"></image>
+            <text>暂无对应商品哦~</text>
+        </view>
+        <view class="specific-use-tip" wx:if="{{ctype==2&&shopGoods.length>0}}"> 以下商品可以使用<block wx:if="{{climit>0}}">满{{climit}}减{{cvalue}}</block>的优惠券 </view>
+        <block wx:if="{{shopGoods.length>0}}">
+            <view class="good-list-wrap">
+                <view class="good-list good-view2">
+                    <view bindtap="goodDetail" class="good-item" data-id="{{good.id}}" data-independent="{{good.independent}}" wx:for="{{shopGoods}}" wx:for-item="good" wx:key="index">
+                        <view class="item-wrap">
+                            <view class="good-image">
+                                <image class="img" mode="aspectFill" src="{{good.cover}}"></image>
+                                <text class="good-img-label" style="background:{{themeColor1?themeColor1:'#F94700'}};" wx:if="{{good.listLabel}}">{{good.listLabel}}</text>
+                                <view class="no-good" wx:if="{{good.stock<=0}}">售罄</view>
+                            </view>
+                            <view class="good-intro">
+                                <view class="good-title">
+                                    <text class="seckill-label" wx:if="{{good.seckill==1}}">秒杀</text>{{good.name}}</view>
+                                <view class="price-buy"> ￥<text class="now-price">{{good.price}}</text>
+                                    <text class="origin-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</text>
+                                </view>
+                                <view catchtap="addtoCart" class="good-add" data-curgood="{{good}}" data-gid="{{good.id}}" data-isformat="{{good.hasFormat}}">
+                                    <image class="img" mode="aspectFit" src="/images/icon_gwc_black.png"></image>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <view class="loading-tip" style="padding-bottom:{{paddingBottom}}px" wx:if="{{showLoading}}">
+                <view class="icon_load">
+                    <view id="floatingBarsG">
+                        <view class="blockG" id="rotateG_01"></view>
+                        <view class="blockG" id="rotateG_02"></view>
+                        <view class="blockG" id="rotateG_03"></view>
+                        <view class="blockG" id="rotateG_04"></view>
+                        <view class="blockG" id="rotateG_05"></view>
+                        <view class="blockG" id="rotateG_06"></view>
+                        <view class="blockG" id="rotateG_07"></view>
+                        <view class="blockG" id="rotateG_08"></view>
+                    </view>
+                </view>
+                <text>努力加载中...</text>
+            </view>
+            <view class="nomore-tip" wx:if="{{noMoretip&&shopGoods.length>0}}">没有更多数据了</view>
+            <view class="bottom-block" wx:if="{{!showLoading&&!noMoretip}}"></view>
+        </block>
+    </view>
+    <buy-modal curGoodinfo="{{curGoodinfo}}"></buy-modal>
+</view>

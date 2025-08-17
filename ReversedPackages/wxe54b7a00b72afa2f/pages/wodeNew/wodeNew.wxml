@@ -1,0 +1,280 @@
+<view style="background-color:#fff;padding:0 20rpx;" wx:if="{{followOpen==1}}">
+    <official-account></official-account>
+</view>
+<block wx:if="{{mineInfo.styleType==1}}">
+    <view class="top-info">
+        <button catchtap="getUserInfo" wx:if="{{slient==1}}"></button>
+        <view bindtap="openSettingPage" class="shezhi-btn">
+            <image mode="aspectFit" src="/images/icon_mine_set.png"></image>
+        </view>
+        <image src="{{mineInfo.background?mineInfo.background:'http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/yy_ditu.png'}}"></image>
+        <view class="user-info">
+            <image catchtap="tomyProfile" class="avatar" src="{{userInfo.avatar}}"></image>
+            <view class="member-level" wx:if="{{mineInfo.level}}">
+                <image src="/images/icon_fx_vip.png"></image> {{mineInfo.level}} </view>
+            <view class="name-wrap">
+                <text class="name">{{userInfo.nickname}}</text>
+                <view class="icon-tongbu">
+                    <image mode="aspectFit" src="/images/icon_tongbu.png"></image>
+                    <button catchtap="getUserInfo"></button>
+                </view>
+                <view class="MemberNumber" style="margin-top: 0;">会员编号：{{showId}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="mine-shortcut-menu" wx:if="{{mineInfo.navList.length>0}}">
+        <view bindtap="toMybank" class="shortcut-item" wx:if="{{mineInfo.navList[0].open==1}}">
+            <image src="{{mineInfo.navList[0].icon}}"></image>
+            <text>{{mineInfo.navList[0].name}}</text>
+        </view>
+        <view bindtap="toCardpage" class="shortcut-item" wx:if="{{mineInfo.navList[1].open==1}}">
+            <image src="{{mineInfo.navList[1].icon}}"></image>
+            <text>{{mineInfo.navList[1].name}}</text>
+        </view>
+        <view bindtap="toVippage" class="shortcut-item" wx:if="{{mineInfo.navList[2].open==1}}">
+            <image src="{{mineInfo.navList[2].icon}}"></image>
+            <text>{{mineInfo.navList[2].name}}</text>
+        </view>
+    </view>
+    <view class="widgets-wrap">
+        <view bindtap="toMyshopOrder" class="widgets-item border-b" wx:if="{{mineInfo.myddShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_dingdan.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myddName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyOrder" class="widgets-item border-b" wx:if="{{mineInfo.bespeakShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_wdyy.png"></image>
+            <text class="widgets-info-name">{{mineInfo.bespeakName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyComment" class="widgets-item border-b" wx:if="{{mineInfo.myplShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_pinglun.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myplName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyGroup" class="widgets-item border-b" wx:if="{{mineInfo.myptShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_pt.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myptName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyCoupon" class="widgets-item border-b" wx:if="{{mineInfo.myyhqShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_yhq.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myyhqName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+    </view>
+    <view class="widgets-wrap">
+        <view bindtap="toMyChangeReward" class="widgets-item border-b" wx:if="{{mineInfo.myyqmShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_dhui.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myyqmName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyfx" class="widgets-item border-b" wx:if="{{mineInfo.myfxShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_fx.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myfxName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyjfShop" class="widgets-item border-b" wx:if="{{mineInfo.jfshopShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_jf.png"></image>
+            <text class="widgets-info-name">{{mineInfo.jfshopName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toGeReward" class="widgets-item border-b" wx:if="{{mineInfo.lotteryShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_cj1.png"></image>
+            <text class="widgets-info-name">{{mineInfo.lotteryName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toSubscribe" class="widgets-item border-b" data-title="{{mineInfo.subscribeName}}" wx:if="{{mineInfo.subscribeShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_dy_y.png"></image>
+            <text class="widgets-info-name">{{mineInfo.subscribeName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyAddress" class="widgets-item border-b" wx:if="{{mineInfo.myaddrShow==1}}">
+            <image class="icon-item" src="/images/mineicon/icon_dz.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myaddrName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toMyCollect" class="widgets-item border-b" wx:if="{{mineInfo.myscShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_shoucang.png"></image>
+            <text class="widgets-info-name">{{mineInfo.myscName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="makeCall" class="widgets-item border-b" data-mobile="{{mobile}}" wx:if="{{mineInfo.serviceShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_dianhua2.png"></image>
+            <text class="widgets-info-name">{{mineInfo.serviceName}}</text>
+            <view class="tel">{{mobile}}</view>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+        <view bindtap="toAboutUs" class="widgets-item border-b" wx:if="{{mineInfo.aboutusShow==1}}">
+            <image class="icon-item" src="/images/mineicon/yy_guanyu.png"></image>
+            <text class="widgets-info-name">{{mineInfo.aboutusName}}</text>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+    </view>
+    <view class="widgets-wrap">
+        <view bindtap="toTechnicalPage" class="widgets-item" data-onoff="2" wx:if="{{mineInfo.appletadShow==1}}">
+            <image class="icon-item" src="/images/mineicon/mini.png"></image>
+            <view class="widgets-info-name flex-wrap">
+                <text>{{mineInfo.appletadName}}</text>
+                <image mode="aspectFit" src="/images/hot.png" wx:if="{{!appletad}}"></image>
+            </view>
+            <image class="widgets-enter" mode="aspectFit" src="/images/icon_more_enter.png"></image>
+        </view>
+    </view>
+    <view style="height:2rpx;"></view>
+    <technical-support></technical-support>
+</block>
+<block wx:if="{{mineInfo.styleType==2}}">
+    <view class="new-user-infor">
+        <image class="user-bg" src="{{mineInfo.background?mineInfo.background:'http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/yy_ditu.png'}}"></image>
+        <button catchtap="getUserInfo" wx:if="{{slient==1}}"></button>
+        <view bindtap="openSettingPage" class="shezhi-btn">
+            <image mode="aspectFit" src="/images/icon_mine_set.png"></image>
+        </view>
+        <view class="user-wrap">
+            <view class="user-infor flex-wrap">
+                <view class="avatar">
+                    <image mode="aspectFit" src="{{userInfo.avatar}}"></image>
+                    <view class="new-member-level" wx:if="{{mineInfo.level}}">
+                        <image src="/images/icon_fx_vip.png"></image> {{mineInfo.level}} </view>
+                </view>
+                <view class="nickname flex-con">
+                    <text>{{userInfo.nickname}}</text>
+                    <view class="tb-btn">
+                        <image mode="aspectFit" src="/images/mineicon/gx.png"></image>
+                        <button catchtap="getUserInfo"></button>
+                    </view>
+                    <view class="MemberNumber">会员编号：{{showId}}</view>
+                </view>
+            </view>
+        </view>
+        <view class="member-enter flex-wrap">
+            <view class="desc flex-con">
+                <image mode="aspectFit" src="/images/mineicon/icon_newvip.png"></image>
+                <text>会员卡</text>
+            </view>
+            <view bindtap="toCardpage" class="right-con">
+                <view class="open-btn" wx:if="{{mineInfo.haveCard==0}}">开通会员</view>
+                <view class="card-enter" wx:if="{{mineInfo.haveCard==1}}">
+                    <text>进入会员中心</text>
+                    <image mode="aspectFit" src="/images/mineicon/icon_right_gray.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="mine-shortcut-menu" wx:if="{{mineInfo.navList.length>0}}">
+        <view bindtap="toMybank" class="shortcut-item" wx:if="{{mineInfo.navList[0].open==1}}">
+            <image mode="aspectFit" src="{{mineInfo.navList[0].icon}}"></image>
+            <text>{{mineInfo.navList[0].name}}</text>
+        </view>
+        <view bindtap="toCardpage" class="shortcut-item" wx:if="{{mineInfo.navList[1].open==1}}">
+            <image mode="aspectFit" src="{{mineInfo.navList[1].icon}}"></image>
+            <text>{{mineInfo.navList[1].name}}</text>
+        </view>
+        <view bindtap="toVippage" class="shortcut-item" wx:if="{{mineInfo.navList[2].open==1}}">
+            <image mode="aspectFit" src="{{mineInfo.navList[2].icon}}"></image>
+            <text>{{mineInfo.navList[2].name}}</text>
+        </view>
+    </view>
+    <view class="service-wrap">
+        <view class="title-wrap border-b"> {{mineInfo.myserviceTitle}} </view>
+        <view class="service-list">
+            <view bindtap="toMyshopOrder" class="service-item" wx:if="{{mineInfo.myddShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_dd.png"></image>
+                <text>{{mineInfo.myddName}}</text>
+            </view>
+            <view bindtap="toMyOrder" class="service-item" wx:if="{{mineInfo.bespeakShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_yd.png"></image>
+                <text>{{mineInfo.bespeakName}}</text>
+            </view>
+            <view bindtap="toMyCoupon" class="service-item" wx:if="{{mineInfo.myyhqShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_coupon.png"></image>
+                <text>{{mineInfo.myyhqName}}</text>
+            </view>
+            <view bindtap="toMyGroup" class="service-item" wx:if="{{mineInfo.myptShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_pt.png"></image>
+                <text>{{mineInfo.myptName}}</text>
+            </view>
+            <view bindtap="toMyCollect" class="service-item" wx:if="{{mineInfo.myscShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_sc.png"></image>
+                <text>{{mineInfo.myscName}}</text>
+            </view>
+            <view bindtap="toMyChangeReward" class="service-item" wx:if="{{mineInfo.myyqmShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/icon_dhong.png"></image>
+                <text>{{mineInfo.myyqmName}}</text>
+            </view>
+            <view bindtap="toMyjfShop" class="service-item" wx:if="{{mineInfo.jfshopShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_jf.png"></image>
+                <text>{{mineInfo.jfshopName}}</text>
+            </view>
+            <view bindtap="toGeReward" class="service-item" wx:if="{{mineInfo.lotteryShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/icon_cj.png"></image>
+                <text>{{mineInfo.lotteryName}}</text>
+            </view>
+            <view bindtap="toSubscribe" class="service-item" data-title="{{mineInfo.subscribeName}}" wx:if="{{mineInfo.subscribeShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/icon_dy.png"></image>
+                <text>{{mineInfo.subscribeName}}</text>
+            </view>
+            <view bindtap="toMyComment" class="service-item" wx:if="{{mineInfo.myplShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_pl.png"></image>
+                <text>{{mineInfo.myplName}}</text>
+            </view>
+            <view bindtap="toMyfx" class="service-item" wx:if="{{mineInfo.myfxShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_fx.png"></image>
+                <text>{{mineInfo.myfxName}}</text>
+            </view>
+            <view bindtap="toMyAddress" class="service-item" wx:if="{{mineInfo.myaddrShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_addr.png"></image>
+                <text>{{mineInfo.myaddrName}}</text>
+            </view>
+            <view bindtap="makeCall" class="service-item" data-mobile="{{mobile}}" wx:if="{{mineInfo.serviceShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_kf.png"></image>
+                <text>{{mineInfo.serviceName}}</text>
+            </view>
+            <view bindtap="toAboutUs" class="service-item" wx:if="{{mineInfo.aboutusShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_us.png"></image>
+                <text>{{mineInfo.aboutusName}}</text>
+            </view>
+            <view bindtap="toTechnicalPage" class="service-item" data-onoff="2" wx:if="{{mineInfo.appletadShow==1}}">
+                <image class="icon" mode="aspectFit" src="/images/mineicon/new_xcx.png"></image>
+                <text>{{mineInfo.appletadName}}</text>
+                <view class="label" wx:if="{{!appletad}}">
+                    <image mode="aspectFit" src="/images/mineicon/new_hot.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <technical-support></technical-support>
+</block>
+<view class="get-userinfo-modal" wx:if="{{slient==1&&isShowgetuser}}">
+    <view class="get-userinfo">
+        <view class="label-title">小程序授权提示</view>
+        <view class="tipx-txt">允许小程序获得你的头像昵称信息</view>
+        <view class="flex-wrap border-t" style="padding:10rpx 0;">
+            <view bindtap="hideGetuser" class="btn flex-con border-r">取消</view>
+            <view class="btn flex-con confirm-btn">确定 <button catchtap="getUserInfo" wx:if="{{canUseGetProfile}}"></button>
+                <button bindgetuserinfo="oldGetUserInfo" openType="getUserInfo" wx:else></button>
+            </view>
+        </view>
+    </view>
+</view>
+<privacy-props></privacy-props>
+<view class="get-userinfo-modal" wx:if="{{Custom_avatar_nickname==1}}">
+    <view class="get-userinfo">
+        <view class="label-title">设置昵称头像提示</view>
+        <view class="tipx-txt">允许用户自定义设置头像昵称信息</view>
+        <button bind:chooseavatar="onChooseAvatar" class="avatar-wrapper" openType="chooseAvatar">
+            <image class="avatar" src="{{avatarUrl?avatarUrl:defaultImg}}"></image>
+        </button>
+        <view class="nickname">
+            <view class="title">昵称：</view>
+            <input bindinput="bindnickname" class="weui-input" value="{{nicknamevalue}}" placeholder="请输入昵称" type="nickname"></input>
+        </view>
+        <view class="flex-wrap border-t" style="padding:10rpx 0;">
+            <view bindtap="hideGetuserCustom" class="btn flex-con border-r">取消</view>
+            <view bindtap="Submit" class="btn flex-con confirm-btn">设置</view>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

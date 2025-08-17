@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "中奖纪录",
+  "enablePullDownRefresh": true,
+  "backgroundTextStyle": "dark",
+  "navigationBarBackgroundColor": "#7b60ea",
+  "navigationBarTextStyle": "white"
+}

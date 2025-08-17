@@ -1,0 +1,42 @@
+<view bindtap="hideModal" catchtouchmove="stoptouchmove" class="modal-mask {{isShowmodal?'show':''}}"></view>
+<view class="buy-modal  {{isShowmodal?'show':''}}">
+    <view class="good-info-choose border-b">
+        <view class="good-pic-name">
+            <image bindtap="singlePeiviewImg" class="good-pic" data-curimg="{{curImgformat.img?curImgformat.img:curGoodinfo.cover}}" data-imgs="{{curImgformat.img?curImgformat.img:curGoodinfo.cover}}" mode="aspectFill" src="{{curImgformat.img?curImgformat.img:curGoodinfo.cover}}"></image>
+            <view class="name-info">
+                <text class="name">{{curGoodinfo.name}}</text>
+                <text class="price">￥{{chooseGuige.price?chooseGuige.price:curGoodinfo.price}}</text>
+            </view>
+            <image bindtap="hideModal" class="close-btn" mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <scroll-view scrollY class="format-wrap" style="padding:10rpx 0;max-height:500rpx;" wx:if="{{curGoodinfo.formatList.length>0}}">
+            <view class="guige-info" wx:for="{{curGoodinfo.formatList}}" wx:key="index">
+                <view class="guige-item">
+                    <text class="guige-name">{{item.name}}</text>
+                    <view class="guige-list">
+                        <view catchtap="chooseGuige" class="guige-text {{format.checked?'active':''}}" data-disabled="{{format.noCheck}}" data-findex="{{format.fIndex}}" data-index="{{index}}" wx:for="{{item.value}}" wx:for-item="format" wx:key="index">
+                            <image mode="aspecFit" src="{{format.img}}" wx:if="{{format.img&&format.fIndex==0}}"></image>
+                            <text class="{{format.checked?'active':''}} {{format.noCheck?'disabled':''}}">{{format.name}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+        <view class="buy-number flex-wrap border-t">
+            <view class="remain-number flex-con">
+                <text class="text">购买数量:</text>
+                <text class="text remain">剩余{{chooseGuige.stock?chooseGuige.stock:curGoodinfo.stock}}件</text>
+            </view>
+            <view class="change-num">
+                <text bindtap="changeNum" class="text minus {{buyNumber<=1?'disabled':''}}" data-type="minus">-</text>
+                <input bindinput="numChange" class="number" type="number" value="{{buyNumber}}"></input>
+                <text bindtap="changeNum" class="text add {{buyNumber>=chooseGuige.stock?'disabled':''}}" data-type="add">+</text>
+            </view>
+        </view>
+    </view>
+    <view class="btn-area">
+        <view bindtap="confirmAddcart" class="btn confirm-addcart" data-gid="{{curGoodinfo.id}}" wx:if="{{modalOperaType=='addcart'}}">确定</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

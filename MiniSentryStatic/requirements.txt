@@ -1,0 +1,12 @@
+bs4==0.0.2
+graphviz==0.20.3
+loguru==0.7.0
+lxml==5.3.0
+matplotlib==3.8.0
+networkx==3.4.2
+psutil==6.1.0
+PyYAML==6.0.1
+fastapi==0.103.0
+uvicorn==0.23.2
+urllib3==2.0.4
+python-multipart==0.0.20

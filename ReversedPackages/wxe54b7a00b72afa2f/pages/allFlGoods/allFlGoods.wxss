@@ -1,0 +1,208 @@
+page {
+	background-color: #fff;
+	border: none;
+	height: 100%
+}
+
+.search-wrap {
+	box-sizing: border-box;
+	left: 0;
+	padding: 15rpx 0;
+	position: fixed;
+	top: 0;
+	width: 100%;
+	z-index: 10
+}
+
+.search-container {
+	background-color: #f2f2f2;
+	border-radius: 40rpx;
+	box-sizing: border-box;
+	font-size: 0;
+	height: 80rpx;
+	line-height: 80rpx;
+	margin: 0 auto;
+	padding: 0 20rpx;
+	text-align: left;
+	width: 95%
+}
+
+.search-wrap image {
+	height: 36rpx;
+	margin-right: 10rpx;
+	width: 36rpx
+}
+
+.search-wrap image,
+.search-wrap text {
+	display: inline-block;
+	vertical-align: middle
+}
+
+.search-wrap text {
+	color: #999;
+	font-size: 28rpx
+}
+
+.flgoods-wrap,
+.flgoods-wrap scroll-view {
+	box-sizing: border-box;
+	height: 100%
+}
+
+.flgoods-wrap scroll-view {
+	float: left
+}
+
+.flgoods-wrap .left-scroll-view {
+	background-color: #fff;
+	width: 25%
+}
+
+.flgoods-wrap .right-scroll-view {
+	background-color: #fff;
+	width: 75%
+}
+
+.left-good-fl .good-flname {
+	color: #333;
+	font-size: 28rpx;
+	line-height: 1.3;
+	padding: 30rpx 15rpx;
+	position: relative;
+	text-align: center;
+	transition: all .3s
+}
+
+.left-good-fl .good-flname.active {
+	background-color: #fff;
+	color: #ff8132
+}
+
+.left-good-fl .good-flname.border-b:after {
+	background-color: #dfdfdf;
+	bottom: -1rpx
+}
+
+.left-good-fl .good-flname .chooseNum {
+	background-color: #ff2a37;
+	border-radius: 16rpx;
+	box-sizing: border-box;
+	color: #fff;
+	font-size: 24rpx;
+	height: 32rpx;
+	line-height: 32rpx;
+	min-width: 32rpx;
+	padding: 0 4rpx;
+	position: absolute;
+	right: 10rpx;
+	text-align: center;
+	top: 10rpx
+}
+
+.fl-img {
+	border-radius: 6rpx;
+	display: block;
+	height: 158rpx;
+	margin: 0 auto;
+	width: 92%
+}
+
+.flname-title {
+	color: #333;
+	font-size: 32rpx;
+	padding: 30rpx 20rpx;
+	text-align: center
+}
+
+.flname-title text {
+	display: inline-block;
+	position: relative;
+	text-align: center
+}
+
+.flname-title text:after,
+.flname-title text:before {
+	background-color: #ccc;
+	content: "";
+	height: 1px;
+	left: -60rpx;
+	position: absolute;
+	top: 49%;
+	transform: scaleY(.5);
+	width: 45rpx
+}
+
+.flname-title text:after {
+	left: auto;
+	right: -60rpx
+}
+
+.good-list-item {
+	margin-bottom: 20rpx
+}
+
+.second-goodfl {
+	overflow: hidden;
+	padding: 0 2%
+}
+
+.second-item {
+	box-sizing: border-box;
+	float: left;
+	margin-bottom: 10rpx;
+	width: 33.33%
+}
+
+.second-item image {
+	display: block;
+	height: 100rpx;
+	margin: 0 auto;
+	width: 100rpx
+}
+
+.second-item text {
+	color: #666;
+	display: block;
+	font-size: 27rpx;
+	line-height: 1.8;
+	margin-top: 12rpx;
+	overflow: hidden;
+	text-align: center;
+	text-overflow: ellipsis;
+	white-space: nowrap
+}
+
+.cart-enter {
+	border-radius: 50%;
+	bottom: 20rpx;
+	box-sizing: border-box;
+	height: 80rpx;
+	left: 20rpx;
+	padding: 18rpx;
+	position: fixed;
+	width: 80rpx;
+	z-index: 10
+}
+
+.cart-enter image {
+	display: block;
+	height: 100%;
+	width: 100%
+}
+
+.cart-enter .num {
+	background-color: #e6231f;
+	border-radius: 32rpx;
+	box-sizing: border-box;
+	color: #fff;
+	font-size: 20rpx;
+	height: 32rpx;
+	line-height: 30rpx;
+	min-width: 32rpx;
+	padding: 0 5rpx;
+	position: absolute;
+	right: -8rpx;
+	text-align: center;
+	top: -8rpx
+}

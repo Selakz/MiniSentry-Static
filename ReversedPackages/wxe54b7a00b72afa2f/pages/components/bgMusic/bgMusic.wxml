@@ -1,0 +1,10 @@
+<view bindtap="_togglePlay" class="music-btn {{isPlay?'':'hide'}}" wx:if="{{hasMusic}}">
+    <view class="music-symbol {{isPlay?'play':'stop'}}" wx:if="{{isPlay}}">
+        <text></text>
+        <text></text>
+        <text></text>
+        <text></text>
+        <text></text>
+    </view>
+    <view class="hide-icon" wx:else></view>
+</view>

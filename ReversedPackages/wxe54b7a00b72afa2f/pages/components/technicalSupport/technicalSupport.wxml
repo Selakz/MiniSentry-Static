@@ -1,0 +1,11 @@
+<view bindtap="toTechnicalPage" class="technical-support" data-onoff="{{supportOpen}}" wx:if="{{openWatermark==1}}">
+    <image class="company-logo" mode="aspectFit" src="{{watermarkLogo}}" wx:if="{{watermarkLogo}}"></image>
+    <view class="text-wrap">
+        <text class="text">{{watermark}}v{{curVersion}}</text>
+        <view catchtap="supportMakecall" class="call-icon" data-mobile="{{supportMobile}}" wx:if="{{supportOpen==1&&supportMobile}}">
+            <image class="icon-tel" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_support_tel.png"></image>
+            <text class="tel">拨打电话</text>
+        </view>
+    </view>
+    <view class="make-applet" wx:if="{{supportOpen==1}}">做一样的小程序</view>
+</view>

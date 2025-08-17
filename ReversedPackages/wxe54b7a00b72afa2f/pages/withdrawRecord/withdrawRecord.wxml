@@ -1,0 +1,35 @@
+<fold-menu></fold-menu>
+<view class="record-list">
+    <view class="record-item" wx:for="{{withdrawList}}" wx:for-item="withdraw" wx:key="index">
+        <view class="flex-wrap border-b">
+            <text class="flex-con">{{withdraw.type}}</text>
+            <view class="income-source {{withdraw.statusCode==1?'green':''}} {{withdraw.statusCode==2?'red':''}}">{{withdraw.status}}<text wx:if="{{withdraw.statusCode==2}}">({{withdraw.statusNote}})</text>
+            </view>
+        </view>
+        <view class="flex-wrap">
+            <text class="time flex-con">{{withdraw.time}}</text>
+            <view class="income">- <text>{{withdraw.money}}</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>努力加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&withdrawList.length>0}}">没有更多数据了</view>
+<view class="empty_tip" wx:if="{{withdrawList.length<=0}}">
+    <image src="/images/empty_img.png"></image>
+    <text>暂无提现申请记录~</text>
+</view>

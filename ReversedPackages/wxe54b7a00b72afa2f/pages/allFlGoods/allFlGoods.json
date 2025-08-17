@@ -1,0 +1,7 @@
+{
+	"navigationBarTitleText": "",
+	"enablePullDownRefresh": true,
+	"usingComponents": {
+		"form-container": "/pages/components/form-container/form-container"
+	}
+}

@@ -1,0 +1,20 @@
+<view class="share_wrap">
+    <view class="pic_con">
+        <block wx:if="{{sharedata.shareUrl.length>0}}">
+            <image class="fade_in pic_ad" mode="aspectFit" src="{{tempFilePathShow}}" wx:if="{{tempFilePathShow.length>0}}"></image>
+        </block>
+        <image class="fade_in pic_place" mode="aspectFit" src="/images/img_place.png" wx:if="{{sharedata.shareUrl.length<=0}}"></image>
+    </view>
+    <view class="opera-box">
+        <view class="btn-box bg-orange">
+            <button openType="share" type="primary"></button>
+            <text>分享给朋友</text>
+        </view>
+        <view bindtap="saveImage" class="btn-box bg-green">
+            <button type="primary"></button>
+            <text>保存卡片</text>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

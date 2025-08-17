@@ -1,0 +1,13 @@
+main:
+  - qid: 1
+    name: Identifier
+    attr: name:request
+    direction: PARENT
+
+  - qid: 2
+    name: MemberExpression
+    peek_parent: CallExpression
+    direction: BROTHER
+
+  - qid: 3
+    body: arguments

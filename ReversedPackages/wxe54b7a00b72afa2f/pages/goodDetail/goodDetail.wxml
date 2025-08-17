@@ -1,0 +1,171 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}" sendMessage="{{sendMessage?sendMessage:''}}"></kefu-replytip>
+<nav-bar pageName="{{NavTitle}}" wx:if="{{NavTitle}}"></nav-bar>
+<nav-bar pageName="产品详情" wx:else></nav-bar>
+<view class="banner-wrap">
+    <view bindtap="toWebview" class="icon-vr" data-cover="{{detailInfo.cover}}" data-title="{{detailInfo.name}}" data-vrurl="{{detailInfo.vrurl}}" wx:if="{{detailInfo.vrurl&&detailInfo.vrurl!=''}}">
+        <image mode="aspecFit" src="/images/icon_vr.png"></image>
+        <text>全景图</text>
+    </view>
+    <swiper autoplay="true" bindchange="dotsChange" circular="true" duration="1000" indicatorActiveColor="#57BCBB" indicatorColor="#fff" indicatorDots="{{false}}" interval="3000">
+        <swiper-item wx:for="{{detailInfo.slide}}" wx:key="index">
+            <image class="slide-image" mode="aspectFill" src="{{item}}"></image>
+        </swiper-item>
+    </swiper>
+    <view class="dots-wrap">
+        <view class="curIndex-show">{{curSlideIndex+1}}/{{detailInfo.slide.length}}</view>
+    </view>
+</view>
+<view class="seckill-intro" wx:if="{{seckill==1}}">
+    <image class="intro-bg" mode="aspectFill" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/kjtx_bg.png"></image>
+    <view class="intro-box flex-wrap">
+        <view class="intro flex-con flex-wrap">
+            <view class="label">秒杀价</view>
+            <view class="price-wrap">
+                <text>￥</text>{{detailInfo.price}}</view>
+            <view class="oldPrice" wx:if="{{detailInfo.oriPrice>0}}">￥{{detailInfo.oriPrice}}</view>
+        </view>
+        <view class="time-wrap">
+            <view class="desc">距离结束仅剩</view>
+            <view class="time">
+                <text class="sj" wx:if="{{days!='00'}}">{{days}}</text>
+                <text wx:if="{{days!='00'}}">天</text>
+                <text class="sj">{{hours}}</text>: <text class="sj">{{minutes}}</text>: <text class="sj">{{seconds}}</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="activity-time" wx:if="{{seckill!=1&&(detailInfo.activityState.state==1||detailInfo.activityState.state==2)}}">
+    <view class="activity-djs flex-wrap">
+        <image class="icon" mode="aspectFit" src="/images/icon_sj.png"></image>
+        <view class="txt">据活动{{start}}还剩：</view>
+        <view class="time day">{{days}}</view>
+        <view class="txt">天</view>
+        <view class="time bg">{{hours}}</view>
+        <view class="txt">时</view>
+        <view class="time bg">{{minutes}}</view>
+        <view class="txt">分</view>
+        <view class="time bg">{{seconds}}</view>
+        <view class="txt">秒</view>
+    </view>
+</view>
+<view class="good-intro">
+    <view class="good-title">{{detailInfo.name}}</view>
+    <view class="good-desc">{{detailInfo.brief}}</view>
+    <view class="timer-scroll">
+        <view bindtap="timerChange" class="timer-item {{timerYmd===item.Ymd?'timer-select-item':''}}" data-index="{{index}}" data-item="{{item}}" wx:for="{{detailInfo.dayList}}" wx:key="index">
+            <view>{{item.day}}</view>
+            <view class="timer-number">{{item.Ymd}}</view>
+        </view>
+    </view>
+    <view class="now-price" style="height:56rpx;">
+        <view class="price-show" wx:if="{{seckill!=1}}">￥<text>{{curFormat.price}}</text>
+        </view>
+        <view class="price-num" wx:if="{{seckill!=1&&detailInfo.unit}}">/{{detailInfo.unit}}</view>
+    </view>
+    <view class="ori-price" style="height:38rpx;">
+        <block wx:if="{{detailInfo.oriPrice>0&&seckill!=1}}"> 市场价：<text>￥{{marketValue?marketValue:format[0].ori_price}}</text>
+        </block>
+    </view>
+    <view class="appointment-number" wx:if="{{detailInfo.soldShow==1||detailInfo.stockShow==1}}">
+        <view class="yiyuyue" wx:if="{{detailInfo.soldShow==1}}">已预约{{detailInfo.sold}}</view>
+        <span wx:if="{{detailInfo.stockShow==1}}">
+            <view class="remain-num" wx:if="{{detailInfo.stockType=='2'&&detailInfo.format.length==0}}">剩余{{detailInfo.dayList[indexdayStock].stock}}</view>
+            <view class="remain-num" wx:else>剩余{{detailInfo.stock}}</view>
+        </span>
+    </view>
+</view>
+<view class="format-wrap" wx:if="{{detailInfo.hasFormat}}">
+    <view class="label-name">选择规格</view>
+    <view class="specification-gtid">
+        <view bindtap="specificationChange" class="specification-item {{specificationId===item.id?'specification-select-item':''}}" data-oriprice="{{item.ori_price}}" data-price="{{item.price}}" data-specificationId="{{item.id}}" data-stock="{{item.stock}}" wx:for="{{format}}" wx:key="index">
+            <view>{{item.name}}</view>
+            <view class="specification-number">剩余{{item.stock}}</view>
+            <image class="specification-select" hidden="{{specificationId!==item.id}}" src="../../images/yes.png"></image>
+        </view>
+    </view>
+</view>
+<view bindtap="toCommentList" class="user-comment">
+    <view class="label-title flex-wrap">
+        <text class="flex-con" wx:if="{{commentNum>0}}">用户评论({{commentNum}})</text>
+        <text class="flex-con" wx:if="{{commentNum<=0}}">暂无评价({{commentNum}})</text>
+        <image mode="aspectFit" src="/images/food-jt.png" wx:if="{{commentNum>0}}"></image>
+    </view>
+    <view class="comment-list" wx:if="{{commentNum>0}}">
+        <view class="comment-item">
+            <view class="flex-wrap">
+                <image class="avatar" mode="aspectFill" src="{{commentList[0].avatar}}"></image>
+                <view class="flex-con">
+                    <text class="name">{{commentList[0].nickname}}</text>
+                </view>
+                <text class="time">{{commentList[0].time}}</text>
+            </view>
+            <view class="comment-txt">{{commentList[0].content}}</view>
+            <view class="comment-img" wx:if="{{commentList[0].imgList.length>0}}">
+                <view catchtap="peiviewImg" class="image-item" data-curimg="{{img}}" data-imgs="{{commentList[0].imgList}}" wx:for="{{commentList[0].imgList}}" wx:for-item="img" wx:key="index">
+                    <image mode="aspectFill" src="{{img}}"></image>
+                </view>
+            </view>
+            <view class="date-format" hidden="{{!commentList[0].format}}">
+                <view>规格:{{commentList[0].format}}</view>
+            </view>
+            <view class="merchant-reply" wx:if="{{commentList[0].reply}}"> 掌柜回复：{{commentList[0].reply}} </view>
+        </view>
+    </view>
+    <view class="all-comment border-t" wx:if="{{commentNum>0}}">
+        <text>查看全部评论</text>
+        <image mode="aspectFit" src="/images/food-jt.png"></image>
+    </view>
+</view>
+<view class="good-detail">
+    <view class="label-name border-b">{{NavTitle?NavTitle:'商品详情'}}</view>
+    <view class="detail-con">
+        <view class="video-detail" wx:if="{{videoShow}}">
+            <video autoplay="{{true}}" class="video" id="myVideo" objectFit="cover" src="{{video}}"></video>
+        </view>
+        <view class="wxParse">
+            <mp-html lazyLoad scrollTable selectable content="{{detailInfo.detail}}"></mp-html>
+        </view>
+    </view>
+</view>
+<view class="bottom-zhanwei">
+    <view class="bottom-opera border-t flex-wrap">
+        <view bindtap="showSharemodal" class="collect">
+            <image mode="aspectFit" src="/images/detailicon/icon_share.png"></image>
+            <text>分享</text>
+        </view>
+        <view class="collect">
+            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" sendMessage="{{sendMessage?sendMessage:''}}"></kefu-info>
+            <image mode="aspectFit" src="/images/detailicon/icon_kf.png"></image>
+            <text>客服</text>
+        </view>
+        <view bindtap="addCollect" class="collect">
+            <image mode="aspectFit" src="/images/detailicon/icon_sc.png" wx:if="{{detailInfo.isCollect==0}}"></image>
+            <image mode="aspectFit" src="/images/detailicon/icon_sc_d.png" wx:if="{{detailInfo.isCollect==1}}"></image>
+            <text>{{detailInfo.isCollect==1?'已':''}}收藏</text>
+        </view>
+        <view bindtap="toAppointment" class="appoint-btn flex-con" hoverClass="btn-hover"> 立即预约 <block wx:if="{{slient==1}}">
+                <button catchtap="getUserInfo" class="cover-button" data-callback="toAppointment" wx:if="{{canUseGetProfile}}"></button>
+                <button bindgetuserinfo="oldGetUserInfo" class="cover-button" data-callback="toAppointment" openType="getUserInfo" wx:else></button>
+            </block>
+        </view>
+    </view>
+</view>
+<view catchtap="hideSharemodal" class="share-modal-mask fade_in" wx:if="{{isShowshare}}"></view>
+<view class="share-modal fadeInUp" wx:if="{{isShowshare}}">
+    <view class="share-con">
+        <view class="share-style">
+            <view class="style-item">
+                <button openType="share"></button>
+                <image mode="aspectFit" src="/images/bargain/icon_share1.png"></image>
+                <text>发送给朋友</text>
+            </view>
+            <view bindtap="peiviewPoster" class="style-item" data-id="{{goodDetail.id}}">
+                <image mode="aspectFit" src="/images/bargain/icon_share2.png"></image>
+                <text>生成海报分享</text>
+            </view>
+        </view>
+        <view catchtap="hideSharemodal" class="cancel-btn border-t">取消分享</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

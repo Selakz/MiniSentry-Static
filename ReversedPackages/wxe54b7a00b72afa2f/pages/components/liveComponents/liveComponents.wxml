@@ -1,0 +1,31 @@
+<view class="liver-list style{{componentInfo.liveStyle}}">
+    <view bindtap="toLiveDetail" class="liver-item" data-id="{{liver.room_id}}" data-title="{{liver.room_name}}" wx:for="{{componentInfo.liveList}}" wx:for-item="liver" wx:key="index">
+        <view class="liver-cover">
+            <image class="cover" mode="aspectFill" src="{{liver.anchor_img}}"></image>
+            <view class="status-wrap flex-wrap" wx:if="{{liver.live_status=='101'}}">
+                <view class="status start">正在直播</view>
+            </view>
+            <view class="status-wrap flex-wrap" wx:if="{{liver.live_status=='102'}}">
+                <view class="status nostart">预告</view>
+                <view class="time">{{liver.start_time}}</view>
+            </view>
+            <view class="status-wrap flex-wrap" wx:if="{{liver.live_status!='101'&&liver.live_status!='102'}}">
+                <view class="status end" wx:if="{{liver.live_status=='103'}}">已结束</view>
+                <view class="status end" wx:if="{{liver.live_status=='104'}}">禁播</view>
+                <view class="status end" wx:if="{{liver.live_status=='105'}}">暂停中</view>
+                <view class="status end" wx:if="{{liver.live_status=='106'}}">异常</view>
+                <view class="status end" wx:if="{{liver.live_status=='107'}}">已过期</view>
+                <view class="time">{{liver.end_time}}</view>
+            </view>
+            <view class="title">主播：{{liver.anchor_name}}</view>
+        </view>
+        <view class="avatar-nickname flex-wrap">
+            <view class="nickname flex-con" style="color:{{componentInfo.titleStyle.color}};font-size:{{componentInfo.titleStyle.fontSize}}px">{{liver.room_name}}</view>
+            <image catchtap="showSharemodal" class="avatar" data-id="{{liver.room_id}}" mode="aspectFill" src="/images/live/icon_fenxiang.png"></image>
+        </view>
+    </view>
+    <view style="padding-bottom:20rpx;" wx:if="{{componentInfo.isShowmore}}">
+        <view bindtap="toLiverPage" class="see-more">查看全部直播</view>
+    </view>
+</view>
+<page-share class="page-share" posterType="live" requestData="{{posterData}}" useLivePlugin="{{true}}"></page-share>

@@ -1,0 +1,141 @@
+<fold-menu></fold-menu>
+<view class="wrap">
+    <view class="top-part" id="topPart">
+        <view class="search-wrap">
+            <view bindtap="toShopinfolist" class="search-box" data-title="搜索店铺">
+                <image mode="aspectFit" src="/images/telimgsy/sousuo.png"></image>
+                <input disabled placeholder="搜索店铺" placeholderClass="placeholder" type="text"></input>
+            </view>
+        </view>
+        <view class="data-static flex-wrap">
+            <view class="data-item">
+                <image mode="aspectFit" src="/images/telimgsy/mulu.png"></image>
+                <text>总收录 {{telIndexinfo.shopNum?telIndexinfo.shopNum:0}} 条</text>
+            </view>
+            <view class="data-item">
+                <image mode="aspectFit" src="/images/telimgsy/liulan.png"></image>
+                <text>总浏览 {{telIndexinfo.browseNum?telIndexinfo.browseNum:0}} </text>
+            </view>
+        </view>
+        <view class="mine-shortcut-menu">
+            <view bindtap="toTelcategory" class="shortcut-item">
+                <image src="/images/telimgsy/icon_nav_1.png"></image>
+                <text>收录分类</text>
+            </view>
+            <view bindtap="toMycollect" class="shortcut-item" data-type="collect">
+                <image src="/images/telimgsy/icon_nav_2.png"></image>
+                <text>我的收藏</text>
+            </view>
+            <view bindtap="toMycollect" class="shortcut-item" data-type="browse">
+                <image src="/images/telimgsy/icon_nav_3.png"></image>
+                <text>浏览记录</text>
+            </view>
+            <view bindtap="toMycollect" class="shortcut-item" data-type="mobile">
+                <image src="/images/telimgsy/icon_nav_4.png"></image>
+                <text>拨号记录</text>
+            </view>
+        </view>
+        <view class="notice-tips border-t flex-wrap">
+            <image class="icon-notice" mode="aspectFit" src="/images/telimgsy/gonggao.png"></image>
+            <view class="flex-con">
+                <swiper autoplay="{{true}}" circular="{{true}}" duration="800" indicatorDots="{{false}}" interval="3000" vertical="{{true}}">
+                    <block wx:if="{{telIndexinfo.noticeList.length>0}}">
+                        <swiper-item wx:for="{{telIndexinfo.noticeList}}">
+                            <view class="notice-txt">恭喜<text>#{{item}}#</text>入驻</view>
+                        </swiper-item>
+                    </block>
+                    <swiper-item wx:else>
+                        <view class="notice-txt">
+                            <text>{{telIndexinfo.noticeDesc}}</text>
+                        </view>
+                    </swiper-item>
+                </swiper>
+            </view>
+            <view bindtap="toshopTelsettled" class="settled-btn">
+                <block wx:if="{{isSettled==0}}">我要入驻</block>
+                <block wx:else>我的入驻</block>
+            </view>
+        </view>
+        <view class="banner-wrap" wx:if="{{telIndexinfo.slideList.length>0}}">
+            <swiper autoplay="{{true}}" circular="{{true}}" duration="800" indicatorActiveColor="#12a9f2" indicatorColor="#fff" indicatorDots="{{true}}" interval="3000">
+                <swiper-item wx:for="{{telIndexinfo.slideList}}" wx:key="index">
+                    <image src="{{item}}" wx:if="{{item.length>0}}"></image>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="shop-fl">
+        <view class="fl-tab-zhanwei">
+            <view class="fl-tab border-b {{fixedTab==1?'fixed':''}}">
+                <view bindtap="toggleType" class="fl-tab-item {{curType=='new'?'active':''}}" data-type="new">
+                    <text>最新收录</text>
+                </view>
+                <view bindtap="toggleType" class="fl-tab-item {{curType=='hot'?'active':''}}" data-type="hot">
+                    <text>热门推荐</text>
+                </view>
+                <view bindtap="toggleType" class="fl-tab-item {{curType=='nearby'?'active':''}}" data-type="nearby">
+                    <text>距离最近</text>
+                </view>
+            </view>
+        </view>
+        <view class="shop-fl-list" wx:if="{{shopList.length>0}}">
+            <block wx:for="{{shopList}}" wx:key="index">
+                <view bindtap="toShopInfoDetail" class="shop-fl-item" data-id="{{item.id}}">
+                    <view class="shop-info flex-wrap">
+                        <image class="logo" src="{{item.logo}}"></image>
+                        <view class="name-info flex-con">
+                            <view class="shop-name">{{item.name}}</view>
+                            <view class="fl-name">
+                                <text>{{item.category}}</text>
+                            </view>
+                        </view>
+                        <view catchtap="makeCall" class="tel" data-id="{{item.id}}" data-mobile="{{item.mobile}}">
+                            <image mode="aspectFit" src="/images/telimgsy/icon_sy_tel.png"></image>
+                        </view>
+                    </view>
+                    <view class="main-business" wx:if="{{item.management&&item.management!=''}}">
+                        <text>主营业务：</text>{{item.management}} </view>
+                    <view catchtap="openMap" class="shop-address border-t flex-wrap" data-address="{{item.address}}" data-lat="{{item.lat}}" data-lng="{{item.lng}}" data-name="{{item.name}}">
+                        <view class="flex-con">
+                            <image class="icon-address" mode="aspectFit" src="/images/telimgsy/dingwei.png"></image>
+                            <text class="address-detail">{{item.address}}</text>
+                        </view>
+                        <view class="distance">{{item.distance}}</view>
+                    </view>
+                </view>
+                <block wx:if="{{index==1}}">
+                    <ad style="margin-bottom:18rpx;" unitId="{{adInfo.mobileListAdId}}" wx:if="{{adInfo.mobileListAdOpen==1&&adInfo.mobileListAdId!=''}}"></ad>
+                </block>
+            </block>
+        </view>
+        <view class="loading-tip" wx:if="{{showLoading}}">
+            <view class="icon_load">
+                <view id="floatingBarsG">
+                    <view class="blockG" id="rotateG_01"></view>
+                    <view class="blockG" id="rotateG_02"></view>
+                    <view class="blockG" id="rotateG_03"></view>
+                    <view class="blockG" id="rotateG_04"></view>
+                    <view class="blockG" id="rotateG_05"></view>
+                    <view class="blockG" id="rotateG_06"></view>
+                    <view class="blockG" id="rotateG_07"></view>
+                    <view class="blockG" id="rotateG_08"></view>
+                </view>
+            </view>
+            <text>数据加载中</text>
+        </view>
+        <view class="nomore-tip" wx:if="{{noMoretip&&shopList.length>0}}">没有更多了</view>
+        <view class="empty_tip" style="padding:50rpx 0;" wx:if="{{shopList.length<=0}}">
+            <image src="/images/empty_img.png"></image>
+            <text>暂无相关内容~</text>
+        </view>
+    </view>
+</view>
+<view class="location-tip-modal fade_in" wx:if="{{showLocationtip}}">
+    <view class="location-tip">
+        <image mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_dingwei.gif"></image>
+        <view class="tips-txt">{{locationTips}}</view>
+        <view bindtap="chooseLocation" class="location-btn">手动定位</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

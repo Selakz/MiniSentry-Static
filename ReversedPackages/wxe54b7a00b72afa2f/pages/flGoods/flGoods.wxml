@@ -1,0 +1,176 @@
+<view class="{{goodsFlList}}" style="height:100%;">
+    <view class="tab-title-zhanwei" id="tabWrap">
+        <view class="fixed-tab">
+            <view class="tab-title">
+                <scroll-view scrollWithAnimation scrollX scrollIntoView="{{toViewCategoryId}}">
+                    <view bindtap="toggleChange" class="tab-item {{categoryId==item.id?'active':''}}" data-categoryid="{{item.id}}" id="category{{item.id}}" wx:for="{{goodsFlList.category}}" wx:key="index">
+                        <text style="color:{{categoryId==item.id?navColor:''}};{{categoryId==item.id?'border-bottom:6rpx solid'+navColor:''}}">{{item.name}}</text>
+                    </view>
+                </scroll-view>
+                <view bindtap="openModel" class="more-wrap border-l">
+                    <image class="icon_more" mode="aspectFit" src="/images/food-jt.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="flgoods-wrap clearfix" id="bottomOpera" style="height:100%;">
+        <view class="left-scroll-view" wx:if="{{goodsFlList.secondCategory.length>0}}">
+            <view class="left-good-fl">
+                <view bindtap="toggleGoodfl" class="good-flname {{curGoodFl==goodfl.id?'active':''}}" data-id="{{goodfl.id}}" data-index="{{secondIndex}}" id="leftfl{{goodfl.id}}" style="color:{{curGoodFl==goodfl.id?navColor:'#333'}}" wx:for="{{goodsFlList.secondCategory}}" wx:for-index="secondIndex" wx:for-item="goodfl" wx:key="index"> {{goodfl.name}} </view>
+            </view>
+        </view>
+        <view class="right-scroll-view {{goodsFlList.secondCategory.length>0?'':'nosecondfl'}}">
+            <view class="right-good-list">
+                <block wx:for="{{goodsList}}" wx:for-index="listIndex" wx:for-item="goodsListItem" wx:key="index">
+                    <view bindtap="openGoodDetail" class="good-item flex-wrap border-b" data-id="{{goodfl.id}}" wx:for="{{goodsListItem}}" wx:for-index="goodIndex" wx:for-item="goodfl" wx:key="index">
+                        <view class="cover">
+                            <image mode="aspectFill" src="{{goodfl.cover}}"></image>
+                            <view class="no-good" wx:if="{{goodfl.stock<=0}}">售罄</view>
+                            <view class="new-people" wx:if="{{goodfl.newMember==1}}">新人专享</view>
+                        </view>
+                        <view class="good-infor flex-con">
+                            <view class="title">
+                                <image class="pre-sale" src="/images/indexNew/icon_pre_sale.png" wx:if="{{goodfl.isPresell==1}}"></image> {{goodfl.name}} </view>
+                            <view class="flex-sp">
+                                <view class="price-wrap">
+                                    <text class="label">￥</text>
+                                    <text class="int-price-text">{{goodfl.priceInt}}.</text>
+                                    <block wx:if="{{goodfl.priceFloat}}">{{goodfl.priceFloat}}</block>
+                                </view>
+                                <view class="change-num">
+                                    <block wx:if="{{goodfl.newMember==0}}">
+                                        <text catchtap="addminusCart" class="change-btn sub" data-goodindex="{{goodIndex}}" data-index="{{goodfl.index}}" data-listindex="{{listIndex}}" data-type="minus" wx:if="{{!goodfl.hasFormat}}">-</text>
+                                        <text class="num-wrap" wx:if="{{!goodfl.hasFormat}}">{{goodfl.cartNum}}</text>
+                                        <text catchtap="addminusCart" class="change-btn add" data-goodindex="{{goodIndex}}" data-listindex="{{listIndex}}" data-type="add" wx:if="{{!goodfl.hasFormat}}">+</text>
+                                        <text catchtap="addminusCart" class="choose-guige" data-curgood="{{goodfl}}" data-formattype="{{goodfl.formatTypes}}" data-goodindex="{{goodIndex}}" data-isformat="{{goodfl.hasFormat}}" data-listindex="{{listIndex}}" data-type="add" style="background-color:{{navColor}}" wx:if="{{goodfl.hasFormat&&goodfl.formatTypes==1}}">选规格</text>
+                                        <text catchtap="addminusCart" class="choose-guige" data-formattype="{{goodfl.formatTypes}}" data-goodindex="{{goodIndex}}" data-isformat="{{goodfl.hasFormat}}" data-listindex="{{listIndex}}" data-type="add" style="background-color:{{navColor}}" wx:if="{{goodfl.hasFormat&&goodfl.formatTypes==2}}">多规格</text>
+                                    </block>
+                                    <text class="choose-guige" style="background-color:{{navColor}}" wx:if="{{goodfl.newMember==1}}">去购买</text>
+                                </view>
+                            </view>
+                            <view class="oriprice-wrap flex-wrap">
+                                <view class="oriprice flex-con">
+                                    <text wx:if="{{storePrice==1}}">门店价￥{{goodfl.oriPrice}}</text>
+                                </view>
+                                <view class="sold-stock flex-wrap">
+                                    <view class="num-item">
+                                        <text>已售{{goodfl.sold}}</text>
+                                    </view>
+                                    <view class="num-item">
+                                        <text>剩余{{goodfl.stock}}</text>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </block>
+                <view class="no-data" wx:if="{{goodsList.length<=0&&!showLoading}}">
+                    <image mode="aspectFit" src="/images/empty_img.png"></image>
+                    <text>暂无相关商品哦~</text>
+                </view>
+            </view>
+            <view class="loading-tip" wx:if="{{showLoading}}">
+                <view class="icon_load">
+                    <view id="floatingBarsG">
+                        <view class="blockG" id="rotateG_01"></view>
+                        <view class="blockG" id="rotateG_02"></view>
+                        <view class="blockG" id="rotateG_03"></view>
+                        <view class="blockG" id="rotateG_04"></view>
+                        <view class="blockG" id="rotateG_05"></view>
+                        <view class="blockG" id="rotateG_06"></view>
+                        <view class="blockG" id="rotateG_07"></view>
+                        <view class="blockG" id="rotateG_08"></view>
+                    </view>
+                </view>
+                <text>努力加载中...</text>
+            </view>
+            <view class="nomore-tip" wx:if="{{noMoretip&&goodsList.length>0}}">没有更多内容了</view>
+            <view class="bottom-block" wx:if="{{!showLoading&&!noMoretip}}"></view>
+        </view>
+    </view>
+    <view class="submit-box flex-wrap" id="bottomOpera">
+        <view class="flex-con">
+            <view bindtap="showCart" class="cart {{cartList.length<=0?'bg-gray':''}}">
+                <text class="cart-num" wx:if="{{cartList.length>0}}">{{cartSumNum}}</text>
+                <image mode="aspectFit" src="/images/icon_cart_white.png"></image>
+            </view>
+            <view class="sum-price">
+                <view wx:if="{{sumPrice>0}}">总费用￥<text>{{sumPrice}}</text>
+                </view>
+                <view wx:if="{{sumPrice<=0}}">购物车为空</view>
+            </view>
+        </view>
+        <view class="submit-btn {{sumPrice<=0?'bg-black':''}}">
+            <text bindtap="submitOrder" wx:if="{{sumPrice>0}}">选好了</text>
+            <text wx:if="{{sumPrice<=0}}">选好了</text>
+        </view>
+    </view>
+    <view class="cart-wrap" hidden="{{!isShowCart}}">
+        <view catchtap="hideCart" class="cart-mask fade_in"></view>
+        <view class="cart-con">
+            <view class="cart-opera flex-wrap">
+                <view class="left-name flex-con">已选商品</view>
+                <view bindtap="clearCart" class="right-clear">
+                    <image src="/images/icon_clear.png"></image>
+                    <text>清空购物车</text>
+                </view>
+            </view>
+            <scroll-view scrollY class="cart-good-scrollview">
+                <view class="cart-good-list">
+                    <view class="cart-good-item flex-wrap border-b" wx:for="{{cartList}}" wx:for-item="cart" wx:key="index">
+                        <view class="good-name flex-con">
+                            <text class="name">{{cart.mealName}}</text>
+                            <text class="format-name" wx:if="{{cart.formatId}}">{{cart.formatName}}</text>
+                        </view>
+                        <view class="good-price">￥{{cart.mealPrice}}</view>
+                        <view class="good-num">
+                            <view class="num-change">
+                                <image bindtap="changeMealNum" data-formatid="{{cart.formatId}}" data-index="{{index}}" data-mealflid="{{cart.mealId}}" data-type="minus" mode="aspectFit" src="/images/icon_jian.png"></image>
+                                <input bindchange="numChange" class="number" data-mealid="{{cart.mealId}}" data-stock="{{cart.stock}}" type="number" value="{{cart.mealNum}}"></input>
+                                <image bindtap="changeMealNum" data-formatid="{{cart.formatId}}" data-index="{{index}}" data-mealflid="{{cart.mealId}}" data-type="add" mode="aspectFit" src="/images/icon_jia.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+</view>
+<view class="format-modal fade_in" wx:if="{{isShowFormat}}">
+    <view bindtap="hideFormat" class="modal-mask"></view>
+    <view class="format-content">
+        <view bindtap="hideFormat" class="close">
+            <image src="/images/close.png"></image>
+        </view>
+        <view class="dish-name">{{curgood.name}}</view>
+        <view class="format-box">
+            <text class="label-name">{{curgood.formatList[0].name}}：</text>
+            <view class="format-tag">
+                <text bindtap="toggleFormat" class="{{curChooseFormat.id==format.id?'active':''}}" data-curformat="{{format}}" data-id="{{format.id}}" style="color:{{curChooseFormat.id==format.id?navColor:'#9B9B9B'}};border-color:{{curChooseFormat.id==format.id?navColor:'#9B9B9B'}};" wx:for="{{curgood.format}}" wx:for-item="format" wx:key="index">{{format.name}}</text>
+            </view>
+        </view>
+        <view class="price-opera flex-wrap">
+            <view class="price flex-con">￥<text>{{curChooseFormat.price?curChooseFormat.price:curgood.price}}</text>
+            </view>
+            <view class="opera-btn">
+                <text bindtap="confirmAddcart" class="addcart" data-cartnum="{{curgood.cartNum}}" data-formatid="{{curChooseFormat.id}}" data-gid="{{curgood.id}}" style="background-color:{{navColor}}">加入购物车</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view bindtap="closeModel" class="type-model" wx:if="{{modelShow}}"></view>
+<view class="model-con" wx:if="{{modelShow}}">
+    <view class="model-title flex-wrap">
+        <view class="tishi-text flex-con">全部分类</view>
+        <view bindtap="closeModel" class="close-btn">
+            <image mode="aspectFit" src="/images/food-jt.png"></image>
+        </view>
+    </view>
+    <view class="type-labels">
+        <view bindtap="toggleChange" class="label-box {{categoryId==item.id?'active':''}}" data-categoryid="{{item.id}}" data-model="model" wx:for="{{goodsFlList.category}}" wx:key="index">
+            <text style="color:{{categoryId==item.id?navColor:''}};border-color:{{categoryId==item.id?navColor:''}}">{{item.name}}</text>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

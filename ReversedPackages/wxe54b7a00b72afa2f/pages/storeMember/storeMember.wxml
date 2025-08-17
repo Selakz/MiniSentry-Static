@@ -1,0 +1,83 @@
+<view class="user-info-wrap">
+    <image class="user_bg" mode="aspectFill" src="{{memberInfo.background}}"></image>
+    <view class="user-info flex-wrap">
+        <image class="avatar" mode="aspectFill" src="{{memberInfo.avatar}}"></image>
+        <view class="user-name flex-con">
+            <view class="name-wrap">
+                <text class="name">{{memberInfo.nickname}}</text>
+                <view class="icon-tongbu">
+                    <image mode="aspectFit" src="/images/icon_tongbu.png"></image>
+                    <button catchtap="getUserInfo"></button>
+                </view>
+            </view>
+            <text>会员ID：{{memberInfo.showId}}</text>
+        </view>
+    </view>
+    <view bindtap="tocardList" class="open-member" hoverClass="btn-hover">{{memberInfo.tip}}</view>
+</view>
+<view class="main-info-show">
+    <view class="info-item">
+        <text>会员类型</text>
+        <view>{{memberInfo.memberType}}</view>
+    </view>
+    <view class="info-item">
+        <text>到期时间</text>
+        <view>{{memberInfo.expireTime}}</view>
+    </view>
+    <view class="info-item">
+        <text>剩余次数</text>
+        <view>{{memberInfo.left}}次</view>
+    </view>
+</view>
+<view class="info-opera-wrap border-t">
+    <view class="info-item myprofile">
+        <button catchtap="getUserInfo" wx:if="{{slient==1}}"></button>
+        <view catchtap="tomyProfile" class="info-item-show flex-wrap">
+            <view class="left-label flex-con flex-wrap">
+                <image class="left-icon" mode="aspectFit" src="/images/cardimg/icon-offline-xiugai.png"></image>
+                <text class="flex-con">我的资料</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="info-opera-wrap border-t">
+    <view bindtap="toCardCode" class="info-item">
+        <view class="info-item-show flex-wrap border-b">
+            <view class="left-label flex-con flex-wrap">
+                <image class="left-icon" mode="aspectFit" src="/images/cardimg/icon-offline-ljsy.png"></image>
+                <text class="flex-con">立即使用</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="toCardConsumeRecord" class="info-item" data-verify="{{memberInfo.verify}}">
+        <view class="info-item-show flex-wrap border-b">
+            <view class="left-label flex-con flex-wrap">
+                <image class="left-icon" mode="aspectFit" src="/images/cardimg/icon-offline-xfjl.png"></image>
+                <text class="flex-con">消费记录</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+    <view bindtap="toStorelist" class="info-item">
+        <view class="info-item-show flex-wrap">
+            <view class="left-label flex-con flex-wrap">
+                <image class="left-icon" mode="aspectFit" src="/images/cardimg/icon_address.png"></image>
+                <text class="flex-con">适用门店及地址</text>
+            </view>
+            <view class="right-enter">
+                <image class="icon-more-enter" mode="aspectFit" src="/images/cardimg/icon_enter.png"></image>
+            </view>
+        </view>
+    </view>
+</view>
+<technical-support></technical-support>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

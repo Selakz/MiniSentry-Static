@@ -1,0 +1,222 @@
+<fold-menu></fold-menu>
+<block wx:if="{{isdistrib==0}}">
+    <block wx:if="{{isapply==0}}">
+        <view class="fenxiao-cover">
+            <image mode="widthFix" src="{{partners.banner}}"></image>
+        </view>
+        <view class="myphone">
+            <view class="fenxiao-tip">
+                <view>欢迎您成为 <text>{{partners.shopName}}</text> 分销商，请填写申请信息。</view>
+                <view>邀请人： <text>{{partners.recommender}}</text>（请核对）</view>
+            </view>
+            <view class="info-wrap">
+                <view class="info-input" wx:if="{{partners.hasname==1}}">
+                    <input bindinput="nameChange" maxlength="10" placeholder="请填写真实姓名" type="text" value="{{name}}"></input>
+                </view>
+                <view class="info-input" wx:if="{{partners.hasphone==1}}">
+                    <input bindinput="phoneChange" maxlength="11" placeholder="请填写手机号，方便联系" type="number" value="{{phone}}"></input>
+                </view>
+                <view class="info-input" wx:if="{{partners.haswx==1}}">
+                    <input bindinput="wechatnumChange" placeholder="请填写微信号" type="text" value="{{wechatnum}}"></input>
+                </view>
+            </view>
+            <view bindtap="submitRequest" class="confirm-btn">我要成为分销商</view>
+        </view>
+        <view class="partners-privilege">
+            <text class="label-name">分销商特权</text>
+            <view class="privilege-info">
+                <view class="privilege-item flex-wrap border-b" wx:for="{{partners.privilege}}" wx:for-item="privilege" wx:key="index">
+                    <image src="{{privilege.iconSrc}}"></image>
+                    <view class="flex-con">
+                        <text class="privilege-name">{{privilege.firstTitle}}</text>
+                        <text class="privilege-intro">{{privilege.secondTitle}}</text>
+                    </view>
+                </view>
+                <view class="privilege-item border-b">
+                    <view class="privilege-txt"> {{partners.desc}} </view>
+                </view>
+            </view>
+        </view>
+    </block>
+    <view class="nofenxiao-tip" wx:if="{{isapply==1}}">
+        <image mode="aspectFit" src="/images/icon_shz.png"></image>
+        <text>您的申请正在审核中，请耐心等待！</text>
+    </view>
+</block>
+<block wx:if="{{isdistrib==1}}">
+    <view class="user-info-wrap">
+        <image class="user_bg" mode="aspectFill" src="{{fenxiaoInfo.background}}"></image>
+        <view class="user-info flex-wrap">
+            <image class="avatar" mode="aspectFill" src="{{fenxiaoInfo.member.avatar}}"></image>
+            <view class="user-name flex-con">
+                <view class="name-box">
+                    <text class="name">{{fenxiaoInfo.member.nickname}}</text>
+                    <text class="member-num"> (会员号:{{fenxiaoInfo.member.showId}})</text>
+                </view>
+                <text>邀请码：{{fenxiaoInfo.member.inviteCode}}</text>
+                <text>关注时间：{{fenxiaoInfo.member.followTime}}</text>
+            </view>
+        </view>
+        <view class="main-info-show">
+            <view class="info-item border-r">
+                <text class="number">{{fenxiaoInfo.member.saleAmount}}</text>
+                <text class="tip-txt">销售额(元)</text>
+            </view>
+            <view class="info-item border-r">
+                <text class="number">{{fenxiaoInfo.member.deductDelay}}</text>
+                <text class="tip-txt">待返现(元)</text>
+            </view>
+            <view class="info-item border-r">
+                <text class="number">{{fenxiaoInfo.member.deductAmount}}</text>
+                <text class="tip-txt">已返现(元)</text>
+            </view>
+            <view class="info-item">
+                <text class="number">{{fenxiaoInfo.member.deduct_ktx}}</text>
+                <text class="tip-txt">可提现(元)</text>
+            </view>
+        </view>
+    </view>
+    <view class="notice-list flex-wrap" wx:if="{{fenxiaoInfo.mynoticeShow==1&&fenxiaoInfo.noticeList.length>0}}">
+        <image class="icon-notice" src="/images/fxicon/icon_horn.png"></image>
+        <view class="flex-con">
+            <swiper autoplay circular="{{true}}" duration="800" indicatorDots="{{false}}" interval="3500" vertical="true">
+                <swiper-item wx:for="{{fenxiaoInfo.noticeList}}" wx:key="index">
+                    <view bindtap="seeDetail" class="notice-txt" data-id="{{item.link}}">{{item.title}}</view>
+                </swiper-item>
+            </swiper>
+        </view>
+    </view>
+    <view class="info-opera-wrap">
+        <view class="info-item border-t" wx:if="{{fenxiaoInfo.myuserShow==1}}">
+            <view bindtap="clickUnfold" class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_wdhy.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myuserName}}</text>
+                </view>
+                <view class="right-enter">
+                    <text>{{fenxiaoInfo.down_total}}人</text>
+                    <image class="icon-more" mode="aspectFit" src="/images/icon_xiala_red.png" wx:if="{{isUnfold}}"></image>
+                    <image class="icon-more" mode="aspectFit" src="/images/icon_fold_gray.png" wx:if="{{!isUnfold}}"></image>
+                </view>
+            </view>
+            <view class="second-item {{isUnfold?'show':''}}">
+                <view bindtap="toMymember" class="info-item-show flex-wrap border-b" data-count="{{level.count}}" data-level="{{level.level}}" data-title="{{level.name}}" wx:for="{{down_level}}" wx:for-item="level" wx:key="index">
+                    <view class="left-label flex-con flex-wrap">
+                        <text class="flex-con" style="padding-left:66rpx;">{{level.name}}</text>
+                    </view>
+                    <view class="right-enter">
+                        <text style="color:#0082C6;">{{level.count}}人</text>
+                        <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toShareIncome" class="info-item" wx:if="{{fenxiaoInfo.myshareShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_fxsr.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myshareName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toFanxianIncome" class="info-item" wx:if="{{fenxiaoInfo.mycashShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_wdfxsr.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.mycashName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toFenxiaoOrder" class="info-item" wx:if="{{fenxiaoInfo.myorderShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_fxdd.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myorderName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toSingleFenxiaoOrder" class="info-item" wx:if="{{fenxiaoInfo.goodsratioShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/dp.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.goodsratioName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="info-opera-wrap">
+        <view bindtap="tomyReference" class="info-item border-t" wx:if="{{fenxiaoInfo.myreferShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_wdtjr.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myreferName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view class="info-item myprofile" wx:if="{{fenxiaoInfo.myinfoShow==1}}">
+            <button catchgetphonenumber="getPhoneNumber" openType="getPhoneNumber" wx:if="{{!mobile}}"></button>
+            <view catchtap="tomyProfile" class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_wdzj.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myinfoName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="toPosterimg" class="info-item" data-title="{{fenxiaoInfo.mycodeName}}" wx:if="{{fenxiaoInfo.mycodeShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_tgewm.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.mycodeName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="info-opera-wrap">
+        <view bindtap="toincomeWithdraw" class="info-item border-t" wx:if="{{fenxiaoInfo.mywithShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_sqtx.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.mywithName}}</text>
+                </view>
+                <view class="right-enter">
+                    <text style="color:#666;">快速</text>
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+        <view bindtap="tosellRanklist" class="info-item" wx:if="{{fenxiaoInfo.myrankShow==1}}">
+            <view class="info-item-show flex-wrap border-b">
+                <view class="left-label flex-con flex-wrap">
+                    <image class="left-icon" mode="aspectFit" src="/images/fxicon/icon_xsphb.png"></image>
+                    <text class="flex-con">{{fenxiaoInfo.myrankName}}</text>
+                </view>
+                <view class="right-enter">
+                    <image class="icon-more-enter" mode="aspectFit" src="/images/icon-more.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

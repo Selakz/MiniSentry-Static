@@ -1,0 +1,5 @@
+<web-view src="{{linksrc}}" wx:if="{{linksrc!=''}}"></web-view>
+<view class="empty_tip" wx:if="{{linksrc==''}}">
+    <image src="/images/empty_img.png"></image>
+    <text>暂无相关内容~</text>
+</view>

@@ -1,0 +1,28 @@
+<fold-menu></fold-menu>
+<view class="empty-tip" wx:if="{{appletInfo.length<=0}}">
+    <image mode="widthFix" src="/images/empty_img.png"></image>
+    <text>暂未添加跳转小程序~</text>
+</view>
+<view class="applet_list" wx:if="{{appletInfo.list.length>0}}">
+    <navigator appId="{{applet.appid}}" class="applet_image_item" openType="navigate" target="miniProgram" wx:if="{{appletInfo.style==1}}" wx:for="{{appletInfo.list}}" wx:for-item="applet" wx:key="index">
+        <image class="applet_bg" mode="aspectFill" src="{{applet.background}}"></image>
+        <view class="applet_logo_name flex-wrap">
+            <image class="applet_logo" src="{{applet.logo}}"></image>
+            <view class="flex-con">
+                <text class="name">{{applet.name}}</text>
+                <text class="intro">{{applet.brief}}</text>
+            </view>
+            <image class="jiantou" mode="aspectFit" src="/images/food-jt.png"></image>
+        </view>
+    </navigator>
+    <navigator appId="{{applet.appid}}" class="applet_item flex-wrap" openType="navigate" target="miniProgram" wx:if="{{appletInfo.style==2}}" wx:for="{{appletInfo.list}}" wx:for-item="applet" wx:key="index">
+        <image class="icon_applet" mode="aspectFill" src="{{applet.logo}}"></image>
+        <view class="applet_info border-b flex-con">
+            <text class="name">{{applet.name}}</text>
+            <text class="intro">{{applet.brief}}</text>
+        </view>
+        <view class="open_btn">打开</view>
+    </navigator>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

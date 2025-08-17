@@ -1,0 +1,113 @@
+<view class="nav-bar" style="height:{{navBarHeight}}px;padding-top:{{barPaddingTop}}px;">
+    <image bindtap="backLastPage" class="back-btn" data-type="last" src="/images/live/icon_fh.png" style="top:{{iconTop}}px;" wx:if="{{showBackBtn}}"></image>
+    <view bindtap="backLastPage" class="icon-wrap" data-type="index" style="top:{{iconTop}}px;" wx:if="{{!showBackBtn}}">
+        <image class="back-index" src="/images/live/icon_backIndex.png"></image>
+    </view>
+    <view class="nav-tit" style="height:{{navBarHeight}}px;line-height:{{navBarHeight}}px;">直播列表</view>
+    <image class="img-bg" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/liveimg/image_top@2x.png" style="height:{{navBarHeight+barPaddingTop}}px;"></image>
+</view>
+<image class="content-bg" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/liveimg/image_lb@2x.png" style="margin-top:{{navBarHeight+barPaddingTop}}px"></image>
+<view class="main-content">
+    <view class="swiper-wrap" wx:if="{{slideList.length>0}}">
+        <swiper autoplay="{{true}}" circular="{{true}}" duration="1500" indicatorActiveColor="#ff031b" indicatorDots="{{true}}" interval="5000">
+            <swiper-item wx:for="{{slideList}}" wx:key="id">
+                <image class="swiper-img" mode="aspectFill" src="{{item.wlc_cover}}"></image>
+            </swiper-item>
+        </swiper>
+    </view>
+    <view class="shop-live-list-wrap flex-wrap1">
+        <view class="shop-live-list">
+            <view bindtap="toLiveDetail" class="shop-live-item" data-id="{{live.room_id}}" data-status="{{live.status}}" wx:for="{{liveListLeft}}" wx:for-item="live" wx:key="id">
+                <view class="img-wrap">
+                    <image mode="aspectFill" src="{{live.anchor_img}}"></image>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status=='101'}}">
+                        <view class="status start">正在直播</view>
+                    </view>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status=='102'}}">
+                        <view class="status nostart">预告</view>
+                        <view class="time">{{live.start_time}}</view>
+                    </view>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status!='101'&&live.live_status!='102'}}">
+                        <view class="status end" wx:if="{{live.live_status=='103'}}">已结束</view>
+                        <view class="status end" wx:if="{{live.live_status=='104'}}">禁播</view>
+                        <view class="status end" wx:if="{{live.live_status=='105'}}">暂停中</view>
+                        <view class="status end" wx:if="{{live.live_status=='106'}}">异常</view>
+                        <view class="status end" wx:if="{{live.live_status=='107'}}">已过期</view>
+                        <view class="time">{{live.end_time}}</view>
+                    </view>
+                </view>
+                <view class="shop-live-msg">
+                    <view class="shop-live-title flex-sp"> {{live.room_name}} </view>
+                    <view class="anchor-name flex-sp">
+                        <view class="title-text">主播：{{live.anchor_name}}</view>
+                        <image catchtap="showSharemodal" class="share-btn" data-cover="{{live.anchor_img}}" data-id="{{live.room_id}}" data-name="{{live.room_name}}" src="/images/live/icon_fenxiang.png"></image>
+                    </view>
+                    <view class="shop-live-goods flex-sp" wx:if="{{live.goods.length>0}}">
+                        <image class="goods-img" src="{{live.goods[0].cover_img}}"></image>
+                        <view class="live-goods-msg flex-con">
+                            <view class="goods-title text-ellipsis2">{{live.goods[0].name}}</view>
+                            <view class="goods-price">￥{{live.goods[0].price}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="shop-live-list">
+            <view bindtap="toLiveDetail" class="shop-live-item" data-id="{{live.room_id}}" data-status="{{live.status}}" wx:for="{{liveListRight}}" wx:for-item="live" wx:key="id">
+                <view class="img-wrap">
+                    <image mode="aspectFill" src="{{live.anchor_img}}"></image>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status=='101'}}">
+                        <view class="status start">正在直播</view>
+                    </view>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status=='102'}}">
+                        <view class="status nostart">预告</view>
+                        <view class="time">{{live.start_time}}</view>
+                    </view>
+                    <view class="status-wrap flex-wrap" wx:if="{{live.live_status!='101'&&live.live_status!='102'}}">
+                        <view class="status end" wx:if="{{live.live_status=='103'}}">已结束</view>
+                        <view class="status end" wx:if="{{live.live_status=='104'}}">禁播</view>
+                        <view class="status end" wx:if="{{live.live_status=='105'}}">暂停中</view>
+                        <view class="status end" wx:if="{{live.live_status=='106'}}">异常</view>
+                        <view class="status end" wx:if="{{live.live_status=='107'}}">已过期</view>
+                        <view class="time">{{live.end_time}}</view>
+                    </view>
+                </view>
+                <view class="shop-live-msg">
+                    <view class="shop-live-title "> {{live.room_name}} </view>
+                    <view class="anchor-name flex-sp">
+                        <view class="title-text">主播：{{live.anchor_name}}</view>
+                        <image catchtap="showSharemodal" class="share-btn" data-cover="{{live.anchor_img}}" data-id="{{live.room_id}}" data-name="{{live.room_name}}" src="/images/live/icon_fenxiang.png"></image>
+                    </view>
+                    <view class="shop-live-goods flex-sp" wx:if="{{live.goods.length>0}}">
+                        <image class="goods-img" src="{{live.goods[0].cover_img}}"></image>
+                        <view class="live-goods-msg flex-con">
+                            <view class="goods-title text-ellipsis2">{{live.goods[0].name}}</view>
+                            <view class="goods-price">￥{{live.goods[0].price}}</view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="no-data" wx:if="{{!showLoading&&liveList.length<=0}}">
+        <image src="/images/empty_img.png"></image>
+        <text>暂无相关内容哦~</text>
+    </view>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>努力加载中...</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&liveList.length>0}}">没有更多数据了</view>
+    <page-share class="page-share" posterType="live" requestData="{{posterData}}" useLivePlugin="{{true}}"></page-share>
+</view>

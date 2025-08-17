@@ -1,0 +1,80 @@
+<view catchtap="hideSharemodal" class="share-modal-mask fade_in" wx:if="{{isShowshare}}"></view>
+<view class="share-modal fadeInUp" wx:if="{{isShowshare}}">
+    <view class="share-con">
+        <view class="share-style">
+            <view bindtap="{{!iseditTitle?'':'showSharetitle'}}" class="style-item">
+                <button openType="share" wx:if="{{!iseditTitle}}"></button>
+                <image mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_share1.png"></image>
+                <text>发送给朋友</text>
+            </view>
+            <view bindtap="previewPoster" class="style-item" wx:if="{{posterType!='canvas'}}">
+                <image mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_share2.png"></image>
+                <text>生成海报分享</text>
+            </view>
+            <view bindtap="showPoster" class="style-item" wx:else>
+                <image mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_share2.png"></image>
+                <text>生成海报分享</text>
+            </view>
+        </view>
+        <view catchtap="hideSharemodal" class="cancel-btn border-t">取消分享</view>
+    </view>
+</view>
+<view bindtap="closeLivePoster" class="share-modal-mask" wx:if="{{posterType=='live'&&showPoster}}"></view>
+<view class="live-poster-wrap" wx:if="{{posterType=='live'&&showPoster}}">
+    <scroll-view scrollY class="poster-img-wrap">
+        <image class="poster-img" mode="widthFix" src="{{postImg}}"></image>
+    </scroll-view>
+    <view class="flex-sp">
+        <view bindtap="savePoster" class="save-btn">保存图片</view>
+    </view>
+</view>
+<block wx:if="{{posterType!='distri'}}">
+    <view catchtap="hidePoster" class="poster-modal-mask" hidden="{{!isShowposter}}"></view>
+    <view class="poster-modal fadeInUp" hidden="{{!isShowposter}}">
+        <view catchtap="hidePoster" class="close-btn">
+            <image mode="aspectFit" src="/images/icon_close.png"></image>
+        </view>
+        <view class="poster-con">
+            <view class="empty_tip" wx:if="{{isDrawfinish==false}}">
+                <image src="/images/empty_img.png"></image>
+                <text>{{tips?tips:'暂无相关海报'}}~</text>
+            </view>
+            <view class="tips" wx:elif="{{!isDrawfinish}}">海报绘制中...</view>
+            <canvas canvasId="myCanvas" class="pic_con" disableScroll="{{true}}" style="width:80%;height:{{canvasH}}px;background-color:#fff;margin:0 auto;" wx:elif="{{isDrawfinish}}"></canvas>
+            <view class="opera-box">
+                <view bindtap="saveImage" class="btn-box bg-orange">
+                    <button type="primary"></button>
+                    <text>保存图片</text>
+                </view>
+            </view>
+        </view>
+    </view>
+</block>
+<view class="main-wrap" wx:if="{{posterType=='distri'}}">
+    <view class="tips-txt">
+        <text>成功邀请1位好友下单，最高赚{{shareInfo.profit}}元</text>
+    </view>
+    <view class="poster-drawing" wx:if="{{!isDrawfinish}}">海报绘制中...</view>
+    <canvas canvasId="myCanvas" class="pic_con" style="width:{{canvasW}}px;height:{{canvasH}}px;background-color:#fff;margin:0 auto;border-radius:10rpx;" wx:elif="{{isDrawfinish}}"></canvas>
+    <view class="opera-box">
+        <view class="btn-box bg-orange">
+            <button openType="share" type="primary"></button>
+            <text>分享好友</text>
+        </view>
+        <view bindtap="saveImage" class="btn-box bg-green">
+            <text>保存图片</text>
+        </view>
+    </view>
+</view>
+<view bindtap="hideSharetitle" class="sharetitle-modal-mask" wx:if="{{shareTitleShow}}"></view>
+<view class="sharetitle-modal-con {{shareTitleShow?'show':''}}">
+    <view class="label-title">分享标题 <view bindtap="hideSharetitle" class="cancel-btn">取消</view>
+    </view>
+    <view class="title-input">
+        <textarea bindinput="shareTitleChange" confirmType="done" cursorSpacing="20" fixed="true" placeholder="请输入分享标题" value="{{shareTitle}}"></textarea>
+    </view>
+    <view class="share-btn-area">
+        <view bindtap="hideSharetitle" class="confirm-share" style="color:#fff;background-color:{{navColor}};">立即分享<button openType="share"></button>
+        </view>
+    </view>
+</view>

@@ -1,0 +1,25 @@
+# 找到Page()的内容：一个ObjectExpression
+
+main:
+  - qid: 1
+    name: Program
+    direction: CHILDREN
+
+  - qid: 2
+    name: ExpressionStatement
+    direction: CHILDREN
+
+  - qid: 3
+    name: CallExpression
+    direction: CHILDREN
+
+  - qid: 4
+    name: Identifier
+    attr: name:r_(Page|Component)
+    direction: PARENT
+
+  - qid: 5
+    direction: CHILDREN
+
+  - qid: 6
+    name: ObjectExpression

@@ -1,0 +1,75 @@
+<view class="good-sort-zhanwei">
+    <view class="top-part-fixed" style="top:{{navHeight}}px">
+        <view class="fl-search flex-wrap">
+            <view bindtap="allflgoodPage" class="all-fl">
+                <image src="/images/icon_all_fl.png"></image>
+            </view>
+            <view class="search-wrap flex-con">
+                <view class="search-container flex-wrap">
+                    <image mode="aspectFit" src="/images/sousuo.png"></image>
+                    <input bindinput="inputChange" class="flex-con" placeholder="在店内搜索" type="text"></input>
+                </view>
+            </view>
+            <view bindconfirm="onPullDownRefresh" bindtap="onPullDownRefresh" class="listshow"> 搜索 </view>
+        </view>
+    </view>
+</view>
+<view class="teams-wrap">
+    <view class="teams-fltitle">
+        <view class="fltitle-wrap">
+            <view class="fltitle styleone">
+                <view bindtap="sortGood" class="fl-name {{defaultSort==1?'red':''}}" data-sort="default">项目 </view>
+                <view bindtap="sortGood" class="fl-name {{hotsort==1?'red':''}}" data-sort="hot">热门</view>
+                <view bindtap="sortGood" class="fl-name {{newsort==1?'red':''}}" data-sort="new">最新</view>
+                <view bindtap="sortGood" class="fl-name {{pricesort!=''?'red':''}}" data-sort="price">价格 <image class="price-sort" mode="aspectFit" src="/images/price_sx.png" wx:if="{{pricesort==1}}"></image>
+                    <image class="price-sort" mode="aspectFit" src="/images/price_jx.png" wx:if="{{pricesort==2}}"></image>
+                    <image class="price-sort" mode="aspectFit" src="/images/price-nosort.png" wx:if="{{pricesort==''}}"></image>
+                </view>
+            </view>
+            <view bindtap="toggleProject" class="project-mask fade_in" hidden="{{!isShowModal}}"></view>
+            <view class="project-fl fade_in" hidden="{{!isShowModal}}">
+                <view class="project-item" wx:for="{{fllist}}" wx:for-item="fl" wx:key="index">
+                    <view bindtap="toggleFl" class="item-con {{flid==fl.id?'active':''}}" data-id="{{fl.id}}">
+                        <image src="/images/xuankuang.png"></image>
+                        <text>{{fl.name}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="no-data" wx:if="{{goodlist.length<=0}}">
+        <image mode="aspectFit" src="../../images/no-good.png" style="width:120rpx;height:120rpx;"></image>
+        <text>暂无相关产品哦~</text>
+    </view>
+    <view class="goods-list" wx:if="{{goodlist.length>0}}">
+        <view bindtap="toGoodsDetail" class="good-item flex-wrap border-b" data-id="{{good.gid}}" wx:for="{{goodlist}}" wx:for-item="good" wx:key="index">
+            <image class="img-ele" mode="aspectFill" src="{{good.img}}"></image>
+            <view class="good-intro flex-con">
+                <view class="good-name">{{good.name}}</view>
+                <view class="good-desc">{{good.brief}}</view>
+                <view class="good-price">
+                    <view class="now-price">￥{{good.price}}</view>
+                    <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>数据加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&goodlist.length>0}}">没有更多了</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

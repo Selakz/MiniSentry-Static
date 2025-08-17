@@ -1,0 +1,113 @@
+<view class="order-meal-wrap border-t">
+    <view class="shop-mealmenu" style="height:100%;padding-bottom:{{bootomOperaH}}px;box-sizing:border-box;">
+        <scroll-view class="left-scroll-view" scrollY="{{true}}">
+            <view class="left-meal-fl">
+                <view bindtap="toggleMealFl" class="meal-flname border-b {{curMealFl==mealfl.id?'active':''}}" data-id="{{mealfl.id}}" data-setid="mealfl{{mealfl.id}}" id="leftfl{{mealfl.id}}" wx:if="{{mealfl.list.length>0}}" wx:for="{{shopMealmenu}}" wx:for-item="mealfl" wx:key="index"> {{mealfl.name}} <text class="chooseNum" wx:if="{{mealfl.chooseNum>0}}">{{mealfl.chooseNum}}</text>
+                </view>
+            </view>
+        </scroll-view>
+        <scroll-view bindscroll="mealScroll" class="right-scroll-view" scrollIntoView="{{mealScrollToView}}" scrollWithAnimation="true" scrollY="{{true}}">
+            <view class="right-meal-list">
+                <view class="meal-list-item" data-id="{{mealfl.id}}" id="mealfl{{mealfl.id}}" wx:for="{{shopMealmenu}}" wx:for-item="mealfl" wx:key="index">
+                    <view class="flname-title" wx:if="{{mealfl.list.length>0}}">{{mealfl.name}}</view>
+                    <view class="meal-list">
+                        <view bindtap="openDetail" class="meal-item border-b flex-wrap" data-id="{{meal.mealId}}" wx:for="{{mealfl.list}}" wx:for-item="meal" wx:key="index">
+                            <image class="meal-img fade_in" mode="aspectFill" src="{{meal.mealImg}}"></image>
+                            <view class="meal-intro flex-con">
+                                <text class="meal-name">{{meal.mealName}}</text>
+                                <text class="sale-num">月售{{meal.sold}}份</text>
+                                <view class="zhanwei"></view>
+                                <view class="bottom-opera flex-wrap">
+                                    <view class="sale-price flex-con">
+                                        <text>￥</text>{{meal.format.length>0?meal.format[0].price:meal.mealPrice}}<text class="gray" wx:if="{{meal.format.length>0}}">起</text>
+                                    </view>
+                                    <view class="num-change">
+                                        <image catchtap="changeMealNum" data-flid="{{meal.flId}}" data-mealflid="{{meal.mealId}}" data-minustype="{{meal.format.length>0?'formatminus':'mealminus'}}" data-type="minus" hidden="{{meal.mealNum<=0}}" mode="aspectFit" src="/images/icon_jian.png"></image>
+                                        <text hidden="{{meal.mealNum<=0}}">{{meal.mealNum}}</text>
+                                        <image catchtap="changeMealNum" data-flid="{{meal.flId}}" data-mealflid="{{meal.mealId}}" data-type="add" mode="aspectFit" src="/images/icon_jia.png" wx:if="{{meal.format.length<=0}}"></image>
+                                        <text catchtap="showFormat" class="choose-guige" data-formatmeal="{{meal}}" wx:if="{{meal.format.length>0}}">选规格</text>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </view>
+            </view>
+        </scroll-view>
+    </view>
+    <view class="cart-wrap" hidden="{{!isShowCart}}">
+        <view catchtap="hideCart" class="cart-mask fade_in"></view>
+        <view class="cart-con">
+            <view class="cart-opera flex-wrap">
+                <view class="left-name flex-con">已选商品</view>
+                <view bindtap="clearCart" class="right-clear">
+                    <image src="/images/icon_clear.png"></image>
+                    <text>清空购物车</text>
+                </view>
+            </view>
+            <scroll-view scrollY class="cart-good-scrollview">
+                <view class="cart-good-list">
+                    <view class="cart-good-item flex-wrap border-b" wx:for="{{cartList}}" wx:for-item="cart" wx:key="index">
+                        <view class="good-name flex-con">
+                            <text class="name">{{cart.mealName}}</text>
+                            <text class="format-name" wx:if="{{cart.formatId}}">{{cart.formatName}}</text>
+                        </view>
+                        <view class="good-price">￥{{cart.mealPrice}}</view>
+                        <view class="good-num">
+                            <view class="num-change">
+                                <image bindtap="changeMealNum" data-cartid="{{cart.id}}" data-flid="{{cart.flId}}" data-formatid="{{cart.formatId}}" data-isformat="{{cart.formatId?'true':'false'}}" data-mealflid="{{cart.mealId}}" data-type="minus" mode="aspectFit" src="/images/icon_jian.png"></image>
+                                <text>{{cart.mealNum}}</text>
+                                <image bindtap="changeMealNum" data-flid="{{cart.flId}}" data-formatid="{{cart.formatId}}" data-isformat="{{cart.formatId?'true':'false'}}" data-mealflid="{{cart.mealId}}" data-type="add" mode="aspectFit" src="/images/icon_jia.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="cart-good-item flex-wrap border-b" wx:if="{{orderMealType==1}}"> 餐盒费 <text class="flex-con boxprice">￥{{boxPrice}}</text>
+                    </view>
+                </view>
+            </scroll-view>
+        </view>
+    </view>
+    <view class="submit-box flex-wrap" id="bottomOpera">
+        <view class="flex-con">
+            <view bindtap="showCart" class="cart {{cartList.length<=0?'bg-gray':''}}">
+                <text class="cart-num" wx:if="{{cartList.length>0}}">{{cartSumNum}}</text>
+                <image mode="aspectFit" src="/images/icon_cart_white.png"></image>
+            </view>
+            <view class="sum-price">
+                <view wx:if="{{sumPrice>0}}">总费用￥<text>{{sumPrice}}</text>
+                </view>
+                <view wx:if="{{sumPrice<=0}}">购物车为空</view>
+                <view class="sendtip" wx:if="{{orderMealType==1}}">另需配送费{{bannerImg.postFee}}元</view>
+            </view>
+        </view>
+        <view class="submit-btn {{orderMealType==1&&poorPrice>0||orderMealType==2&&sumPrice<=0?'bg-black':''}}">
+            <text bindtap="submitOrder" wx:if="{{orderMealType==1&&poorPrice<=0||orderMealType==2&&sumPrice>0}}">选好了</text>
+            <text wx:if="{{orderMealType==1&&poorPrice>0}}">还差￥{{poorPrice}}</text>
+            <text wx:if="{{orderMealType==2&&sumPrice<=0}}">选好了</text>
+        </view>
+    </view>
+</view>
+<view class="format-modal fade_in" wx:if="{{isShowFormat}}">
+    <view bindtap="hideFormat" class="modal-mask"></view>
+    <view class="format-content">
+        <view bindtap="hideFormat" class="close">
+            <image src="/images/close.png"></image>
+        </view>
+        <view class="dish-name">{{formatMeal.mealName}}</view>
+        <view class="format-box">
+            <text class="label-name">规格：</text>
+            <view class="format-tag">
+                <text bindtap="toggleFormat" class="{{curChooseFormat.id==format.id?'active':''}}" data-curformat="{{format}}" data-id="{{format.id}}" wx:for="{{formatMeal.format}}" wx:for-item="format" wx:key="index">{{format.name}}</text>
+            </view>
+        </view>
+        <view class="price-opera flex-wrap">
+            <view class="price flex-con">￥<text>{{curChooseFormat.price}}</text>
+            </view>
+            <view class="opera-btn">
+                <text bindtap="changeMealNum" class="addcart" data-flid="{{curChooseFormat.flId}}" data-formatid="{{curChooseFormat.id}}" data-isformat="true" data-mealflid="{{curChooseFormat.mealId}}" data-type="add">选好了</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

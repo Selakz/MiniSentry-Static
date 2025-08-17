@@ -1,0 +1,29 @@
+# 找到Page()里定义的data: Property, 内含Identifier和对应的数据
+
+macro:
+  - PAGE_OBJECT_ID
+
+main:
+  - qid: 1
+    id: PAGE_OBJECT_ID
+    name: ObjectExpression
+    direction: CHILDREN
+
+  - qid: 2
+    name: Property
+    direction: CHILDREN
+
+  - qid: 3
+    name: Identifier
+    attr: name:data
+    direction: PARENT
+
+  - qid: 4
+    direction: CHILDREN
+
+  - qid: 5
+    name: ObjectExpression
+    direction: CHILDREN
+
+  - qid: 6
+    name: Property

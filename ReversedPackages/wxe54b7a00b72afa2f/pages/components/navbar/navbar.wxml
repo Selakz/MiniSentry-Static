@@ -1,0 +1,23 @@
+<view class="navbar-zhanwei" style="height:{{navHeight}}px;">
+    <view class="navbar" style="height:{{navHeight}}px;background-color:{{navBgcolor}};">
+        <view class="navbar-action-wrap  {{showHome?'navbar-action-group':''}} row item-center" wx:if="{{showNav}}">
+            <block wx:if="{{navTextStyle=='black'}}">
+                <view bindtap="navBack" class="icon-back">
+                    <image class="icon" mode="aspectFit" src="./nav-icon/nav_back.png"></image>
+                </view>
+                <view bindtap="toIndex" class="icon-home">
+                    <image class="icon" mode="aspectFit" src="./nav-icon/nav_icon_home.png"></image>
+                </view>
+            </block>
+            <block wx:else>
+                <view bindtap="navBack" class="icon-back">
+                    <image class="icon" mode="aspectFit" src="./nav-icon/nav_back1.png"></image>
+                </view>
+                <view bindtap="toIndex" class="icon-home">
+                    <image class="icon" mode="aspectFit" src="./nav-icon/nav_icon_home1.png"></image>
+                </view>
+            </block>
+        </view>
+        <view class="navbar-title" style="color:{{navTextStyle=='black'?'#000':'#fff'}};lineHeight:{{navTitHeight}}px"> {{pageName}} </view>
+    </view>
+</view>

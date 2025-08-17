@@ -1,0 +1,26 @@
+<view class="discount-card-list" wx:if="{{cardList.length>0}}">
+    <view bindtap="tocardDetail" class="discount-card-item" data-cardinfo="{{card}}" wx:for="{{cardList}}" wx:for-item="card" wx:key="id">
+        <image class="card_bg" src="{{card.backgroundImg}}"></image>
+        <view class="card_mask"></view>
+        <view class="card-info">
+            <view class="card-name">{{card.name}}</view>
+            <view class="card-price" wx:if="{{!card.hadBuy}}">{{card.price}}元</view>
+            <view class="card-num" wx:if="{{card.hadBuy&&!card.hadExpire}}">NO.{{card.cardNum}}</view>
+            <view class="card-num" wx:if="{{card.hadExpire}}">您的会员业务已到期</view>
+            <view catchtap="openMemberCardPay" class="open-btn" data-id="{{card.id}}" data-name="{{card.name}}" data-price="{{card.price}}" data-status="{{card.is_balance}}" data-type="{{card.type}}" wx:if="{{card.type==1}}">立即开卡</view>
+            <view catchtap="openMemberCardPay" class="open-btn" data-id="{{card.id}}" data-name="{{card.name}}" data-price="{{card.price}}" data-type="{{card.type}}" wx:if="{{card.type==3}}">提升等级</view>
+            <view catchtap="openMemberCardPay" class="open-btn" data-id="{{card.id}}" data-name="{{card.name}}" data-price="{{card.price}}" data-type="{{card.type}}" wx:if="{{card.hadExpire&&card.type==2}}">立即续费</view>
+            <view class="end-date" wx:if="{{card.hadBuy&&!card.hadExpire}}">到期时间：{{card.expireTime}}</view>
+            <view class="end-date" wx:if="{{card.hadExpire}}">已到期</view>
+        </view>
+    </view>
+    <view style="height:150rpx;"></view>
+    <view bindtap="openMemberRecord" class="open-record">
+        <image mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_card.png"></image>
+        <text>开通记录</text>
+    </view>
+</view>
+<view class="no-data" wx:if="{{cardList.length<=0}}">
+    <image class="icon-state" mode="aspectFit" src="/images/empty_img.png"></image>
+    <text class="sub-label">暂无相关内容哦~</text>
+</view>

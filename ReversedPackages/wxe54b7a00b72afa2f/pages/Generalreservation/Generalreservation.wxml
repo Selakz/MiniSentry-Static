@@ -1,0 +1,59 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<view wx:if="{{info.slide.length>0}}">
+    <swiper autoplay="{{true}}" circular="{{true}}" class="slide-swiper" duration="1000" indicatorActiveColor="#fff" indicatorDots="ture" interval="3000">
+        <swiper-item wx:for="{{info.slide}}" wx:key="index">
+            <image bindtap="cellClick" class="slide-image" data-id="{{item.link}}" mode="aspectFill" src="{{item.img}}"></image>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="notable-view" wx:if="{{info.notice.length!=0}}">
+    <image class="notable-image" src="/images/general_reservation_notable.png"></image>
+    <swiper autoplay="{{true}}" circular="{{true}}" class="notable-swiper" duration="{{1000}}" interval="{{3000}}" vertical="true">
+        <swiper-item wx:for="{{info.notice}}" wx:for-item="note" wx:key="index">
+            <view bindtap="noteableClick" class="notable-item" data-id="{{note.link}}" data-title="{{note.title}}">{{note.title}}</view>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="intro-text" wx:if="{{info.template.appointBrief}}">
+    <view class="label-title border-b">{{info.template.appointTitle}}<text bindtap="seeDetail" data-id="{{info.template.appointLink}}">查看更多</text>
+    </view>
+    <view class="text">
+        <text decode="{{true}}" selectable="{{true}}" space="{{true}}">{{info.template.appointBrief}}</text>
+    </view>
+</view>
+<view class="category border-b">
+    <view class="category-title">{{info.template.goodTitle}}</view>
+    <view class="myorder">
+        <image class="order-image" src="/images/general_reservation_order.png"></image>
+        <view bindtap="myorderClick" class="order-text" data-title="{{info.template.orderTitle}}">{{info.template.orderTitle}}</view>
+    </view>
+</view>
+<view class="list">
+    <view bindtap="cellClick" class="cell" data-id="{{goods.id}}" wx:for="{{info.goods}}" wx:for-item="goods" wx:key="index">
+        <image class="cell-image" mode="aspectFill" src="{{goods.cover}}"></image>
+        <view class="cell-content">{{goods.name}}</view>
+    </view>
+    <view bindtap="openMoreProject" class="more-btn">
+        <text>查看更多</text>
+        <image mode="aspectFit" src="/images/public_arrow_right.png"></image>
+    </view>
+</view>
+<view class="address-view">
+    <view bindtap="makeCall" class="address-cell border-b" data-mobile="{{info.template.mobile}}">
+        <image src="/images/yuyue_phone.png"></image>
+        <view>电话：{{info.template.mobile}}</view>
+    </view>
+    <view class="address-cell border-b">
+        <image src="/images/yuyue_time.png"></image>
+        <view>营业时间：{{info.template.openTime}}</view>
+    </view>
+    <view bindtap="seemap" class="address-cell" data-address="{{info.template.address}}" data-lat="{{info.template.lat}}" data-lng="{{info.template.lng}}" data-name="{{info.template.address}}">
+        <image src="/images/yuyue_location.png"></image>
+        <view>地址：{{info.template.address}}</view>
+    </view>
+</view>
+<view class="contact-wrap" wx:if="{{customerService==1}}">
+    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}"></kefu-info>
+    <image class="icon-kf" mode="aspectFit" src="/images/icon_kefu.png"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}} </view>

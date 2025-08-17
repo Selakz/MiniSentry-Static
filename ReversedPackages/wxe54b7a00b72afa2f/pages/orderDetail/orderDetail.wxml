@@ -1,0 +1,177 @@
+<view class="state-info">
+    <view bindtap="codeModelShow" class="hexiao-enter {{detailInfo.status==6?'active':''}}" wx:if="{{detailInfo.status==3||detailInfo.status==4||detailInfo.status==5||detailInfo.status==6}}">
+        <image mode="aspectFit" src="/images/icon_ma1.png"></image>
+        <text class="no-text">{{detailInfo.status==6?'已':'未'}}核销</text>
+    </view>
+    <view class="state-show" wx:if="{{detailInfo.feedback==0||detailInfo.result==3}}">{{detailInfo.statusNote}}</view>
+    <view class="state-show" wx:if="{{detailInfo.feedback==1&&detailInfo.result!=1}}">已申请退款</view>
+    <view class="state-show" wx:if="{{detailInfo.feedback==2&&detailInfo.result==2}}">退款成功</view>
+    <view class="state-show" wx:if="{{detailInfo.feedback==1&&detailInfo.result==1}}">拒绝退款</view>
+    <view class="state-tips" wx:if="{{detailInfo.feedback==0||detailInfo.result==3}}">{{detailInfo.tips}}</view>
+    <view class="state-tips" wx:if="{{detailInfo.feedback==1&&detailInfo.result!=1}}">您已申请退款，如有特殊情况请致电客服人员</view>
+    <view class="state-tips" wx:if="{{detailInfo.feedback==2&&detailInfo.result==2}}">已退款成功，如有特殊情况请致电客服人员</view>
+    <view class="state-tips" wx:if="{{detailInfo.feedback==1&&detailInfo.result==1}}">商家拒绝退款，如有特殊情况请致电客服人员</view>
+</view>
+<view class="hotel-info">
+    <view class="name-address border-b" wx:if="{{detailInfo.store.name||detailInfo.store.address}}">
+        <view class="hotel-name">{{detailInfo.store.name}}</view>
+        <view class="hotel-address">{{detailInfo.store.address}}</view>
+    </view>
+    <view class="good-info">
+        <view bindtap="toGoodsDetail" class="good-item flex-wrap border-b" data-id="{{good.gid}}" wx:for="{{detailInfo.goods}}" wx:for-item="good" wx:key="index">
+            <image class="img-ele" mode="aspectFill" src="{{good.img}}"></image>
+            <view class="good-intro flex-con">
+                <view class="good-name">{{good.title}}</view>
+                <view class="good-desc">{{good.spec}}</view>
+                <view class="good-price">
+                    <view class="now-price">￥{{good.price}}</view>
+                </view>
+                <view class="good-num">×{{good.num}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="contact flex-wrap">
+        <view bindtap="seemap" class="flex-con border-r" data-address="{{detailInfo.store.address}}" data-lat="{{detailInfo.store.lat}}" data-lng="{{detailInfo.store.lng}}" data-name="{{detailInfo.store.name}}">
+            <image mode="aspectFit" src="/images/icon_jiudian.png"></image>
+            <text>地址</text>
+        </view>
+        <view bindtap="makeCall" class="flex-con" data-mobile="{{detailInfo.store.mobile}}">
+            <image mode="aspectFit" src="/images/icon_phone.png"></image>
+            <text>联系</text>
+        </view>
+    </view>
+</view>
+<view class="order-info">
+    <view class="order-info-wrap border-b" wx:for="{{detailInfo.extraRemark}}" wx:key="index">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">{{item.name}}</text>
+            <view class="flex-con" wx:if="{{item.type=='image'}}">
+                <image bindtap="singlePeiviewImg" class="img" data-curimg="{{item.value}}" mode="aspectFit" src="{{item.value}}"></image>
+            </view>
+            <text class="flex-con text-right" wx:else>{{item.value}}</text>
+        </view>
+    </view>
+    <view class="order-info-wrap border-b" wx:if="{{detailInfo.name}}">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">姓　名</text>
+            <text class="flex-con text-right">{{detailInfo.name}}</text>
+        </view>
+    </view>
+    <view class="order-info-wrap border-b" wx:if="{{detailInfo.phone}}">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">手机号</text>
+            <text class="flex-con text-right">{{detailInfo.phone}}</text>
+        </view>
+    </view>
+    <view class="order-info-wrap border-b" wx:if="{{detailInfo.appointmentTime}}">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">预约时间</text>
+            <text class="flex-con text-right">{{detailInfo.appointmentTime}}</text>
+        </view>
+    </view>
+    <view class="order-info-wrap border-b">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">订单总价</text>
+            <text class="flex-con text-right color-blue">￥{{detailInfo.goodsFee}}</text>
+        </view>
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">优　　惠</text>
+            <text class="flex-con text-right color-blue">-￥{{detailInfo.discount}}</text>
+        </view>
+    </view>
+    <view class="order-info-wrap">
+        <view class="order-info-item flex-wrap">
+            <view class="flex-con text-right color-blue">
+                <text>实付款：</text>￥{{detailInfo.total}} </view>
+        </view>
+    </view>
+    <view class="order-info-wrap order-number">
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">订单编号</text>
+            <text class="flex-con">{{detailInfo.tid}}</text>
+        </view>
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">下单时间</text>
+            <text class="flex-con">{{detailInfo.createTime}}</text>
+        </view>
+        <view class="order-info-item flex-wrap">
+            <text class="label-name">支付方式</text>
+            <text class="flex-con">{{detailInfo.payTypeNote}}</text>
+        </view>
+        <view class="order-info-item flex-wrap" wx:if="{{detailInfo.feedback==1||detailInfo.feedback==2}}">
+            <text class="label-name">退款原因</text>
+            <text class="flex-con">{{detailInfo.reason?detailInfo.reason:'暂未填写'}}</text>
+        </view>
+        <view class="order-info-item flex-wrap" wx:if="{{detailInfo.feedback==1||detailInfo.feedback==2}}">
+            <text class="label-name">联系方式</text>
+            <text class="flex-con">{{detailInfo.contact}}</text>
+        </view>
+        <view class="order-info-item flex-wrap" wx:if="{{detailInfo.note}}">
+            <text class="label-name">备　　注</text>
+            <text class="flex-con">{{detailInfo.note?detailInfo.note:'无'}}</text>
+        </view>
+    </view>
+</view>
+<view class="bottom-zhanwei">
+    <view class="bottom-fixed border-t">
+        <view catchtap="applyTuikuan" class="btn" data-tid="{{detailInfo.tid}}" wx:if="{{(detailInfo.status==3||detailInfo.status==4||detailInfo.status==5)&&detailInfo.feedback==0}}">申请退款</view>
+        <view catchtap="cancelTk" class="btn" data-tid="{{detailInfo.tid}}" wx:if="{{(detailInfo.status==3||detailInfo.status==4||detailInfo.status==5)&&detailInfo.feedback==1}}">撤销维权</view>
+        <view catchtap="seeWeiquan" class="btn" wx:if="{{(detailInfo.status==3||detailInfo.status==4||detailInfo.status==5)&&detailInfo.feedback>0}}">维权记录</view>
+        <view catchtap="delOrder" class="btn" data-tid="{{detailInfo.tid}}" wx:if="{{detailInfo.status==7||detailInfo.status==6}}">删除订单</view>
+        <block wx:if="{{detailInfo.status==1}}">
+            <view catchtap="cancelOrder" class="btn" data-tid="{{detailInfo.tid}}">取消订单</view>
+            <view catchtap="orderPay" class="btn btn-blue">立即支付</view>
+        </block>
+        <view catchtap="toEvaluate" class="btn btn-blue" data-tid="{{detailInfo.tid}}" wx:if="{{detailInfo.status==6&&detailInfo.iscomment==0}}">立即评价</view>
+        <view bindtap="makeCall" class="btn btn-blue" data-mobile="{{detailInfo.store.mobile}}">联系店家</view>
+    </view>
+</view>
+<view bindtap="closeCodeModel" class="code-model" wx:if="{{codeShow}}"></view>
+<view class="code-con" wx:if="{{codeShow}}">
+    <image class="code-img" mode="aspectFit" src="{{detailInfo.verifyQrcode}}"></image>
+    <view class="code-num">{{detailInfo.verifyCode}}</view>
+    <view class="notice">请商家扫描上方二维码进行验券</view>
+    <view bindtap="closeCodeModel" class="close-wrap">关闭</view>
+</view>
+<view bindtap="hideModal" catchtouchmove="touchmove" class="modal-mask" wx:if="{{isShowModal}}"></view>
+<view catchtouchmove="touchmove" class="modal-content" wx:if="{{isShowModal}}">
+    <view class="wuliu-wrap" wx:if="{{modalType=='wuliu'}}">
+        <view class="title">物流详情 <view bindtap="copyNumber" class="company-num" data-number="{{logisticsInfo.result.number}}">{{logisticsInfo.company}}　{{logisticsInfo.result.number}} <image src="/images/icon_copy.png"></image>
+            </view>
+            <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="../../images/icon_close.png"></image>
+        </view>
+        <view class="logistics-detail">
+            <view class="logistics-list">
+                <view class="logistics-item" wx:for="{{logisticsInfo.result.list}}" wx:for-item="logistics" wx:key="index">
+                    <view class="state {{index==0?'state-new':''}}"> {{logistics.status}} <text>{{logistics.time}}</text>
+                    </view>
+                </view>
+                <view class="empty_tip" style="padding:60rpx 0;" wx:if="{{logisticsInfo.result.list<=0}}">
+                    <image src="/images/empty_img.png"></image>
+                    <text>暂无物流信息~</text>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="applytk-wrap" wx:if="{{modalType=='tuikuan'}}">
+        <view class="title">退款申请 <image bindtap="hideModal" class="close-modal" mode="aspectFit" src="../../images/icon_close.png"></image>
+        </view>
+        <view class="tk-input-row">
+            <text>{{orderDetail.payType==4?'退款金额'+'（货到付款）':'退款金额'}}</text>
+            <input bindinput="tkMoneyChange" class="cus-input" placeholder="请输入退款金额" type="digit" value="{{tkMoney}}"></input>
+        </view>
+        <view class="tk-input-row">
+            <text>退款原因</text>
+            <textarea autoHeight bindinput="tkReasonChange" class="cus-input" maxlength="50" placeholder="请输入您的退款原因哦~" value="{{tkReason}}"></textarea>
+        </view>
+        <view class="tk-input-row">
+            <text>联系方式</text>
+            <input bindinput="tkContactChange" class="cus-input" placeholder="请输入您的联系方式~" type="digit" value="{{tkContact}}"></input>
+        </view>
+        <view class="btn-box">
+            <text bindtap="submitTkapply" class="cus-btn red-btn">提交申请</text>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

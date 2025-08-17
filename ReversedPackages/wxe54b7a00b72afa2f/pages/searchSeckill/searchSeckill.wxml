@@ -1,0 +1,65 @@
+<fold-menu></fold-menu>
+<view class="seckill-wrap">
+    <view class="search-wrap flex-wrap">
+        <view class="search-container flex-wrap flex-con">
+            <input bindinput="searchValChange" class="flex-con" placeholder="输入搜索商品关键字" type="text" value="{{searchVal}}"></input>
+            <image backgroundPosition="center" backgroundSize="70%" bindtap="searchGood" src="../../images/icon_search.png"></image>
+        </view>
+        <text bindtap="cancel" class="cancel-btn">取消</text>
+    </view>
+    <view class="no-data" wx:if="{{shopGoods.length<=0}}">
+        <image src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/zw_shop.png"></image>
+        <text>暂无对应商品哦~</text>
+    </view>
+    <view class="good-part" wx:if="{{shopGoods.length>0}}">
+        <view bindtap="openGoodDetail" class="good-item flex-wrap border-b" data-id="{{good.id}}" data-laid="{{good.laid}}" wx:for="{{shopGoods}}" wx:for-item="good" wx:key="*this">
+            <view class="left-img">
+                <image class="good-img fade_in" mode="aspectFit" src="{{good.cover}}"></image>
+                <image class="no-good fade_in" mode="aspectFit" src="/images/meile.png" wx:if="{{good.stock<0}}"></image>
+            </view>
+            <view class="right-intro flex-con">
+                <view class="good-title">{{good.name}}</view>
+                <view class="sold-empty" wx:if="{{good.status==1&&good.stock<0}}">已抢光</view>
+                <view style="height:40rpx;">
+                    <view class="sold-percent flex-wrap" wx:if="{{good.status==1&&good.stock>0}}">
+                        <view class="flex-con">
+                            <view class="percent-show">
+                                <text class="percent-progress" style="width:{{good.hadSale}}"></text>
+                                <text class="percent-number">{{good.hadSale}}</text>
+                            </view>
+                        </view>
+                        <text class="percent-num">已抢{{good.sold}}件</text>
+                    </view>
+                </view>
+                <view class="price" style="margin-top:50rpx;">
+                    <view class="now-price">
+                        <text>￥</text>{{good.price}}</view>
+                    <view class="ori-price" wx:if="{{good.oriPrice>0}}">￥{{good.oriPrice}}</view>
+                </view>
+                <view class="btn-box">
+                    <view class="cus-btn" wx:if="{{good.status==1&&good.stock>0}}">马上抢<image mode="aspectFit" src="/images/icon_white_jiantou.png"></image>
+                    </view>
+                    <view class="cus-btn" wx:if="{{good.status==0}}">即将开抢</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>努力加载中...</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&shopGoods.length>0}}">没有更多数据了</view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

@@ -1,0 +1,259 @@
+<view class="red-bg"></view>
+<view class="main-content">
+    <view class="hotel-info">
+        <view class="good-info">
+            <view class="good-item flex-wrap border-b" wx:for="{{tradeInfo.goods}}" wx:for-item="good" wx:key="index">
+                <image class="img-ele" mode="aspectFill" src="{{good.cover}}"></image>
+                <view class="good-intro flex-con">
+                    <view class="good-name">{{good.name}}</view>
+                    <view class="good-desc">{{good.format}}</view>
+                    <view class="good-price">
+                        <view class="now-price">￥{{good.price}}</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="good-fjinfo common-style" style="margin-top:16rpx;" wx:if="{{remarkExtra.length>0}}">
+        <block wx:for="{{remarkExtra}}" wx:key="index">
+            <view class="delivery-method border-b {{item.multi?'':'flex-wrap'}}" wx:if="{{item.type=='text'}}">
+                <view class="cusinput-label {{item.multi?'lineh':''}}">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <block wx:if="{{item.multi}}">
+                        <textarea bindinput="dataChange" data-id="{{item.id}}" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" value="{{item.value}}" wx:if="{{orderstatus==''&&!isShowModal&&!isShowAgreement}}"></textarea>
+                        <view class="textarea-place" wx:else>{{item.value?item.value:item.placeholder}}</view>
+                    </block>
+                    <block wx:else>
+                        <input bindinput="dataChange" data-id="{{item.id}}" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" type="text" value="{{item.value}}" wx:if="{{orderstatus==''}}"></input>
+                        <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                    </block>
+                </view>
+            </view>
+            <view class="delivery-methods border-b flex_wrad" wx:if="{{item.type=='radio'}}">
+                <view class="cusinput-label">{{item.name}} <text class="red" wx:if="{{item.require}}">*</text>: </view>
+                <view class="right-input flex-con" wx:if="{{!item.statusShow}}">
+                    <radio-group bindchange="dataChange" class="checkbox-group" data-id="{{item.id}}">
+                        <label class="checkbox" wx:for="{{item.options}}" wx:for-item="radio" wx:key="index">
+                            <radio checked="{{radio.check}}" disabled="{{editDisable}}" value="{{radio.title}}"></radio> {{radio.title}} </label>
+                    </radio-group>
+                </view>
+                <view bindtap="dataShow" class="flex-con right-inputs" data-index="{{index}}" wx:else>{{item.value?item.value:'请选择'}}</view>
+                <view bindtap="dataHideShow" class="dataHideShow" data-index="{{index}}" wx:if="{{!item.statusShow&&item.options.length>5}}">关闭列表</view>
+            </view>
+            <view class="{{!item.statusShow?'delivery-method_else':'delivery-method'}} border-b flex_wrad" wx:if="{{item.type=='checkbox'}}">
+                <view class="cusinput-label">{{item.name}} <text class="red " wx:if="{{item.require}}">*</text>: </view>
+                <view class="right-input flex-con" wx:if="{{!item.statusShow}}">
+                    <checkbox-group bindchange="dataChange" class="checkbox-group" data-id="{{item.id}}" data-index="{{index}}" wx:for="{{item.options}}" wx:for-item="checkbox" wx:key="index">
+                        <label class="checkbox">
+                            <checkbox checked="{{checkbox.check}}" disabled="{{editDisable}}" value="{{checkbox.title}}"></checkbox> {{checkbox.title}} </label>
+                    </checkbox-group>
+                </view>
+                <view bindtap="dataShow" class="right-inputs flex-con" data-index="{{index}}" wx:else>{{item.valueText?item.valueText:'请选择'}}</view>
+                <view bindtap="dataHideShow" class="dataHideShow" data-index="{{index}}" wx:if="{{!item.statusShow&&item.options.length>5}}">关闭列表</view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='number'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <input bindinput="dataChange" data-id="{{item.id}}" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" type="number" value="{{item.value}}" wx:if="{{orderstatus==''}}"></input>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='email'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <input bindinput="dataChange" data-id="{{item.id}}" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" type="text" value="{{item.value}}" wx:if="{{orderstatus==''}}"></input>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='date'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <picker bind:tap="getNowDate" bindchange="dataChange" class="cus-input" data-id="{{item.id}}" mode="date" start="{{minDate}}" wx:if="{{orderstatus==''}}">
+                        <view class="picker" style="color:{{item.value?'':'#999'}};">{{item.value?item.value:item.placeholder?item.placeholder:'请选择日期'}}</view>
+                        <image class="icon_xiala" mode="aspectFit" src="/images/icon_shijjian.png"></image>
+                    </picker>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='time'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <view class="flex-wrap" wx:if="{{orderstatus==''}}">
+                        <picker bindchange="dataChange" bindtap="selectTime" class="cus-input flex-con" data-id="{{item.id}}" data-type="dateval" disabled="{{disabled}}" end="{{endTime}}" mode="time" start="{{startTime}}" value="{{startTime}}" wx:if="{{item.date}}">
+                            <view class="picker" style="color:{{item.value?'':'#999'}};">{{item.dateval?item.dateval:item.placeholder?item.placeholder:'请选择日期'}}</view>
+                            <image class="icon_xiala" mode="aspectFit" src="/images/icon_shijjian.png"></image>
+                        </picker>
+                        <picker bindchange="dataChange" bindtap="selectTime" class="cus-input flex-con" data-id="{{item.id}}" data-type="timeval" disabled="{{disabled}}" end="{{endTime}}" mode="time" start="{{startTime}}" value="{{startTime}}">
+                            <view class="picker" style="color:{{item.value?'':'#999'}};">
+                                <block wx:if="{{item.date}}">{{item.timeval?item.timeval:item.placeholder?item.placeholder:'请选择时间'}}</block>
+                                <block wx:else>{{item.value?item.value:item.placeholder?item.placeholder:'请选择时间'}}</block>
+                            </view>
+                            <image class="icon_xiala" mode="aspectFit" src="/images/icon_shijjian.png"></image>
+                        </picker>
+                    </view>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='idcard'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <input bindinput="dataChange" data-id="{{item.id}}" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" type="idcard" value="{{item.value}}" wx:if="{{orderstatus==''}}"></input>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='mobile'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <input bindinput="dataChange" data-id="{{item.id}}" maxlength="11" placeholder="{{item.placeholder?item.placeholder:'请输入'+item.name}}" type="number" value="{{item.value}}" wx:if="{{orderstatus==''}}"></input>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='image'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <block wx:if="{{orderstatus==''}}">
+                        <view bindtap="chooseSingleImage" class="img-box" data-id="{{item.id}}">
+                            <image mode="aspectFill" src="{{item.img}}" wx:if="{{item.value!=''}}"></image>
+                            <image class="add-img" mode="aspectFit" src="/images/icon_upload_img.png" wx:if="{{item.value==''}}"></image>
+                        </view>
+                        <text class="tips" wx:if="{{item.value!=''}}">点击图片可更换图片</text>
+                    </block>
+                    <view bindtap="peiviewImg" class="img-box" data-curimg="{{item.img}}" data-id="{{item.id}}" data-imgs="{{[item.img]}}" wx:if="{{orderstatus}}">
+                        <image mode="aspectFill" src="{{item.img}}" wx:if="{{item.value!=''}}"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='shop'&&storelistArr.length>0}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <picker bindcancel="cancelPicker" bindchange="bindstoreChange" class="cus-input" data-id="{{item.id}}" mode="selector" range="{{storelistArr}}" rangeKey="name" value="{{storeindex}}" wx:if="{{orderstatus==''}}">
+                        <view class="picker" style="color:{{item.value?'':'#999'}};">{{item.value?item.value:item.placeholder?item.placeholder:'请选择门店'}}</view>
+                        <image class="icon_xiala" mode="aspectFit" src="/images/icon_shijjian.png"></image>
+                    </picker>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+            <view class="delivery-method border-b flex-wrap" wx:if="{{item.type=='address'}}">
+                <view class="cusinput-label">
+                    <text class="name">{{item.name}}</text>:<text class="must" wx:if="{{item.require}}">*</text>
+                </view>
+                <view class="right-input flex-con">
+                    <view bindtap="chooseLocation" class="choose-addr flex-wrap" data-id="{{item.id}}">
+                        <view class="picker flex-con" style="color:{{item.valueShow?'':'#999'}};">{{item.valueShow?item.valueShow:item.placeholder?item.placeholder:'请选择地址'}}</view>
+                        <image class="icon_addr" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_choose_addr.png"></image>
+                    </view>
+                    <text wx:if="{{orderstatus}}">{{item.value.length>0?item.value:'无'}}</text>
+                </view>
+            </view>
+        </block>
+    </view>
+    <view class="good-info-wrap common-style">
+        <view bindtap="showModal" class="info-item flex-wrap" data-type="coupon" style="padding:15rpx 25rpx;" wx:if="{{couponList.length>1}}"> 优惠 <view class="right-info flex-con flex-wrap">
+                <view class="flex-con">
+                    <text wx:if="{{!chooseCoupon}}">您有{{couponList.length-1}}个优惠券可使用</text>
+                    <view class="choose-coupon" wx:if="{{chooseCoupon}}">
+                        <text class="name">{{chooseCoupon.name}}</text>
+                        <text class="desc">
+                            <block wx:if="{{chooseCoupon.limit==0}}">无使用限制</block>
+                            <block wx:if="{{chooseCoupon.limit>0}}">满{{chooseCoupon.limit}}可用</block>,立减{{chooseCoupon.value}}元
+            </text>
+                    </view>
+                </view>
+                <image class="see-enter" mode="aspectFit" src="/images/food-jt.png" wx:if="{{!orderstatus}}"></image>
+            </view>
+        </view>
+    </view>
+    <view class="price-number common-style">
+        <view class="flex-wrap border-b">
+            <text class="label-name">预约价</text>
+            <view class="flex-con text-right">
+                <text class="price">￥{{tradeInfo.trade.totalFee}}</text>
+            </view>
+        </view>
+        <view class="flex-wrap">
+            <text class="label-name">数量</text>
+            <view class="flex-con text-right">
+                <view class="change-num-box">
+                    <view bindtap="changeNum" class="num-btn minus" data-type="minus">
+                        <image mode="aspectFit" src="/images/jian.png"></image>
+                    </view>
+                    <view class="number">
+                        <input bindinput="numChange" type="number" value="{{buyNumber}}"></input>
+                    </view>
+                    <view bindtap="changeNum" class="num-btn add" data-type="add">
+                        <image mode="aspectFit" src="/images/jia.png"></image>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="pay-choose common-style" wx:if="{{payType.length>0&&!orderNew}}">
+        <radio-group bindchange="payRadioChange" class="radio-group" wx:if="{{!orderstatus}}">
+            <view class="flex-wrap border-b radio-wrap" wx:for="{{payType}}" wx:for-item="pay" wx:key="index">
+                <view> {{pay.typeNote}} <view class="balance" wx:if="{{pay.type==3}}">当前可用余额 <text>￥{{pay.balance}}</text>
+                    </view>
+                </view>
+                <label class="radio flex-con">
+                    <radio checked="{{payWay==pay.type}}" color="#F1302F" disabled="{{pay.type==3&&pay.balance<sumprice}}" value="{{pay.type}}"></radio>
+                </label>
+            </view>
+        </radio-group>
+    </view>
+    <view class="agreement" wx:if="{{appid=='wx1bd92c00fcfde957'}}">
+        <radio bind:tap="agreeBtn" checked="{{isAgree}}" color="#017ffd"></radio>
+        <view> 已阅读并同意 <text bind:tap="lookScript" style="color: #017ffd;">《特别说明》</text>
+        </view>
+    </view>
+</view>
+<view class="bottom-zhanwei">
+    <view class="bottom-opera flex-wrap">
+        <view class="price flex-con"> 实付： <text>￥{{sumprice}}</text>
+        </view>
+        <view bindtap="{{isAgree?'submitOrder':''}}" class="appoint-btn" hoverClass="btn-hover" style="background-color: {{isAgree?'':'#cecece'}};" wx:if="{{appid=='wx1bd92c00fcfde957'}}">提交订单</view>
+        <view bindtap="submitOrder" class="appoint-btn" hoverClass="btn-hover" wx:else>提交订单</view>
+    </view>
+</view>
+<view class="modal-mask fade_in" wx:if="{{isShowModal}}"></view>
+<view class="modal-content" wx:if="{{isShowModal}}">
+    <view class="modal-title border-b">
+        <text>选择优惠券</text>
+        <image bindtap="hideModal" class="close" mode="aspectFit" src="/images/icon_close.png"></image>
+    </view>
+    <view class="coupon">
+        <view class="list-wrap">
+            <view bindtap="toggleCoupon" class="list-item flex-wrap border-b" data-coupon="{{coupon}}" wx:for="{{couponList}}" wx:for-item="coupon" wx:key="index">
+                <image class="checkbox" mode="aspectFit" src="/images/icon_nocheck.png" wx:if="{{curCouponId!=coupon.id}}"></image>
+                <image class="checkbox" mode="aspectFit" src="/images/icon_checked.png" wx:if="{{curCouponId==coupon.id}}"></image>
+                <view class="flex-con">
+                    <text class="name">{{coupon.name}}</text>
+                    <text class="desc">
+                        <block wx:if="{{coupon.limit==0}}">无使用限制</block>
+                        <block wx:if="{{coupon.limit>0}}">满{{coupon.limit}}可用</block>,立减{{coupon.value}}元
+            </text>
+                </view>
+                <text class="tag-tip">-￥{{coupon.value}}</text>
+            </view>
+        </view>
+        <view catchtap="confirmChooseCoupon" class="confirm-btn">确定</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

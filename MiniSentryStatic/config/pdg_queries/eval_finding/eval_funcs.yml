@@ -1,0 +1,13 @@
+macro:
+  - FUNC_NAME
+
+main:
+  - qid: 1
+    name: Identifier
+    body: callee
+    attr: name:FUNC_NAME
+    direction: BROTHER
+
+  - qid: 2
+    name: r_(Identifier|Literal)
+    body: arguments

@@ -1,0 +1,56 @@
+# 找到Page()里定义的所有函数: FunctionExpression, 内含Identifier和BlockStatement
+
+macro:
+  - PAGE_OBJECT_ID
+
+main:
+  - qid: 1
+    id: PAGE_OBJECT_ID
+    name: ObjectExpression
+    subquery: page_methods,component_methods
+
+  - qid: 2
+    direction: CHILDREN
+
+  - qid: 3
+    name: Identifier
+    direction: PARENT
+
+  - qid: 4
+    direction: CHILDREN
+
+  - qid: 5
+    name: FunctionExpression
+
+subquery:
+  - sid: page_methods
+    body:
+      - qid: 1
+        direction: CHILDREN
+
+      - qid: 2
+        name: Property
+
+  - sid: component_methods
+    body:
+      - qid: 1
+        direction: CHILDREN
+
+      - qid: 2
+        name: Property
+        direction: CHILDREN
+
+      - qid: 3
+        name: Identifier
+        attr: name:r_(methods|observers|lifetimes|pageLifetimes)
+        direction: PARENT
+
+      - qid: 4
+        direction: CHILDREN
+
+      - qid: 5
+        name: ObjectExpression
+        direction: CHILDREN
+
+      - qid: 6
+        name: Property

@@ -1,0 +1,6 @@
+<movable-area class="mover-area">
+    <movable-view catchtap="toIndex" class="backHome" direction="vertical" wx:if="{{showHome&&!isTabPage||showSy}}">
+        <image class="icon" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_leftjt_white.png"></image>
+        <text class="text">返回首页</text>
+    </movable-view>
+</movable-area>

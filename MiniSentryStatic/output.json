@@ -1,0 +1,3108 @@
+{
+  "pages": {
+    "pages/Generalreservation/Generalreservation": {
+      "pageMethods": [
+        "onShow",
+        "onLoad",
+        "getreplyData",
+        "onPullDownRefresh",
+        "loadData",
+        "noteableClick",
+        "cellClick",
+        "myorderClick",
+        "makeCall",
+        "seemap",
+        "openMoreProject",
+        "seeDetail",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "info",
+        "title"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "loadData"
+      ]
+    },
+    "pages/allFlGoods/allFlGoods": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestGoodFl",
+        "searchPage",
+        "onPullDownRefresh",
+        "flGoods",
+        "toggleGoodfl",
+        "setBootomWrapH",
+        "makeCall",
+        "onShareAppMessage",
+        "backsy"
+      ],
+      "data": [
+        "isShowall",
+        "title",
+        "curGoodFl",
+        "goodsFlList",
+        "curGooddata",
+        "flintoView",
+        "topPartH",
+        "bootomWrapH"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestGoodFl"
+      ]
+    },
+    "pages/appletList/appletList": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestApplet",
+        "onPullDownRefresh",
+        "openApplet",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "appletInfo"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestApplet"
+      ]
+    },
+    "pages/appointment/appointment": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getTradeinfo",
+        "lookScript",
+        "showModal",
+        "hideModal",
+        "toggleCoupon",
+        "confirmChooseCoupon",
+        "dataShow",
+        "dataHideShow",
+        "cancelPicker",
+        "bindDateChange",
+        "bindstoreChange",
+        "changeNum",
+        "getOrderCoupon",
+        "getTotalPrice",
+        "numChange",
+        "namechange",
+        "mobilechange",
+        "notechange",
+        "submitOrder",
+        "toSubmitOrder",
+        "getNowDate",
+        "requestpayType",
+        "payRadioChange",
+        "dataChange",
+        "selectTime",
+        "chooseSingleImage",
+        "peiviewImg",
+        "chooseWxImage",
+        "upload_file",
+        "chooseLocation",
+        "agreeBtn"
+      ],
+      "data": [
+        "isAgree",
+        "buyNumber",
+        "storeindex",
+        "name",
+        "mobile",
+        "note",
+        "isShowModal",
+        "curCouponId",
+        "curCouponVal",
+        "sumprice",
+        "orderstatus",
+        "storeId",
+        "startTime",
+        "endTime",
+        "disabled",
+        "selectDay",
+        "appid",
+        "limitId",
+        "minDate",
+        "tradeInfo",
+        "storelistArr",
+        "curStore",
+        "couponList",
+        "remarkExtra",
+        "curCouponInfo",
+        "chooseCoupon",
+        "payType",
+        "payWay",
+        "locationTips"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "toSubmitOrder",
+        "getOrderCoupon",
+        "lookScript",
+        "requestpayType"
+      ]
+    },
+    "pages/articleDetail/articleDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "title",
+        "id",
+        "articleInfo"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "onLoad"
+      ]
+    },
+    "pages/bargainIndex/bargainIndex": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestIndex",
+        "openLink",
+        "requestBargainlist",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "tobargainGoodDetail",
+        "tomyParticipate",
+        "tomyOrder",
+        "toCuslink",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "page",
+        "showLoading",
+        "noMoretip",
+        "indexInfo",
+        "category",
+        "categoryList",
+        "slideImgUrls",
+        "bargainGoodslist"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestBargainlist",
+        "requestIndex"
+      ]
+    },
+    "pages/buyMenberCard/buyMenberCard": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestCardList",
+        "openMemberRecord",
+        "getCurrent",
+        "prevCard",
+        "nextCard",
+        "openMemberCardPay",
+        "tocardDetail"
+      ],
+      "data": [
+        "current",
+        "cardList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestCardList"
+      ]
+    },
+    "pages/card/card": {
+      "pageMethods": [
+        "onShow",
+        "requestCardList",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "getCard"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "cardList",
+        "cardCover"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestCardList"
+      ]
+    },
+    "pages/caseTab/caseTab": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getreplyData",
+        "requestServiceFl",
+        "requestServiceList",
+        "newsToggle",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "seeDetail",
+        "makeCall",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "type",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curNewsId",
+        "customerService",
+        "sessionForm",
+        "newsTab",
+        "showStyle",
+        "goIntoView",
+        "slideImgs",
+        "newsList",
+        "liststyle"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestServiceList",
+        "requestServiceFl"
+      ]
+    },
+    "pages/casepage/casepage": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getreplyData",
+        "requestServiceFl",
+        "requestServiceList",
+        "newsToggle",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "seeDetail",
+        "makeCall",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "type",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curNewsId",
+        "customerService",
+        "sessionForm",
+        "newsTab",
+        "showStyle",
+        "goIntoView",
+        "slideImgs",
+        "newsList",
+        "liststyle"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestServiceList",
+        "requestServiceFl"
+      ]
+    },
+    "pages/commentList/commentList": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestComment",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "peiviewImg"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "goodid",
+        "commentNum",
+        "commentList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestComment"
+      ]
+    },
+    "pages/commonView/commonView": {
+      "pageMethods": [
+        "onLoad",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "linksrc",
+        "title",
+        "cover"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/commonViewTab/commonViewTab": {
+      "pageMethods": [
+        "onLoad",
+        "requestUrl",
+        "onPullDownRefresh",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "linksrc",
+        "title",
+        "cover"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestUrl"
+      ],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/components/addDesktopTip/addDesktopTip": {
+      "pageMethods": [
+        "ready",
+        "_hideTip"
+      ],
+      "data": [
+        "isAddtipshow",
+        "addTip"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/backHome/backHome": {
+      "pageMethods": [
+        "attached",
+        "navBack",
+        "toIndex"
+      ],
+      "data": [
+        "isTabPage",
+        "showSy"
+      ],
+      "properties": [
+        "showHome"
+      ],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/bgMusic/bgMusic": {
+      "pageMethods": [
+        "ready",
+        "_initMusic",
+        "_playMusic",
+        "_musicOpera",
+        "_togglePlay"
+      ],
+      "data": [
+        "hasMusic",
+        "isPlay"
+      ],
+      "properties": [
+        "musicUrl",
+        "musicTitle",
+        "isPlay"
+      ],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/buyModal/buyModal": {
+      "pageMethods": [
+        "attached",
+        "addtoCart",
+        "confirmAddcart",
+        "hideModal",
+        "chooseGuige",
+        "changeNum",
+        "numChange",
+        "singlePeiviewImg"
+      ],
+      "data": [
+        "buyNumber",
+        "curGoodinfo",
+        "chooseGuige",
+        "isShowmodal",
+        "modalOperaType",
+        "curImgformat",
+        "checkFormat"
+      ],
+      "properties": [
+        "curGoodinfo"
+      ],
+      "level": 0,
+      "taintMethods": [
+        "confirmAddcart"
+      ]
+    },
+    "pages/components/foldMenu/foldMenu": {
+      "pageMethods": [
+        "attached",
+        "_moremenu_show",
+        "_moremenu_setMenudata",
+        "_moremenu_isIndex",
+        "_moremenu_toggleMenu",
+        "_catchtouchstart",
+        "_moremenu_menuOpera",
+        "_requestSign",
+        "_touchstart",
+        "_touchmove",
+        "_touchend",
+        "moveFunc",
+        "getreplyData"
+      ],
+      "data": [
+        "isShowmenu",
+        "winW",
+        "winH",
+        "x",
+        "y",
+        "btnImg",
+        "suspensionMenu",
+        "menuAllShow",
+        "mobile",
+        "sessionForm",
+        "indexUrl",
+        "isIndex",
+        "startclientX",
+        "startclientY",
+        "left",
+        "top"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "_requestSign",
+        "_moremenu_show"
+      ]
+    },
+    "pages/components/form-container/form-container": {
+      "pageMethods": [],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/indexCustom/indexCustom": {
+      "pageMethods": [
+        "ready",
+        "getreplyData",
+        "pullRefresh",
+        "requestIndex",
+        "requestVrurl",
+        "setVideoInfo",
+        "toSearchpage",
+        "toInformation",
+        "goodDetail",
+        "groupDetail",
+        "bargainDetail",
+        "toMoreGoods",
+        "groupIndex",
+        "bargainIndex",
+        "seckillIndex",
+        "openMap",
+        "toInfoDetail",
+        "toWebview",
+        "openFenleiLink",
+        "_requestSign",
+        "getCoupon",
+        "toGetCoupon",
+        "addtoCart",
+        "formatComponentdata"
+      ],
+      "data": [
+        "appid",
+        "sessionForm",
+        "headerTitle",
+        "pagebgColor",
+        "componentData",
+        "showPlaybtn",
+        "videoInfo",
+        "musicUrl",
+        "musicTitle",
+        "vrurl",
+        "vrShareTitle",
+        "vrShareCover",
+        "isShowModal",
+        "curGoodinfo"
+      ],
+      "properties": [
+        "pullRefresh"
+      ],
+      "level": 2,
+      "taintMethods": [
+        "toGetCoupon",
+        "requestIndex",
+        "_requestSign",
+        "formatComponentdata",
+        "requestVrurl"
+      ]
+    },
+    "pages/components/kefuInfo/kefuInfo": {
+      "pageMethods": [
+        "attached",
+        "getPhoneNumber",
+        "contactRecord",
+        "replyTip",
+        "hideTip"
+      ],
+      "data": [
+        "sessionForm",
+        "isShowkfreply"
+      ],
+      "properties": [
+        "kefuSetting",
+        "sendMessage"
+      ],
+      "level": 0,
+      "customEvents": [
+        "getreply"
+      ],
+      "taintMethods": []
+    },
+    "pages/components/kefuReplytip/kefuReplytip": {
+      "pageMethods": [
+        "attached",
+        "contactRecord",
+        "hideTip"
+      ],
+      "data": [
+        "sessionForm",
+        "isShowkfreply"
+      ],
+      "properties": [
+        "isShowkfreply",
+        "sendMessage",
+        "replyTips"
+      ],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/liveComponents/liveComponents": {
+      "pageMethods": [
+        "toLiverPrediction",
+        "toLiveDetail",
+        "showSharemodal",
+        "toLiverPage"
+      ],
+      "data": [
+        "posterData"
+      ],
+      "properties": [
+        "componentInfo"
+      ],
+      "level": 1,
+      "taintMethods": []
+    },
+    "pages/components/mp-html/index": {
+      "pageMethods": [
+        "created",
+        "detached",
+        "in",
+        "navigateTo",
+        "getText",
+        "getRect",
+        "setContent",
+        "_hook"
+      ],
+      "data": [
+        "nodes"
+      ],
+      "properties": [
+        "content",
+        "copyLink",
+        "domain",
+        "errorImg",
+        "lazyLoad",
+        "loadingImg",
+        "pauseVideo",
+        "previewImg",
+        "scrollTable",
+        "selectable",
+        "setTitle",
+        "showImgMenu",
+        "tagStyle",
+        "useAnchor"
+      ],
+      "level": 1,
+      "customEvents": [
+        "ready",
+        "load"
+      ],
+      "taintMethods": []
+    },
+    "pages/components/mp-html/node/node": {
+      "pageMethods": [],
+      "data": [],
+      "properties": [],
+      "customEvents": [
+        "error",
+        "linktap",
+        "imgtap"
+      ],
+      "taintMethods": []
+    },
+    "pages/components/navbar/navbar": {
+      "pageMethods": [
+        "attached",
+        "navBack",
+        "toIndex",
+        "getNavheight"
+      ],
+      "data": [
+        "navTextStyle",
+        "navHeight",
+        "navTitHeight",
+        "navBgcolor"
+      ],
+      "properties": [
+        "pageName",
+        "showNav",
+        "showHome",
+        "navBgcolor"
+      ],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/components/pageShare/pageShare": {
+      "pageMethods": [
+        "attached",
+        "detached",
+        "showSharemodal",
+        "hideSharemodal",
+        "previewPoster",
+        "closeLivePoster",
+        "savePoster",
+        "showPoster",
+        "hidePoster",
+        "showDistriPoster",
+        "requestShareinfo",
+        "downImageNew",
+        "createCanvas",
+        "saveImage",
+        "showSharetitle",
+        "hideSharetitle",
+        "shareTitleChange"
+      ],
+      "data": [
+        "isShowshare",
+        "showPoster",
+        "postImg",
+        "isShowposter",
+        "tips",
+        "shareInfo",
+        "winW",
+        "winH",
+        "isDrawfinish",
+        "canvasW",
+        "canvasH",
+        "shareTitleShow",
+        "shareTitle"
+      ],
+      "properties": [
+        "requestData",
+        "posterType",
+        "useLivePlugin",
+        "imgField",
+        "iseditTitle",
+        "shareTitle"
+      ],
+      "level": 0,
+      "customEvents": [
+        "changeshareTitle"
+      ],
+      "taintMethods": [
+        "requestShareinfo"
+      ]
+    },
+    "pages/components/searchList/searchList": {
+      "pageMethods": [
+        "attached",
+        "show",
+        "hide",
+        "resize",
+        "initData",
+        "showSearchtype",
+        "chooseSearchtype",
+        "requestGoodslist",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "goodDetail",
+        "cancel",
+        "searchValChange",
+        "searchGood",
+        "addtoCart"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "type",
+        "independent",
+        "searchVal",
+        "cid",
+        "ctype",
+        "cvalue",
+        "climit",
+        "title",
+        "isShowtype",
+        "shopGoods",
+        "isShowModal",
+        "curGoodinfo"
+      ],
+      "properties": [
+        "isRefresh",
+        "isBottom",
+        "queryData"
+      ],
+      "level": 2,
+      "taintMethods": [
+        "requestGoodslist"
+      ]
+    },
+    "pages/components/technicalSupport/technicalSupport": {
+      "pageMethods": [
+        "attached",
+        "requestSupport",
+        "toTechnicalPage",
+        "supportMakecall"
+      ],
+      "data": [
+        "curVersion",
+        "watermark",
+        "supportOpen",
+        "supportMobile",
+        "openWatermark",
+        "watermarkLogo",
+        "appletad"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestSupport"
+      ]
+    },
+    "pages/distributionCenterTab/distributionCenterTab": {
+      "pageMethods": [
+        "onLoad",
+        "onReady",
+        "onShow",
+        "toApplyFenxiao",
+        "requestFenxiaoCenter",
+        "onPullDownRefresh",
+        "clickUnfold",
+        "toMymember",
+        "toShareIncome",
+        "toFanxianIncome",
+        "toFenxiaoOrder",
+        "toSingleFenxiaoOrder",
+        "tomyReference",
+        "tomyProfile",
+        "toextendCode",
+        "requestExtendinfo",
+        "toincomeWithdraw",
+        "tosellRanklist",
+        "getPhoneNumber",
+        "requestMobile",
+        "requestPartners",
+        "nameChange",
+        "phoneChange",
+        "wechatnumChange",
+        "submitRequest",
+        "seeDetail",
+        "toPosterimg"
+      ],
+      "data": [
+        "isUnfold",
+        "name",
+        "phone",
+        "wechatnum",
+        "mobile",
+        "fenxiaoInfo",
+        "down_level",
+        "extendInfo",
+        "partners",
+        "isdistrib",
+        "isapply"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestFenxiaoCenter",
+        "requestMobile",
+        "submitRequest",
+        "requestExtendinfo",
+        "requestPartners"
+      ]
+    },
+    "pages/distributionTip/distributionTip": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestdistributionInfo",
+        "backSy"
+      ],
+      "data": [
+        "mid"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestdistributionInfo"
+      ]
+    },
+    "pages/evaluate/evaluate": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestEvalOrder",
+        "selectedLabel",
+        "commentChange",
+        "peiviewImg",
+        "chooseImage",
+        "uploadImage",
+        "uploadimg",
+        "delUploadImg",
+        "submitEvaluate"
+      ],
+      "data": [
+        "imgArr",
+        "picsShow",
+        "commentTxt",
+        "tid",
+        "evalOrder"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "submitEvaluate",
+        "requestEvalOrder"
+      ]
+    },
+    "pages/flGoods/flGoods": {
+      "pageMethods": [
+        "onLoad",
+        "onShareAppMessage",
+        "numChange",
+        "initFunction",
+        "onShow",
+        "openSearch",
+        "toggleChange",
+        "openModel",
+        "closeModel",
+        "toggleGoodfl",
+        "requestGoodFl",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "openGoodDetail",
+        "goodNumCount",
+        "addRequestCart",
+        "addminusCart",
+        "confirmAddcart",
+        "hideFormat",
+        "toggleFormat",
+        "requestAddminucart",
+        "setBootomWrapH",
+        "dealCartList",
+        "changeMealNum",
+        "requestCart",
+        "getCartMealNum",
+        "showCart",
+        "hideCart",
+        "clearCart",
+        "deleteRequestCart",
+        "submitOrder"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "isShowFormat",
+        "secondIndex",
+        "goodArray",
+        "isShowCart",
+        "categoryId",
+        "curGoodFl",
+        "cartList",
+        "storePrice",
+        "globalColor",
+        "modelShow",
+        "toViewCategoryId",
+        "goodsList",
+        "flintoView",
+        "goodsFlList",
+        "curgood",
+        "listIndex",
+        "goodIndex",
+        "curgoodCart",
+        "curChooseFormat",
+        "isloading",
+        "bootomWrapH",
+        "cartSumNum",
+        "sumPrice"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestAddminucart",
+        "submitOrder",
+        "requestCart",
+        "deleteRequestCart",
+        "addRequestCart"
+      ]
+    },
+    "pages/generalForm/generalForm": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestFormdata",
+        "onPullDownRefresh",
+        "backsy",
+        "dataChange",
+        "chooseLocation",
+        "hideSetting",
+        "openSetting",
+        "chooseSingleImage",
+        "chooseWxImage",
+        "upload_file",
+        "submitData",
+        "toSubmitData",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "jumpLink",
+        "id",
+        "formTitle",
+        "formData",
+        "formId",
+        "locationTips",
+        "isShowsetting"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "toSubmitData",
+        "requestFormdata"
+      ]
+    },
+    "pages/generalFormTab/generalFormTab": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestFormdata",
+        "onPullDownRefresh",
+        "backsy",
+        "dataChange",
+        "chooseLocation",
+        "hideSetting",
+        "openSetting",
+        "chooseSingleImage",
+        "chooseWxImage",
+        "upload_file",
+        "submitData",
+        "toSubmitData",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "id",
+        "formTitle",
+        "formData",
+        "formId",
+        "locationTips",
+        "isShowsetting"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "toSubmitData",
+        "requestFormdata"
+      ]
+    },
+    "pages/goodDetail/goodDetail": {
+      "pageMethods": [
+        "onLoad",
+        "initFunction",
+        "onShow",
+        "onUnload",
+        "timerChange",
+        "specificationChange",
+        "requestDetail",
+        "countDjs",
+        "djs",
+        "addCollect",
+        "requestComment",
+        "toggleFormat",
+        "dotsChange",
+        "toCommentList",
+        "peiviewImg",
+        "toAppointment",
+        "createOrder",
+        "toWebview",
+        "playVideo",
+        "hideVideo",
+        "getreplyData",
+        "showSharemodal",
+        "hideSharemodal",
+        "peiviewPoster",
+        "onShareTimeline",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "curSlideIndex",
+        "days",
+        "hours",
+        "minutes",
+        "seconds",
+        "format",
+        "specificationId",
+        "timerYmd",
+        "indexdayStock",
+        "NavTitle",
+        "id",
+        "customerService",
+        "slient",
+        "eid",
+        "detailInfo",
+        "marketValue",
+        "curFormat",
+        "seckill",
+        "video",
+        "videoShow",
+        "seckillName",
+        "sendMessage",
+        "start",
+        "leftTime",
+        "commentNum",
+        "commentList",
+        "isShowVideo",
+        "isShowshare"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "addCollect",
+        "createOrder",
+        "requestDetail",
+        "requestComment",
+        "peiviewPoster"
+      ]
+    },
+    "pages/goods/goods": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "inputChange",
+        "requestflItem",
+        "allflgoodPage",
+        "requestGoodlist",
+        "toggleFl",
+        "sortGood",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "toggleProject",
+        "toGoodsDetail"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "isShowModal",
+        "newsort",
+        "hotsort",
+        "pricesort",
+        "defaultSort",
+        "keyWord",
+        "title",
+        "flid",
+        "fllist",
+        "goodlist"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestflItem",
+        "requestGoodlist"
+      ]
+    },
+    "pages/goodsTab/goodsTab": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "inputChange",
+        "requestflItem",
+        "allflgoodPage",
+        "requestGoodlist",
+        "toggleFl",
+        "sortGood",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "toggleProject",
+        "toGoodsDetail"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "isShowModal",
+        "newsort",
+        "hotsort",
+        "pricesort",
+        "defaultSort",
+        "keyWord",
+        "title",
+        "flid",
+        "fllist",
+        "goodlist"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestflItem",
+        "requestGoodlist"
+      ]
+    },
+    "pages/groupIndex/groupIndex": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestdistributionInfo",
+        "requestIndex",
+        "requestGrouplist",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "goodDetail",
+        "searchPage",
+        "groupGoods",
+        "onShareAppMessage",
+        "toCuslink",
+        "getCoupon",
+        "toGetCoupon"
+      ],
+      "data": [
+        "page",
+        "showLoading",
+        "noMoretip",
+        "enterfrom",
+        "mid",
+        "indexInfo",
+        "slideImgUrls",
+        "shortMenu",
+        "categoryList",
+        "title",
+        "coupon",
+        "shopGoods"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestIndex",
+        "requestGrouplist",
+        "toGetCoupon",
+        "requestdistributionInfo"
+      ]
+    },
+    "pages/groupIndexPage/groupIndexPage": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestdistributionInfo",
+        "requestIndex",
+        "requestGrouplist",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "goodDetail",
+        "searchPage",
+        "groupGoods",
+        "onShareAppMessage",
+        "toCuslink",
+        "getCoupon",
+        "toGetCoupon"
+      ],
+      "data": [
+        "page",
+        "showLoading",
+        "noMoretip",
+        "enterfrom",
+        "mid",
+        "indexInfo",
+        "slideImgUrls",
+        "shortMenu",
+        "categoryList",
+        "title",
+        "coupon",
+        "shopGoods"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestIndex",
+        "requestGrouplist",
+        "toGetCoupon",
+        "requestdistributionInfo"
+      ]
+    },
+    "pages/incomeWithdraw/incomeWithdraw": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestmemberInfo",
+        "requestcfgInfo",
+        "clickUnfold",
+        "alipayChange",
+        "towithdrawRecord",
+        "moneyChange",
+        "nameChange",
+        "phoneChange",
+        "accountChange",
+        "confirmZfbSubmit",
+        "confirmSubmit",
+        "bankmoneyChange",
+        "usernameChange",
+        "userphoneChange",
+        "cardnumChange",
+        "bindBankChange",
+        "khbankChange",
+        "confirmBankSubmit"
+      ],
+      "data": [
+        "isUnfold",
+        "isBankUnfold",
+        "isAlixcx",
+        "money",
+        "name",
+        "phone",
+        "account",
+        "bankmoney",
+        "username",
+        "userphone",
+        "cardnum",
+        "alipayMoney",
+        "alipayName",
+        "alipayAccount",
+        "memberInfo",
+        "cfgInfo",
+        "bankList",
+        "bankIndex",
+        "khbank"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "confirmZfbSubmit",
+        "requestmemberInfo",
+        "requestcfgInfo",
+        "confirmSubmit",
+        "confirmBankSubmit"
+      ]
+    },
+    "pages/index/index": {
+      "pageMethods": [
+        "onLoad",
+        "initFunction",
+        "onReady",
+        "onShow",
+        "getreplyData",
+        "fenleiInfor",
+        "openFenleiLink",
+        "requestSign",
+        "couponList",
+        "getCoupon",
+        "toGetCoupon",
+        "dotsChange",
+        "hideGetuser",
+        "getSlient",
+        "requestIndex",
+        "hideTimeAward",
+        "hideAward",
+        "toLottery",
+        "showImgjump",
+        "closeImgjump",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "isPlayMusic",
+        "onTogglePlay",
+        "toggleCateGoods",
+        "toggleShow",
+        "addressActionMenu",
+        "makeCall",
+        "makePhone",
+        "toStorelist",
+        "seeInfoDetail",
+        "seemap",
+        "playVideo",
+        "hideVideo",
+        "toGoods",
+        "toTeams",
+        "toInformationDetail",
+        "toCase",
+        "toGoodsDetail",
+        "toggleToptab",
+        "sharePage",
+        "toCuslink",
+        "toTeamsDetail",
+        "toWebview",
+        "onShareTimeline",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "isShow",
+        "isShowVideo",
+        "curSlideIndex",
+        "curToptabid",
+        "isPlay",
+        "isShowreward",
+        "firstLoad",
+        "isPullDownRefresh",
+        "videoInfo",
+        "showPlaybtn",
+        "musicUrl",
+        "musicTitle",
+        "vrurl",
+        "vrShareTitle",
+        "vrShareCover",
+        "followOpen",
+        "fenleiMenu",
+        "fenleiTitle",
+        "fenleiOpen",
+        "couponInfo",
+        "isShowgetuser",
+        "slient",
+        "indexInfo",
+        "activity",
+        "curCateGoods",
+        "categoryList",
+        "noticeList",
+        "tempInfo",
+        "titleName",
+        "shareOpen",
+        "customerService",
+        "phoneOpen",
+        "popup",
+        "teamCategory",
+        "hasReward",
+        "showImgjump"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "toGetCoupon",
+        "requestSign",
+        "couponList",
+        "fenleiInfor",
+        "requestIndex",
+        "onReady"
+      ]
+    },
+    "pages/information/information": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getreplyData",
+        "requestServiceFl",
+        "requestServiceList",
+        "newsToggle",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "seeDetail",
+        "makeCall",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "type",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curNewsId",
+        "customerService",
+        "sessionForm",
+        "newsTab",
+        "showStyle",
+        "goIntoView",
+        "slideImgs",
+        "newsList",
+        "liststyle"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestServiceList",
+        "requestServiceFl"
+      ]
+    },
+    "pages/informationDetail/informationDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "initFunction",
+        "currentChange",
+        "peiviewImg",
+        "requestDetail",
+        "musicOpera",
+        "requestCommentList",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "backIndex",
+        "playVideo",
+        "togglePlay",
+        "musicTimeChange",
+        "toComment",
+        "commentChange",
+        "showCommentmodal",
+        "hideCommentmodal",
+        "submitComment",
+        "pageScrolltop",
+        "submitLike",
+        "submitCollection",
+        "openPayread",
+        "paySingleread",
+        "moneyPay",
+        "showAdmireModal",
+        "showAdmireListModal",
+        "hideModal",
+        "requestPostType",
+        "payRadioChange",
+        "admireValChange",
+        "confirmAdmire",
+        "requestAdmirelist",
+        "refreshAdmirelist",
+        "toInfodetail",
+        "goodDetail",
+        "showSharemodal",
+        "hideSharemodal",
+        "showPoster",
+        "hidePoster",
+        "saveImage",
+        "onShareTimeline",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "title",
+        "commentTxt",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curPlaytime",
+        "durationTime",
+        "playProgressDis",
+        "isPlay",
+        "payWay",
+        "isShowadmire",
+        "admireCount",
+        "awardPage",
+        "awardIsmore",
+        "isShowadmireList",
+        "isShowcommentmodal",
+        "currentImg",
+        "isShowshare",
+        "isShowposter",
+        "goodType",
+        "fixedShow",
+        "id",
+        "winW",
+        "winH",
+        "articleInfo",
+        "isPay",
+        "goodStyle",
+        "commentList",
+        "curTimeStep",
+        "intoview",
+        "mid",
+        "cid",
+        "admireVal",
+        "payType",
+        "admireList"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "submitCollection",
+        "submitComment",
+        "requestAdmirelist",
+        "requestCommentList",
+        "paySingleread",
+        "confirmAdmire",
+        "requestDetail",
+        "submitLike",
+        "onShareAppMessage",
+        "requestPostType"
+      ],
+      "urls": [
+        "{{articleInfo.wxRealLink}}"
+      ]
+    },
+    "pages/informationPage/informationPage": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "onShareTimeline",
+        "onShareAppMessage",
+        "getreplyData",
+        "requestServiceFl",
+        "requestServiceList",
+        "newsToggle",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "seeDetail",
+        "makeCall"
+      ],
+      "data": [
+        "type",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curNewsId",
+        "title",
+        "id",
+        "customerService",
+        "sessionForm",
+        "newsTab",
+        "showStyle",
+        "goIntoView",
+        "slideImgs",
+        "newsList",
+        "liststyle"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestServiceList",
+        "requestServiceFl"
+      ]
+    },
+    "pages/integralShop/integralShop": {
+      "pageMethods": [
+        "onLoad",
+        "initFunction",
+        "onShow",
+        "toggleShow",
+        "showCoupon",
+        "hideCoupon",
+        "couponGood",
+        "requestShopinfo",
+        "requestSignDetail",
+        "getNowTime",
+        "requestSignin",
+        "requestGoodslist",
+        "requestCouponlist",
+        "confirmDuihuan",
+        "requestChangecoupon",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "togoodDetail",
+        "tointegralDetails",
+        "tointegralRules",
+        "toLottery",
+        "toexchangeDetail",
+        "toexchangeVip",
+        "toexchangeYe",
+        "toPointStrategy",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curShow",
+        "isShowcoupon",
+        "day",
+        "goodsList",
+        "couponInfo",
+        "duihuanIndex",
+        "shopInfo",
+        "signInfo",
+        "signDay"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestShopinfo",
+        "requestChangecoupon",
+        "requestCouponlist",
+        "requestSignin",
+        "requestSignDetail",
+        "requestGoodslist"
+      ]
+    },
+    "pages/liverPage/liverPage": {
+      "pageMethods": [
+        "onLoad",
+        "backLastPage",
+        "requestliveConfig",
+        "toLiveDetail",
+        "showSharemodal",
+        "hideSharemodal",
+        "requestLiverList",
+        "updateLiveListStatus",
+        "toLiverPrediction",
+        "onPullDownRefresh",
+        "onShareAppMessage",
+        "onReachBottom"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "slideList",
+        "liveList",
+        "liveListRight",
+        "liveListLeft",
+        "showBackBtn",
+        "posterData",
+        "sharePath",
+        "shareTitle",
+        "shareCover"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "requestliveConfig",
+        "requestLiverList"
+      ]
+    },
+    "pages/myCollect/myCollect": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "toggleShowtype",
+        "requestCollectlist",
+        "requestInfoList",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "toGoodsDetail",
+        "seeDetail"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "curShowtype",
+        "collectList",
+        "newsList",
+        "slideImgs",
+        "liststyle"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestInfoList",
+        "requestCollectlist"
+      ]
+    },
+    "pages/myProfile/myProfile": {
+      "pageMethods": [
+        "onLoad",
+        "requestmemberInfo",
+        "onShow",
+        "showModal",
+        "hideModal",
+        "nameChange",
+        "sexChange",
+        "confirmName",
+        "confirmSex",
+        "tomyPhone",
+        "chooseImage",
+        "chooseWxImage",
+        "upload_file",
+        "confirmModify",
+        "getPhoneNumber",
+        "requestMobile"
+      ],
+      "data": [
+        "curEdittype",
+        "isShowModal",
+        "mobile",
+        "memberInfo",
+        "getName",
+        "getSex",
+        "isEdit",
+        "saveAvatar"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestMobile",
+        "requestmemberInfo",
+        "confirmModify"
+      ]
+    },
+    "pages/orderAll/orderAll": {
+      "pageMethods": [],
+      "data": [
+        "orderfenlei",
+        "orderList",
+        "noMoretip",
+        "showLoading",
+        "page",
+        "orderType",
+        "modalType",
+        "isShowModal",
+        "logisticsInfo",
+        "tkMoney",
+        "tkReason",
+        "tkContact",
+        "tkOrderid"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": []
+    },
+    "pages/orderDetail/orderDetail": {
+      "pageMethods": [],
+      "data": [
+        "tid",
+        "detailInfo",
+        "codeShow",
+        "modalType",
+        "tkMoney",
+        "tkReason",
+        "tkContact",
+        "isShowModal",
+        "tkOrderid"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/orderMeal/orderMeal": {
+      "pageMethods": [
+        "onReady",
+        "onLoad",
+        "onShow",
+        "initFunction",
+        "requestIndex",
+        "requestMeal",
+        "requestCoupon",
+        "requestCart",
+        "addRequestCart",
+        "deleteRequestCart",
+        "toggleActivity",
+        "toggleMealFl",
+        "showCart",
+        "hideCart",
+        "changeMealNum",
+        "addMealNum",
+        "addMealNumOpera",
+        "minusMealNum",
+        "minusMealNumOpera",
+        "getCartMealNum",
+        "clearCart",
+        "submitOrder",
+        "getVoucher",
+        "toGetVoucher",
+        "setBootomWrapH",
+        "showFormat",
+        "hideFormat",
+        "openDetail",
+        "toggleFormat",
+        "getMealOffsetY",
+        "mealScroll",
+        "getMwealListShowheight"
+      ],
+      "data": [
+        "isShowActive",
+        "isShowVideo",
+        "bottomScrollView",
+        "isShowCart",
+        "isShowFormat",
+        "cartSumNum",
+        "boxPrice",
+        "sumPrice",
+        "poorPrice",
+        "cartList",
+        "title",
+        "orderMealType",
+        "activity",
+        "bannerImg",
+        "curMealFl",
+        "shopMealmenu",
+        "couponList",
+        "mealScrollToView",
+        "topPartH",
+        "bootomWrapH",
+        "bootomOperaH",
+        "formatMeal",
+        "curChooseFormat"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "submitOrder",
+        "requestCoupon",
+        "requestIndex",
+        "requestCart",
+        "addRequestCart",
+        "requestMeal",
+        "deleteRequestCart",
+        "toGetVoucher"
+      ]
+    },
+    "pages/orderMealDetail/orderMealDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getreplyData",
+        "dotsChange",
+        "requestDetail",
+        "numChange",
+        "singlePeiviewImg",
+        "addcart",
+        "nextStep",
+        "hideModal",
+        "chooseGuige",
+        "goodChange",
+        "confirmAddcart",
+        "addRequestCart",
+        "backIndex",
+        "submitOrder",
+        "toCart",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "curSlideIndex",
+        "isShowModal",
+        "modalOperaType",
+        "chooseGuige",
+        "id",
+        "goodDetail",
+        "cartNumber",
+        "hasFormat",
+        "sendMessage",
+        "nogood",
+        "tips",
+        "curImgformat",
+        "checkFormat",
+        "stock"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestDetail",
+        "submitOrder",
+        "addRequestCart"
+      ]
+    },
+    "pages/orderMealTab/orderMealTab": {
+      "pageMethods": [
+        "onLoad",
+        "onReady",
+        "onShow",
+        "initFunction",
+        "requestIndex",
+        "requestMeal",
+        "requestCoupon",
+        "requestCart",
+        "addRequestCart",
+        "deleteRequestCart",
+        "toggleActivity",
+        "toggleMealFl",
+        "showCart",
+        "hideCart",
+        "changeMealNum",
+        "numChange",
+        "addMealNum",
+        "addMealNumOpera",
+        "minusMealNum",
+        "minusMealNumOpera",
+        "getCartMealNum",
+        "clearCart",
+        "getInfo",
+        "onChooseAvatar",
+        "uploadImage",
+        "hideGetuserCustom",
+        "Submit",
+        "submitOrder",
+        "getVoucher",
+        "toGetVoucher",
+        "setBootomWrapH",
+        "showFormat",
+        "hideFormat",
+        "toggleFormat",
+        "getMealOffsetY",
+        "mealScroll",
+        "getMwealListShowheight",
+        "openDetail"
+      ],
+      "data": [
+        "isShowActive",
+        "isShowVideo",
+        "bottomScrollView",
+        "isShowCart",
+        "isShowFormat",
+        "cartSumNum",
+        "boxPrice",
+        "sumPrice",
+        "poorPrice",
+        "cartList",
+        "isSettingUserInfo",
+        "avatarUrl",
+        "nicknamevalue",
+        "defaultImg",
+        "title",
+        "orderMealType",
+        "activity",
+        "bannerImg",
+        "curMealFl",
+        "shopMealmenu",
+        "couponList",
+        "mealScrollToView",
+        "topPartH",
+        "bootomWrapH",
+        "bootomOperaH",
+        "formatMeal",
+        "curChooseFormat"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "Submit",
+        "submitOrder",
+        "requestCoupon",
+        "requestIndex",
+        "requestCart",
+        "addRequestCart",
+        "requestMeal",
+        "deleteRequestCart",
+        "toGetVoucher"
+      ]
+    },
+    "pages/paycode/paycode": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestCode"
+      ],
+      "data": [
+        "namelogo",
+        "codeImg"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestCode"
+      ]
+    },
+    "pages/payshort/payshort": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestCode",
+        "toggleNoyh",
+        "moneyChange",
+        "noyhmoneyChange",
+        "payWayChange",
+        "getMoneychangeType",
+        "checkNoyhmoney",
+        "payCodePage",
+        "orderPay",
+        "weChatPay"
+      ],
+      "data": [
+        "isDisable",
+        "bigFontsize",
+        "isNoyhmoney",
+        "noyhmoneyVal",
+        "payWay",
+        "isFocus",
+        "codeImg",
+        "fullAmount",
+        "highAmount",
+        "reducedAmount",
+        "shopLogo",
+        "shopName",
+        "balance",
+        "moneyVal",
+        "minusMoney",
+        "payMoney"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "orderPay",
+        "requestCode"
+      ]
+    },
+    "pages/searchList/searchList": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "onPullDownRefresh",
+        "onReachBottom"
+      ],
+      "data": [
+        "title",
+        "queryData",
+        "showComponent",
+        "isRefresh",
+        "isReachbottom"
+      ],
+      "properties": [],
+      "level": 3,
+      "taintMethods": []
+    },
+    "pages/searchSeckill/searchSeckill": {
+      "pageMethods": [
+        "onLoad",
+        "skillGoodList",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "searchValChange",
+        "searchGood",
+        "cancel",
+        "openGoodDetail",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "searchVal",
+        "shopGoods"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "skillGoodList"
+      ]
+    },
+    "pages/seckillGoodList/seckillGoodList": {
+      "pageMethods": [
+        "onLoad",
+        "skillGoodList",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "openGoodDetail",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "width",
+        "title",
+        "category",
+        "shopGoods"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "skillGoodList"
+      ]
+    },
+    "pages/seckillPage/seckillPage": {
+      "pageMethods": [
+        "onLoad",
+        "requestIndex",
+        "skillGoodList",
+        "onPullDownRefresh",
+        "timeToggle",
+        "getCoupon",
+        "toGetCoupon",
+        "openGoodDetail",
+        "openSeckillList",
+        "searchPage",
+        "countDjs",
+        "djs",
+        "formatTime",
+        "toCuslink",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "seckillshow",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "hours",
+        "minutes",
+        "seconds",
+        "startTime",
+        "endTime",
+        "timeactive",
+        "shopGoods",
+        "status",
+        "tempInfo",
+        "slideImgUrls",
+        "shortMenu",
+        "categoryList",
+        "coupon",
+        "activity",
+        "titleName",
+        "start",
+        "leftTime",
+        "days"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "skillGoodList",
+        "requestIndex",
+        "toGetCoupon"
+      ]
+    },
+    "pages/seckillPageShow/seckillPageShow": {
+      "pageMethods": [
+        "onLoad",
+        "requestIndex",
+        "skillGoodList",
+        "onPullDownRefresh",
+        "timeToggle",
+        "getCoupon",
+        "toGetCoupon",
+        "openGoodDetail",
+        "openSeckillList",
+        "searchPage",
+        "countDjs",
+        "djs",
+        "formatTime",
+        "toCuslink",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "seckillshow",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "hours",
+        "minutes",
+        "seconds",
+        "startTime",
+        "endTime",
+        "timeactive",
+        "shopGoods",
+        "status",
+        "tempInfo",
+        "slideImgUrls",
+        "shortMenu",
+        "categoryList",
+        "coupon",
+        "activity",
+        "titleName",
+        "start",
+        "leftTime",
+        "days"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "skillGoodList",
+        "requestIndex",
+        "toGetCoupon"
+      ]
+    },
+    "pages/settingPage/settingPage": {
+      "pageMethods": [
+        "onLoad",
+        "againAuthorize",
+        "openAuthorize",
+        "clearstorage"
+      ],
+      "data": [
+        "slient"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/sharepage/sharepage": {
+      "pageMethods": [
+        "onLoad",
+        "onShareAppMessage",
+        "saveImage"
+      ],
+      "data": [
+        "sharedata",
+        "tempFilePathShow"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": []
+    },
+    "pages/shoporderDetail/shoporderDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "getreplyData",
+        "showShopLocation",
+        "getLocation",
+        "requestOrderDetail",
+        "copy",
+        "shopDetail",
+        "againRequestOrder",
+        "deleteRequestCart",
+        "makeCall",
+        "codeModelShow",
+        "closeCodeModel",
+        "applyTuikuan",
+        "seeWeiquan",
+        "cancelTk",
+        "orderPay",
+        "toRemindSend",
+        "extendReceiving",
+        "delOrder",
+        "seeWuliu",
+        "confirmReceiving",
+        "toSubmitTkapply",
+        "hideModal",
+        "copyNumber",
+        "tkMoneyChange",
+        "tkReasonChange",
+        "tkContactChange"
+      ],
+      "data": [
+        "codeShow",
+        "modalType",
+        "isShowModal",
+        "logisticsInfo",
+        "nameLogo",
+        "orderid",
+        "customerService",
+        "tableName",
+        "markers",
+        "polyline",
+        "orderdetail",
+        "tkMoney",
+        "tkReason",
+        "tkContact"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "toRemindSend",
+        "seeWuliu",
+        "requestOrderDetail",
+        "toSubmitTkapply",
+        "extendReceiving",
+        "againRequestOrder",
+        "orderPay",
+        "deleteRequestCart",
+        "delOrder",
+        "cancelTk",
+        "confirmReceiving"
+      ]
+    },
+    "pages/singlePage/singlePage": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "indexInfor",
+        "hideStartimg",
+        "jumpPage",
+        "isTabbarpath",
+        "requestIndex",
+        "openLocation",
+        "makeCall",
+        "onPullDownRefresh",
+        "playVideo",
+        "hideVideo",
+        "yyNameChange",
+        "yyTelChange",
+        "yyMarkChange",
+        "yuyueSubmit",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "isLoading",
+        "loginFail",
+        "detail",
+        "isauth",
+        "title",
+        "showStartImg",
+        "showStart",
+        "remainTime",
+        "leftCircle",
+        "rightCircle",
+        "isShowVideo",
+        "yyName",
+        "yyTel",
+        "yyMark"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestIndex",
+        "indexInfor",
+        "yuyueSubmit"
+      ]
+    },
+    "pages/storeDetail/storeDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onPullDownRefresh",
+        "requestDetail",
+        "seemap",
+        "contactTa",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "id",
+        "detailInfo"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestDetail"
+      ]
+    },
+    "pages/storeList/storeList": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "initFunction",
+        "getPhoneNumber",
+        "getLocation",
+        "chooseLocation",
+        "searchKeyChange",
+        "submitSearch",
+        "focusChange",
+        "blurChange",
+        "requestShopCategory",
+        "requestShoplist",
+        "getDistanceArr",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "toggleShopFl",
+        "seemap",
+        "makeCall",
+        "shopDetail",
+        "cityLife",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "showLocationtip",
+        "locationTips",
+        "title",
+        "customerService",
+        "sessionForm",
+        "curChooseLatitude",
+        "curChooseLongitude",
+        "curLocation",
+        "curShopCategory",
+        "searchTxt",
+        "isKeyword",
+        "showSearchbtn",
+        "shopCategory",
+        "shopList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestShoplist",
+        "requestShopCategory"
+      ]
+    },
+    "pages/storeListTab/storeListTab": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "initFunction",
+        "getPhoneNumber",
+        "getLocation",
+        "chooseLocation",
+        "searchKeyChange",
+        "submitSearch",
+        "focusChange",
+        "blurChange",
+        "requestShopCategory",
+        "requestShoplist",
+        "getDistanceArr",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "toggleShopFl",
+        "seemap",
+        "makeCall",
+        "shopDetail",
+        "cityLife",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "showLocationtip",
+        "locationTips",
+        "title",
+        "customerService",
+        "sessionForm",
+        "curChooseLatitude",
+        "curChooseLongitude",
+        "curLocation",
+        "curShopCategory",
+        "searchTxt",
+        "isKeyword",
+        "showSearchbtn",
+        "shopCategory",
+        "shopList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestShoplist",
+        "requestShopCategory"
+      ]
+    },
+    "pages/storeMember/storeMember": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestMemberInfo",
+        "onPullDownRefresh",
+        "tocardList",
+        "tomyProfile",
+        "toCardCode",
+        "toCardConsumeRecord",
+        "toStorelist",
+        "getPhoneNumber",
+        "requestMobile"
+      ],
+      "data": [
+        "name",
+        "phone",
+        "wechatnum",
+        "slient",
+        "memberInfo"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "requestMobile",
+        "requestMemberInfo"
+      ]
+    },
+    "pages/submitOrder/submitOrder": {
+      "pageMethods": [],
+      "data": [
+        "cartOrder",
+        "tableName",
+        "orderMealType",
+        "takeUser",
+        "takeUsertel",
+        "frLimit",
+        "rule_desc",
+        "couponMoney",
+        "voucherInfo",
+        "orderInfo",
+        "payType",
+        "payWay",
+        "payTypeNotes",
+        "expressWayId",
+        "expressWayname",
+        "addressInfo",
+        "totalMoney",
+        "totalMoneyShow",
+        "postTotal",
+        "lat",
+        "lng",
+        "responseData",
+        "value",
+        "receiveStore",
+        "multiIndex",
+        "storeArr",
+        "storeIndex",
+        "multiArray",
+        "isShowAgreement",
+        "needSum",
+        "deliveryMoney",
+        "noteTxt",
+        "homeTxt",
+        "diningTableIndex",
+        "orderNew",
+        "index",
+        "modelShow",
+        "submenu",
+        "city",
+        "area",
+        "storeName",
+        "storeData",
+        "storeId"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": []
+    },
+    "pages/successtip/successtip": {
+      "pageMethods": [
+        "onLoad",
+        "backIndex",
+        "orderDetail"
+      ],
+      "data": [
+        "orderDetail"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "orderDetail"
+      ]
+    },
+    "pages/teams/teams": {
+      "pageMethods": [
+        "onLoad",
+        "onShareTimeline",
+        "onShareAppMessage",
+        "requestTeams",
+        "onPullDownRefresh",
+        "toggleTeams",
+        "toTeamsDetail",
+        "makePhone"
+      ],
+      "data": [
+        "title",
+        "curFlid",
+        "curFildId",
+        "teams",
+        "teamsList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestTeams"
+      ]
+    },
+    "pages/teamsDetail/teamsDetail": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "onShareTimeline",
+        "onShareAppMessage",
+        "requestTeamsDetail",
+        "onPullDownRefresh",
+        "toGoodsDetail",
+        "makePhone"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "id",
+        "teamsDetail"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestTeamsDetail"
+      ]
+    },
+    "pages/teamsTab/teamsTab": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "onShareTimeline",
+        "onShareAppMessage",
+        "requestTeams",
+        "onPullDownRefresh",
+        "toggleTeams",
+        "toTeamsDetail",
+        "makePhone"
+      ],
+      "data": [
+        "teams",
+        "curFlid",
+        "teamsList"
+      ],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [
+        "requestTeams"
+      ]
+    },
+    "pages/telBook/telBook": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "resuestTelIndexinfo",
+        "toggleType",
+        "requestShoplist",
+        "getLocation",
+        "chooseLocation",
+        "onPullDownRefresh",
+        "onReachBottom",
+        "onPageScroll",
+        "getRect",
+        "openMap",
+        "makeCall",
+        "toTelcategory",
+        "toMycollect",
+        "toShopInfoDetail",
+        "toshopTelsettled",
+        "toShopinfolist",
+        "requestCall",
+        "onShareAppMessage"
+      ],
+      "data": [
+        "showLoading",
+        "noMoretip",
+        "page",
+        "isSettled",
+        "showLocationtip",
+        "locationTips",
+        "curType",
+        "curChooseLatitude",
+        "curChooseLongitude",
+        "telIndexinfo",
+        "title",
+        "shopList",
+        "searchTxt",
+        "curLocation",
+        "curShopCategory",
+        "fixedTab",
+        "topPartH"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestShoplist",
+        "requestCall",
+        "resuestTelIndexinfo"
+      ]
+    },
+    "pages/waitBuyerPay/waitBuyerPay": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestDelivery",
+        "requestpayType",
+        "payRadioChange",
+        "payWaychange",
+        "bindStoreChange",
+        "toRecharge",
+        "switchChange",
+        "chooseAddress",
+        "noteChange",
+        "cardChange",
+        "takeUserChange",
+        "takeUsertelChange",
+        "expressWayChange",
+        "getLocation",
+        "requestStore",
+        "defalueData",
+        "bindMultiPickerChange",
+        "bindMultiPickerColumnChange",
+        "submitOrder",
+        "tosubmitOrder",
+        "orderPay",
+        "showModal",
+        "hideModal",
+        "toggleCoupon",
+        "confirmChooseCoupon",
+        "togglePromotion",
+        "confirmChoosePromotion",
+        "getTotalprice",
+        "seemap",
+        "dataChange",
+        "chooseSingleImage",
+        "peiviewImg",
+        "chooseWxImage",
+        "upload_file",
+        "todeliveryArea",
+        "showAgreement",
+        "hideAgreement",
+        "getunionId",
+        "shopDetail",
+        "isShowSelect",
+        "bindChange",
+        "cancleModel",
+        "findStoreAddress",
+        "sumStore",
+        "dealStore",
+        "confirmStore"
+      ],
+      "data": [
+        "isHasAddress",
+        "isShowModal",
+        "shopname",
+        "orderInfo",
+        "note",
+        "curCouponId",
+        "curPromotionId",
+        "ordersource",
+        "expressWayId",
+        "orderstatus",
+        "value",
+        "multiIndex",
+        "multiArray",
+        "appid",
+        "takeUser",
+        "takeUsertel",
+        "isHasunionid",
+        "remarkExtra",
+        "satisfySend",
+        "expressWayname",
+        "addressInfo",
+        "cardNum",
+        "sumTotal",
+        "postTotal",
+        "goodPostTotal",
+        "curCouponInfo",
+        "curPromotionInfo",
+        "cartids",
+        "needSum",
+        "deliveryMoney",
+        "payType",
+        "payWay",
+        "payTypeNote",
+        "storeIndex",
+        "lat",
+        "lng",
+        "responseData",
+        "receiveStore",
+        "storeArr",
+        "curChooseType",
+        "chooseCoupon",
+        "choosePromotion",
+        "isShowAgreement",
+        "modelShow",
+        "submenu",
+        "city",
+        "area",
+        "storeName",
+        "storeData",
+        "storeId"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestStore",
+        "tosubmitOrder",
+        "requestpayType",
+        "orderPay",
+        "requestDelivery"
+      ]
+    },
+    "pages/webviewTab1/webviewTab1": {
+      "pageMethods": [
+        "onShow"
+      ],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/webviewTab2/webviewTab2": {
+      "pageMethods": [
+        "onShow"
+      ],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/webviewTab3/webviewTab3": {
+      "pageMethods": [
+        "onShow"
+      ],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/webviewTab4/webviewTab4": {
+      "pageMethods": [
+        "onShow"
+      ],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/webviewTab5/webviewTab5": {
+      "pageMethods": [
+        "onShow"
+      ],
+      "data": [],
+      "properties": [],
+      "level": 0,
+      "taintMethods": [],
+      "urls": [
+        "{{linksrc}}"
+      ]
+    },
+    "pages/withdrawRecord/withdrawRecord": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "closeShowtip",
+        "requestWithdrawlist",
+        "onPullDownRefresh",
+        "onReachBottom"
+      ],
+      "data": [
+        "isShowtip",
+        "showLoading",
+        "noMoretip",
+        "page",
+        "withdrawList"
+      ],
+      "properties": [],
+      "level": 2,
+      "taintMethods": [
+        "requestWithdrawlist"
+      ]
+    },
+    "pages/wodeNew/wodeNew": {
+      "pageMethods": [
+        "onLoad",
+        "onShow",
+        "requestMine",
+        "onPullDownRefresh",
+        "tomyProfile",
+        "toMyOrder",
+        "toMyshopOrder",
+        "toMyComment",
+        "toMyGroup",
+        "toMyCoupon",
+        "toMyjfShop",
+        "toMyAddress",
+        "toMyCollect",
+        "toAboutUs",
+        "toTechnicalPage",
+        "toMybank",
+        "toCardpage",
+        "toMyChangeReward",
+        "toMyfx",
+        "integralShop",
+        "toVippage",
+        "toGeReward",
+        "toSubscribe",
+        "makeCall",
+        "openSettingPage",
+        "hideGetuser",
+        "onChooseAvatar",
+        "Submit",
+        "hideGetuserCustom",
+        "uploadImage"
+      ],
+      "data": [
+        "avatarUrl",
+        "nicknamevalue",
+        "Custom_avatar_nickname",
+        "mobile",
+        "showId",
+        "userInfo",
+        "slient",
+        "followOpen",
+        "appletad",
+        "isShowgetuser",
+        "mineInfo"
+      ],
+      "properties": [],
+      "level": 1,
+      "taintMethods": [
+        "Submit",
+        "requestMine"
+      ]
+    }
+  },
+  "connected_components": [
+    [
+      "subpages0/login/login",
+      "pages/shoporderDetail/shoporderDetail",
+      "pages/generalForm/generalForm",
+      "pages/integralShop/integralShop",
+      "subpages0/pointStrategy/pointStrategy",
+      "subpages/aboutUs/aboutUs",
+      "pages/bargainIndex/bargainIndex",
+      "pages/informationPage/informationPage",
+      "pages/singlePage/singlePage",
+      "subpages0/evaluate/evaluate",
+      "subpages/groupResult/groupResult",
+      "pages/sharepage/sharepage",
+      "pages/teams/teams",
+      "subpages/myComment/myComment",
+      "subpages/myGroup/myGroup",
+      "subpages/integralRules/integralRules",
+      "subpages/getReward/getReward",
+      "pages/goodDetail/goodDetail",
+      "subpages/applyRefund/applyRefund",
+      "subpages0/exchangeVip/exchangeVip",
+      "pages/wodeNew/wodeNew",
+      "pages/storeMember/storeMember",
+      "subpages/integralShop/integralShop",
+      "subpages0/fillInviteCode/fillInviteCode",
+      "pages/seckillPageShow/seckillPageShow",
+      "pages/settingPage/settingPage",
+      "subpages/myBank/myBank",
+      "subpages0/cardList/cardList",
+      "pages/index/index",
+      "subpages0/useVoucher/useVoucher",
+      "subpages0/orderDetail/orderDetail",
+      "subpages0/technicalPage/technicalPage",
+      "subpages/myCoupon/myCoupon",
+      "pages/searchSeckill/searchSeckill",
+      "subpages/exchangeDetail/exchangeDetail",
+      "subpages/memberCard/memberCard",
+      "subpages/distributionCenter/distributionCenter",
+      "subpages/vipRights/vipRights",
+      "pages/orderAll/orderAll",
+      "pages/seckillGoodList/seckillGoodList",
+      "pages/evaluate/evaluate",
+      "pages/submitOrder/submitOrder",
+      "subpages/myParticipate/myParticipate",
+      "pages/orderDetail/orderDetail",
+      "subpages/addressManage/addressManage",
+      "subpages0/exchangeYe/exchangeYe",
+      "pages/myProfile/myProfile",
+      "subpages/myorderPage/myorderPage",
+      "pages/storeDetail/storeDetail",
+      "pages/seckillPage/seckillPage",
+      "subpages/feedbackRecord/feedbackRecord",
+      "pages/orderMealDetail/orderMealDetail",
+      "pages/storeListTab/storeListTab",
+      "pages/commonView/commonView",
+      "subpages0/getVoucher/getVoucher",
+      "subpages/myOrder/myOrder",
+      "subpages/integralDetails/integralDetails",
+      "pages/orderMeal/orderMeal",
+      "pages/storeList/storeList",
+      "pages/flGoods/flGoods",
+      "pages/myCollect/myCollect",
+      "pages/orderMealTab/orderMealTab",
+      "subpages0/cardCode/cardCode"
+    ],
+    [
+      "pages/teamsDetail/teamsDetail",
+      "pages/teamsTab/teamsTab"
+    ],
+    [
+      "pages/caseTab/caseTab",
+      "subpages0/payRead/payRead",
+      "pages/informationDetail/informationDetail",
+      "pages/casepage/casepage",
+      "pages/information/information"
+    ],
+    [
+      "subpages/allFlGoodsPage/allFlGoodsPage",
+      "pages/goods/goods",
+      "pages/goodsTab/goodsTab"
+    ],
+    [
+      "pages/commentList/commentList"
+    ],
+    [
+      "pages/appointment/appointment",
+      "subpages0/agreementBook/agreementBook"
+    ],
+    [
+      "pages/card/card"
+    ],
+    [
+      "pages/paycode/paycode",
+      "pages/payshort/payshort"
+    ],
+    [
+      "pages/successtip/successtip"
+    ],
+    [
+      "pages/generalFormTab/generalFormTab"
+    ],
+    [
+      "pages/appletList/appletList"
+    ],
+    [
+      "pages/searchList/searchList",
+      "pages/allFlGoods/allFlGoods"
+    ],
+    [
+      "pages/articleDetail/articleDetail"
+    ],
+    [
+      "subpages/GeneralreservationProject/GeneralreservationProject",
+      "pages/Generalreservation/Generalreservation"
+    ],
+    [
+      "pages/commonViewTab/commonViewTab"
+    ],
+    [
+      "pages/webviewTab1/webviewTab1"
+    ],
+    [
+      "pages/webviewTab2/webviewTab2"
+    ],
+    [
+      "pages/webviewTab3/webviewTab3"
+    ],
+    [
+      "pages/webviewTab4/webviewTab4"
+    ],
+    [
+      "pages/webviewTab5/webviewTab5"
+    ],
+    [
+      "subpages/becomePartners/becomePartners",
+      "subpages/shareIncome/shareIncome",
+      "pages/withdrawRecord/withdrawRecord",
+      "subpages/myReference/myReference",
+      "subpages/fanxianIncome/fanxianIncome",
+      "pages/distributionCenterTab/distributionCenterTab",
+      "subpages/singleFenxiaoOrder/singleFenxiaoOrder",
+      "subpages/fenxiaoOrder/fenxiaoOrder",
+      "subpages/myfxProfile/myfxProfile",
+      "pages/incomeWithdraw/incomeWithdraw",
+      "subpages/extendCode/extendCode",
+      "subpages/sellRanklist/sellRanklist"
+    ],
+    [
+      "subpages/mySettledshop/mySettledshop",
+      "subpages/shopTelsettled/shopTelsettled",
+      "pages/telBook/telBook",
+      "subpages/telcategory/telcategory"
+    ],
+    [
+      "pages/groupIndex/groupIndex",
+      "subpages/groupGoodDetail/groupGoodDetail",
+      "subpages/groupGoodsList/groupGoodsList",
+      "pages/groupIndexPage/groupIndexPage"
+    ],
+    [
+      "pages/distributionTip/distributionTip"
+    ],
+    [
+      "subpages/memberRecord/memberRecord",
+      "pages/buyMenberCard/buyMenberCard",
+      "subpages/memcardDetail/memcardDetail"
+    ],
+    [
+      "subpages0/liverPrediction/liverPrediction",
+      "pages/liverPage/liverPage"
+    ],
+    [
+      "pages/waitBuyerPay/waitBuyerPay",
+      "subpages/walletRecharge/walletRecharge"
+    ]
+  ],
+  "dynamic_execution": {
+    "potential_pages": [
+      "pages/information/information"
+    ],
+    "suspicious_pages": []
+  }
+}

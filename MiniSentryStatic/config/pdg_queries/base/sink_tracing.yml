@@ -1,0 +1,56 @@
+# 找到任意节点的所有汇
+
+main:
+  - qid: 1
+    loop: true
+    subquery: sink,one_level_lower
+
+  - qid: 2
+    has_data_dep_children: false
+
+subquery:
+  - sid: var_dec
+    body:
+      - qid: 1
+        peek_parent: r_(VariableDeclarator|AssignmentExpression)
+        direction: BROTHER
+
+      - qid: 2
+        name: Identifier
+
+  - sid: func_arg
+    body:
+      - qid: 1
+        body: arguments
+
+  - sid: mem_exp
+    body:
+      - qid: 1
+        name: Identifier
+        direction: BROTHER
+
+      - qid: 2
+        name: MemberExpression
+        loop: true
+        direction: CHILDREN
+
+      - qid: 3
+        name: Identifier
+        has_data_dep_children: true
+
+  - sid: sink
+    body:
+      - qid: 1
+        has_data_dep_children: false
+
+  - sid: one_level_lower
+    body:
+      - qid: 1
+        name: Identifier
+        has_data_dep_children: true
+        direction: DATA_DEP_CHILDREN
+
+      - qid: 2
+        subquery: var_dec,func_arg,mem_exp
+
+      - qid: 3

@@ -1,0 +1,36 @@
+<view class="card-wrap" wx:if="{{cardList.length>0}}">
+    <view class="card-banner">
+        <image mode="widthFix" src="{{cardCover}}"></image>
+    </view>
+    <view class="card-list">
+        <view bindtap="getCard" class="card-item flex-wrap" data-cardid="{{card.cardId}}" data-nonce_str="{{card.cardExt.nonce_str}}" data-signature="{{card.cardExt.signature}}" data-timestamp="{{card.cardExt.timestamp}}" wx:for="{{cardList}}" wx:for-item="card" wx:key="index">
+            <image class="fade_in left-logo" src="{{card.logo}}"></image>
+            <view class="right-info">
+                <text class="tip-title">{{card.brandName}}</text>
+                <text class="title">{{card.title}}</text>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="empty-tip" wx:if="{{cardList.length<=0}}">
+    <image mode="widthFix" src="/images/no-good.png"></image>
+    <text>暂时没有可以领取的卡券~</text>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>努力加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&cardList.length>0}}">没有更多数据了</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

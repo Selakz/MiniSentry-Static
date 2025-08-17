@@ -1,0 +1,164 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<fold-menu></fold-menu>
+<view class="tab-experience-zhanwei" wx:if="{{newsTab.length>1}}">
+    <view class="tab-experience border-t">
+        <scroll-view class="{{showStyle==1?'style-one':'style-two'}}" scrollIntoView="{{goIntoView}}" scrollWithAnimation="true" scrollX="true">
+            <view bindtap="newsToggle" class="tab-item {{item.id==curNewsId?'active':''}}" data-id="{{item.id}}" id="newsfl{{item.id}}" style="color:{{item.id==curNewsId?navColor:'#333'}}" wx:for="{{newsTab}}" wx:key="index">
+                <text style="background-color:{{item.id==curNewsId?navColor:''}}"></text>{{item.name}}</view>
+        </scroll-view>
+    </view>
+</view>
+<view class="info-banner" wx:if="{{slideImgs.length>0}}">
+    <swiper autoplay="true" circular="true" duration="800" indicatorActiveColor="#0083CD" indicatorColor="#C5C9C9" indicatorDots="true" interval="4000">
+        <swiper-item wx:for="{{slideImgs}}" wx:for-item="slide" wx:key="index">
+            <image bindtap="seeDetail" class="slide-image" data-id="{{slide.link}}" mode="aspectFill" src="{{slide.img}}" wx:if="{{slide}}"></image>
+        </swiper-item>
+    </swiper>
+</view>
+<view class="no-data" wx:if="{{newsList.length<=0}}">
+    <image mode="aspectFit" src="/images/empty_img.png"></image>
+    <text>暂无数据哦~</text>
+</view>
+<view class="news-list style_{{liststyle}}" wx:if="{{liststyle!=5}}">
+    <block wx:for="{{newsList}}" wx:for-item="news" wx:key="index">
+        <view bindtap="seeDetail" class="news-item border-b" data-id="{{news.id}}" data-title="{{news.title}}">
+            <image class="cover" mode="aspectFill" src="{{news.cover}}"></image>
+            <view class="news-intro">
+                <view class="title">
+                    <image class="charge-tag" src="/images/newsimg/icon_fufei.png" wx:if="{{news.price>0}}"></image>{{news.title}}</view>
+                <view class="intro">{{news.brief}}</view>
+            </view>
+        </view>
+        <block wx:if="{{randomIndex==index&&newsList.length>=randomIndex+1||newsList.length<randomIndex+1&&newsList.length-1==index}}">
+            <ad unitId="{{adInfo.informationListAdId}}" wx:if="{{adInfo.informationListAdOpen==1&&adInfo.informationListAdId!=''}}"></ad>
+        </block>
+    </block>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>努力加载中...</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&newsList.length>0}}">没有更多数据了</view>
+</view>
+<block wx:if="{{liststyle==5}}">
+    <view class="info-list">
+        <block wx:for="{{newsList}}" wx:for-item="news" wx:key="index">
+            <view bindtap="seeDetail" class="info-item border-b" data-id="{{news.id}}" data-index="{{index}}" data-title="{{news.title}}">
+                <view class="single-img flex-wrap" wx:if="{{news.videoUrl==''&&news.images.length<3}}">
+                    <view class="flex-con">
+                        <view class="title">
+                            <image class="charge-tag" src="/images/newsimg/icon_fufei.png" wx:if="{{news.price>0}}"></image>{{news.title}}</view>
+                        <view class="other-info">
+                            <view class="tag-box">
+                                <image mode="aspectFit" src="/images/newsimg/icon_yd.png"></image>
+                                <text>{{news.showNum}}</text>
+                            </view>
+                            <view class="tag-box">
+                                <image mode="aspectFit" src="/images/newsimg/icon_pl.png"></image>
+                                <text>{{news.commentNum}}</text>
+                            </view>
+                            <view class="tag-box">
+                                <image mode="aspectFit" src="/images/newsimg/icon_dzs.png"></image>
+                                <text>{{news.likeNum}}</text>
+                            </view>
+                            <view class="tag-box">
+                                <text class="time">{{news.time}}</text>
+                            </view>
+                        </view>
+                    </view>
+                    <view class="img-ele fade_in">
+                        <image class="img-ele fade_in" mode="aspectFill" src="{{news.images[0]}}"></image>
+                    </view>
+                </view>
+                <view class="three-img" wx:if="{{news.videoUrl==''&&news.images.length>=3}}">
+                    <view class="title">
+                        <image class="charge-tag" src="/images/newsimg/icon_fufei.png" wx:if="{{news.price>0}}"></image>{{news.title}}</view>
+                    <view class="img-list">
+                        <view class="img-ele fade_in" wx:if="{{index<3}}" wx:for="{{news.images}}" wx:for-item="img" wx:key="index">
+                            <image class="img-ele fade_in" mode="aspectFill" src="{{img}}"></image>
+                        </view>
+                    </view>
+                    <view class="other-info">
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_yd.png"></image>
+                            <text>{{news.showNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_pl.png"></image>
+                            <text>{{news.commentNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_dzs.png"></image>
+                            <text>{{news.likeNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <text class="time">{{news.time}}</text>
+                        </view>
+                    </view>
+                </view>
+                <view class="video-img" wx:if="{{news.videoUrl!=''}}">
+                    <view class="title">
+                        <image class="charge-tag" src="/images/newsimg/icon_fufei.png" wx:if="{{news.price>0}}"></image>{{news.title}}</view>
+                    <view class="video-box">
+                        <view class="play-btn">
+                            <image mode="aspectFit" src="/images/newsimg/icon_bf.png"></image>
+                        </view>
+                        <image class="img-ele fade_in" mode="aspectFill" src="{{news.images[0]}}"></image>
+                    </view>
+                    <view class="other-info">
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_yd.png"></image>
+                            <text>{{news.showNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_pl.png"></image>
+                            <text>{{news.commentNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <image mode="aspectFit" src="/images/newsimg/icon_dzs.png"></image>
+                            <text>{{news.likeNum}}</text>
+                        </view>
+                        <view class="tag-box">
+                            <text class="time">{{news.time}}</text>
+                        </view>
+                    </view>
+                </view>
+            </view>
+            <block wx:if="{{randomIndex==index&&newsList.length>=randomIndex+1||newsList.length<randomIndex+1&&newsList.length-1==index}}">
+                <ad unitId="{{adInfo.informationListAdId}}" wx:if="{{adInfo.informationListAdOpen==1&&adInfo.informationListAdId!=''}}"></ad>
+            </block>
+        </block>
+    </view>
+    <view class="loading-tip" wx:if="{{showLoading}}">
+        <view class="icon_load">
+            <view id="floatingBarsG">
+                <view class="blockG" id="rotateG_01"></view>
+                <view class="blockG" id="rotateG_02"></view>
+                <view class="blockG" id="rotateG_03"></view>
+                <view class="blockG" id="rotateG_04"></view>
+                <view class="blockG" id="rotateG_05"></view>
+                <view class="blockG" id="rotateG_06"></view>
+                <view class="blockG" id="rotateG_07"></view>
+                <view class="blockG" id="rotateG_08"></view>
+            </view>
+        </view>
+        <text>努力加载中...</text>
+    </view>
+    <view class="nomore-tip" wx:if="{{noMoretip&&newsList.length>0}}">没有更多数据了</view>
+</block>
+<view class="contact-wrap" style="background-color:{{navColor}};" wx:if="{{customerService==1}}">
+    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}"></kefu-info>
+    <image class="icon-kf" mode="aspectFit" src="/images/icon_kefu.png"></image>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

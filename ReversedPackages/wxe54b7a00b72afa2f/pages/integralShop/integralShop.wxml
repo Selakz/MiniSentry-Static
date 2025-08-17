@@ -1,0 +1,181 @@
+<fold-menu></fold-menu>
+<view class="main-content">
+    <view class="top-content">
+        <view bindtap="tointegralRules" class="point-btn point-rule">积分规则</view>
+        <view bindtap="toPointStrategy" class="point-btn gl-btn">积分攻略</view>
+        <view class="point-total">
+            <image class="bg fade_in" mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/integralImg/image_wdjf.png"></image>
+            <view class="point">
+                <view class="desc">我的积分</view>
+                <view class="num">{{shopInfo.points}}</view>
+            </view>
+            <view bindtap="{{signDay[1].isSign?'':'requestSignin'}}" class="sign-btn">{{signDay[1].isSign?'已签到':'签到'}}</view>
+        </view>
+        <view class="sign-day">您已连续签到<text>{{signInfo.total_days}}</text>天</view>
+        <view class="day-list flex-wrap">
+            <view class="day-item flex-con" wx:for="{{signDay}}" wx:for-item="day" wx:key="index">
+                <view class="day {{index==0&&day.isSign==0?'no':''}} {{index<2&&day.isSign==1?'yes':''}}"> +{{day.point}} <image class="icon" mode="aspectFit" src="/images/integralImg/icon_qiandao.png" wx:if="{{day.isSign}}"></image>
+                </view>
+                <view class="desc">{{day.day}}</view>
+            </view>
+        </view>
+    </view>
+    <view class="detail-change flex-wrap">
+        <view bindtap="tointegralDetails" class="item flex-con border-r">
+            <image class="icon" mode="aspectFit" src="/images/integralImg/icon_jfmx.png"></image>
+            <text>积分明细</text>
+        </view>
+        <view bindtap="toexchangeDetail" class="item flex-con">
+            <image class="icon" mode="aspectFit" src="/images/integralImg/icon_duihuan.png"></image>
+            <text>我的兑换</text>
+        </view>
+    </view>
+    <view class="part-content">
+        <view class="common-title">
+            <view class="title">积分活动</view>
+        </view>
+        <view class="activity-wrap flex-sp" wx:if="{{shopInfo.memberCardOpen==1||shopInfo.exchangeOpen==1}}">
+            <view bindtap="toLottery" class="activity-item {{shopInfo.memberCardOpen==1&&shopInfo.exchangeOpen==1?'':'style2'}}">
+                <image class="icon-left fade_in" mode="widthFix" src="/images/integralImg/image_bj.png"></image>
+                <image class="icon-right icon1 fade_in" mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/integralImg/image_choujiang.png"></image>
+                <view class="desc">积分抽奖</view>
+            </view>
+            <view bindtap="toexchangeVip" class="activity-item {{shopInfo.memberCardOpen==1&&shopInfo.exchangeOpen==1?'':'style2'}}" wx:if="{{shopInfo.memberCardOpen==1}}">
+                <image class="icon-left fade_in" mode="widthFix" src="/images/integralImg/image_hb.png"></image>
+                <image class="icon-right icon2 fade_in" mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/integralImg/image_huiyuan.png"></image>
+                <view class="desc">兑换会员</view>
+            </view>
+            <view bindtap="toexchangeYe" class="activity-item {{shopInfo.memberCardOpen==1&&shopInfo.exchangeOpen==1?'':'style2'}}" wx:if="{{shopInfo.exchangeOpen==1}}">
+                <image class="icon-left fade_in" mode="widthFix" src="/images/integralImg/image_yb.png"></image>
+                <image class="icon-right icon3 fade_in" mode="aspectFit" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/integralImg/image_yue.png"></image>
+                <view class="desc">兑换余额</view>
+            </view>
+        </view>
+        <view class="single-reward" wx:if="{{shopInfo.memberCardOpen==0&&shopInfo.exchangeOpen==0}}">
+            <image class="single-bg fade_in" mode="widthFix" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/integralImg/image_cj.png"></image>
+            <view bindtap="toLottery" class="con-wrap flex-wrap">
+                <view class="con-box">
+                    <view class="title">积分抽奖</view>
+                    <view class="desc">好礼拿不停</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <ad unitId="{{adInfo.pointGoodsAdId}}" wx:if="{{adInfo.pointGoodsAdOpen==1&&adInfo.pointGoodsAdId!=''}}"></ad>
+    <view class="part-content">
+        <view class="common-title">
+            <view class="title">积分兑换</view>
+        </view>
+        <view class="show-tab flex-wrap" wx:if="{{shopInfo.goodsNum>0&&shopInfo.couponNum>0}}">
+            <view bindtap="toggleShow" class="tab-item flex-con {{curShow=='good'?'active':''}}" data-type="good">商品</view>
+            <view bindtap="toggleShow" class="tab-item flex-con {{curShow=='coupon'?'active':''}}" data-type="coupon">优惠券</view>
+        </view>
+        <view class="list-wrap" wx:if="{{shopInfo.goodsNum>0&&curShow=='good'}}">
+            <view bindtap="togoodDetail" class="good-item style{{shopInfo.styleType}} {{shopInfo.styleType==1?'flex-wrap border-b':''}}" data-id="{{good.id}}" wx:for="{{goodsList}}" wx:for-item="good" wx:key="index">
+                <view class="good-cover">
+                    <image class="fade_in" mode="aspectFill" src="{{good.cover}}"></image>
+                </view>
+                <view class="info-wrap {{shopInfo.styleType==1?'flex-con':''}}">
+                    <view class="title">{{good.name}}</view>
+                    <view class="price-btn flex-wrap">
+                        <view class="point-wrap flex-con flex-wrap">
+                            <view class="need-point">
+                                <image mode="aspectFit" src="/images/integralImg/icon_jifen.png"></image>
+                                <text>{{good.points}}</text>
+                            </view>
+                            <view class="price" wx:if="{{good.price>0}}">+{{good.price}}元</view>
+                        </view>
+                        <view class="change-btn gray-btn" wx:if="{{good.stock<=0}}">已售罄</view>
+                        <view class="change-btn" wx:if="{{good.stock>0}}">
+                            <image class="bg" src="/images/integralImg/image_anniu.png"></image>
+                            <view class="desc">立即兑换</view>
+                        </view>
+                    </view>
+                    <view class="sold-stock flex-wrap">
+                        <view class="sold flex-con">
+                            <block wx:if="{{good.soldShow==1}}">{{good.sold}}人已兑换</block>
+                        </view>
+                        <view class="stock" wx:if="{{good.stockShow==1}}">剩余{{good.stock}}份</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="list-wrap" wx:if="{{shopInfo.couponNum>0&&curShow=='coupon'}}">
+            <view bindtap="showCoupon" class="good-item coupon style{{shopInfo.styleType}} {{shopInfo.styleType==1?'flex-wrap border-b':''}}" data-coupon="{{good}}" data-index="{{index}}" data-isexchange="{{good.isExchange}}" data-remaincount="{{good.remainCount}}" wx:for="{{goodsList}}" wx:for-item="good" wx:key="index">
+                <view class="good-cover">
+                    <view class="coupon-wrap">
+                        <view class="coupon-val">￥<text>{{good.value}}</text>优惠券</view>
+                        <view class="coupon-desc">
+                            <block wx:if="{{good.limit>0}}">满{{good.limit}}减{{good.value}}</block>
+                            <block wx:else>无门槛优惠券</block>
+                        </view>
+                    </view>
+                </view>
+                <view class="info-wrap {{shopInfo.styleType==1?'flex-con':''}}">
+                    <view class="title">{{good.name}}</view>
+                    <view class="price-btn flex-wrap">
+                        <view class="point-wrap flex-con flex-wrap">
+                            <view class="need-point">
+                                <image mode="aspectFit" src="/images/integralImg/icon_jifen.png"></image>
+                                <text>{{good.points}}</text>
+                            </view>
+                            <view class="price" wx:if="{{good.price>0}}">+{{good.price}}元</view>
+                        </view>
+                        <view class="change-btn gray-btn" wx:if="{{good.remainCount<=0}}">已兑完</view>
+                        <view class="change-btn gray-btn" wx:if="{{good.isExchange==0}}">已兑换</view>
+                        <view class="change-btn" wx:elif="{{good.isExchange==1}}">
+                            <image class="bg" src="/images/integralImg/image_anniu.png"></image>
+                            <view class="desc">立即兑换</view>
+                        </view>
+                    </view>
+                    <view class="sold-stock flex-wrap">
+                        <view class="sold flex-con">
+                            <block wx:if="{{good.receiveLimit>0}}">每人限领{{good.receiveLimit}}份</block>
+                        </view>
+                        <view class="stock">剩余{{good.remainCount}}份</view>
+                    </view>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="no-data" style="padding:100rpx 0;" wx:if="{{goodsList.length<=0}}">
+    <image mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/zw_integral.png" style="width:200rpx;height:200rpx;"></image>
+    <text>暂无相关内容哦~</text>
+</view>
+<view class="loading-tip" wx:if="{{showLoading}}">
+    <view class="icon_load">
+        <view id="floatingBarsG">
+            <view class="blockG" id="rotateG_01"></view>
+            <view class="blockG" id="rotateG_02"></view>
+            <view class="blockG" id="rotateG_03"></view>
+            <view class="blockG" id="rotateG_04"></view>
+            <view class="blockG" id="rotateG_05"></view>
+            <view class="blockG" id="rotateG_06"></view>
+            <view class="blockG" id="rotateG_07"></view>
+            <view class="blockG" id="rotateG_08"></view>
+        </view>
+    </view>
+    <text>数据加载中...</text>
+</view>
+<view class="nomore-tip" wx:if="{{noMoretip&&goodsList.length>0}}">没有更多数据了</view>
+<view bindtap="hideCoupon" class="duihuan-modal-mask" wx:if="{{isShowcoupon}}"></view>
+<view class="duihuan-modal-con" wx:if="{{isShowcoupon}}">
+    <view bindtap="hideCoupon" class="close-btn">
+        <image src="/images/icon_chose_white.png"></image>
+    </view>
+    <view class="coupon-intro">
+        <view class="use-limit">{{couponInfo.limit==0?'无门槛使用':'满'+couponInfo.limit+'立减'+couponInfo.value+'元'}}</view>
+        <view class="coupon-val">￥<text>{{couponInfo.value}}</text>
+        </view>
+        <view class="limit-date">有效期：{{couponInfo.start}}~{{couponInfo.end}}</view>
+        <view class="share-btn">分享<button openType="share"></button>
+        </view>
+    </view>
+    <image class="dotted" src="/images/integralImg/img1.png"></image>
+    <view class="opera-area">
+        <view bindtap="confirmDuihuan" class="duihuan-btn">{{couponInfo.points}}积分兑换</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

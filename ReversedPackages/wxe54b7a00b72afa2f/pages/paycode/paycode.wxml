@@ -1,0 +1,18 @@
+<view class="collection-code">
+    <view class="logo_info">
+        <image mode="aspectFill" src="{{namelogo.logo}}"></image>
+        <text>{{namelogo.name}}</text>
+    </view>
+    <view class="code-box">
+        <view class="code-title">
+            <image mode="aspectFit" src="/images/icon_sk.png"></image>
+            <text>二维码收款</text>
+        </view>
+        <view class="code-con">
+            <text>扫小程序码向商家付钱</text>
+            <image class="code fade_in" mode="widthFix" src="{{codeImg}}" wx:if="{{codeImg}}"></image>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

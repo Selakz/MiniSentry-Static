@@ -1,0 +1,4 @@
+<view class="contact-btn" wx:if="{{kefuSetting.customerMobile==0||kefuSetting.customerMobile==1&&kefuSetting.contactPhone!=''}}">
+    <view bindtap="replyTip" class="contact-tip" data-tips="{{kefuSetting.tips}}" wx:if="{{kefuSetting.tipOpen==1}}"></view>
+    <button bindcontact="contactRecord" class="contact-btn" openType="contact" sendMessageImg="{{sendMessage&&sendMessage.img?sendMessage.img:''}}" sendMessagePath="{{sendMessage&&sendMessage.path?sendMessage.path:''}}" sendMessageTitle="{{sendMessage&&sendMessage.title?sendMessage.title:''}}" sessionFrom="{{sessionForm}}" showMessageCard="{{sendMessage?true:false}}" wx:else></button>
+</view>

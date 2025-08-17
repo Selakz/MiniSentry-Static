@@ -1,0 +1,43 @@
+<view class="teams-wrap">
+    <view class="goods-list">
+        <view class="good-item flex-wrap border-b">
+            <image class="img-ele" mode="aspectFill" src="{{evalOrder.goods.img}}"></image>
+            <view class="good-intro flex-con">
+                <view class="good-name">{{evalOrder.goods.title}}</view>
+                <view class="good-desc">{{evalOrder.goods.spec}}</view>
+                <view class="good-price">
+                    <view class="now-price">￥{{evalOrder.goods.total}}</view>
+                </view>
+            </view>
+        </view>
+    </view>
+    <view class="user-comment">
+        <view class="label-title">评论</view>
+        <view class="comment-txt">
+            <view class="short-tag">
+                <view bindtap="selectedLabel" class="tag-item" data-index="{{index}}" wx:for="{{evalOrder.label}}" wx:for-item="label" wx:key="index">
+                    <text>{{label}}</text>
+                </view>
+            </view>
+            <view class="input-area">
+                <textarea autoHeight bindinput="commentChange" maxlength="1000" placeholder="您的评价对我们非常重要" value="{{commentTxt}}"></textarea>
+            </view>
+            <view class="upload-box clearfix">
+                <view class="img-item" wx:for="{{picsShow}}" wx:for-item="evalimg" wx:key="index">
+                    <image catchtap="peiviewImg" data-curimg="{{evalimg}}" data-imgs="{{picsShow}}" data-index="{{index+1}}" data-src="{{evalimg}}" mode="aspectFill" src="{{evalimg}}"></image>
+                    <text bindtap="delUploadImg" class="del-img" data-index="{{index}}">×</text>
+                </view>
+                <view bindtap="chooseImage" class="img-item add-item" hidden="{{picsShow.length>=6}}">
+                    <image src="../../images/icon_camera.png"></image>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view class="bottom-zhanwei">
+    <view class="bottom-opera">
+        <view bindtap="submitEvaluate" class="appoint-btn" hoverClass="btn-hover">提交</view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

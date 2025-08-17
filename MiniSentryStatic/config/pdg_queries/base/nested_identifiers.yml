@@ -1,0 +1,9 @@
+# 找到某个节点下的所有Identifier节点
+
+main:
+  - qid: 1
+    loop: true
+    direction: CHILDREN
+
+  - qid: 2
+    name: Identifier

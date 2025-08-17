@@ -1,0 +1,111 @@
+<fold-menu></fold-menu>
+<view class="no-data" wx:if="{{formData.length<=0}}">
+    <image mode="aspectFit" src="/images/empty_img.png"></image>
+    <text>暂无表单数据哦~</text>
+</view>
+<view class="form-wrap" wx:if="{{formData.length>0}}">
+    <view class="form-list">
+        <view class="form-item {{item.type=='intro'||item.type=='submit'?'':'shadow'}}" wx:for="{{formData}}" wx:key="index">
+            <view class="single-input" wx:if="{{item.type=='input'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <input bindinput="dataChange" class="cus-input" data-id="{{item.id}}" placeholder="{{item.data.placeholder}}" type="text" value="{{item.value}}"></input>
+                </view>
+            </view>
+            <view class="mutli-input" wx:if="{{item.type=='textarea'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <textarea autoHeight bindinput="dataChange" class="cus-input" data-id="{{item.id}}" placeholder="{{item.data.placeholder}}" value="{{item.value}}"></textarea>
+                </view>
+            </view>
+            <view class="choose-addr" wx:if="{{item.type=='map'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <view bindtap="chooseLocation" class="addr-choose cus-input flex-wrap" data-id="{{item.id}}">
+                        <view class="flex-con">
+                            <view class="detail-addr {{item.valueShow?'':'gray'}}">{{item.valueShow?item.valueShow:item.data.placeholder}}</view>
+                        </view>
+                        <image class="icon_addr" mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_choose_addr.png"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="date-type" wx:if="{{item.type=='time'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <picker bindchange="dataChange" class="cus-input" data-id="{{item.id}}" mode="date">
+                        <view class="picker {{item.value?'':'gray'}}">{{item.value?item.value:'请选择日期'}}</view>
+                        <image class="icon_xiala" mode="aspectFit" src="/images/icon_xiala_more.png"></image>
+                    </picker>
+                </view>
+            </view>
+            <view class="img-upload" wx:if="{{item.type=='upload'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <view bindtap="chooseSingleImage" class="img-box" data-id="{{item.id}}">
+                        <image mode="aspectFill" src="{{item.img}}" wx:if="{{item.value!=''}}"></image>
+                        <image class="add-img" mode="aspectFit" src="/images/icon_upload_img.png" wx:if="{{item.value==''}}"></image>
+                    </view>
+                </view>
+            </view>
+            <view class="select-input" wx:if="{{item.type=='select'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <picker bindchange="dataChange" class="cus-input" data-id="{{item.id}}" mode="selector" range="{{item.data.options}}" rangeKey="title">
+                        <view class="picker {{item.value?'':'gray'}}">{{item.value?item.value:'请选择'}}</view>
+                        <image class="icon_xiala" mode="aspectFit" src="/images/icon_xiala_more.png"></image>
+                    </picker>
+                </view>
+            </view>
+            <view class="wxParse" wx:if="{{item.type=='intro'}}">
+                <view class="mask"></view>
+                <mp-html lazyLoad scrollTable selectable class="binttap-css" content="{{item.data.detail}}"></mp-html>
+            </view>
+            <view class="radio-input" wx:if="{{item.type=='radio'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <radio-group bindchange="dataChange" class="radio-group" data-id="{{item.id}}">
+                        <label class="radio" wx:for="{{item.data.options}}" wx:for-item="radio" wx:key="index">
+                            <radio value="{{radio.title}}"></radio> {{radio.title}} </label>
+                    </radio-group>
+                </view>
+            </view>
+            <view class="radio-input" wx:if="{{item.type=='checkbox'}}">
+                <view class="label-name">{{item.data.title}} <text wx:if="{{item.require=='true'}}">*</text>
+                </view>
+                <view class="input-box">
+                    <checkbox-group bindchange="dataChange" class="checkbox-group" data-id="{{item.id}}">
+                        <label class="checkbox" wx:for="{{item.data.options}}" wx:for-item="checkbox" wx:key="index">
+                            <checkbox value="{{checkbox.title}}"></checkbox> {{checkbox.title}} </label>
+                    </checkbox-group>
+                </view>
+            </view>
+            <view class="btn-type" wx:if="{{item.type=='submit'}}">
+                <view class="input-box">
+                    <button bindtap="submitData" type="primary">{{item.data.title}}</button>
+                </view>
+            </view>
+        </view>
+    </view>
+</view>
+<view bindtap="backsy" class="backsy" style="background-color:{{navColor}};">
+    <image mode="aspectFit" src="http://tiandiantong.oss-cn-beijing.aliyuncs.com/images/icon_index_white.png"></image>
+</view>
+<view class="get-userinfo-modal" wx:if="{{isShowsetting}}">
+    <view class="get-userinfo">
+        <view class="label-title">授权提示</view>
+        <view class="tipx-txt">小程序需要获取您的位置权限</view>
+        <view class="flex-wrap border-t" style="padding:10rpx 0;">
+            <view bindtap="hideSetting" class="btn flex-con border-r">取消</view>
+            <view bindtap="openSetting" class="btn flex-con confirm-btn">去设置</view>
+        </view>
+    </view>
+</view>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

@@ -1,0 +1,446 @@
+<kefu-replytip isShowkfreply="{{isShowkfreply}}" replyTips="{{replyTips}}"></kefu-replytip>
+<view class="custom-index-wrap" style="background-color:{{pagebgColor}};">
+    <block wx:for="{{componentData}}" wx:for-item="compon" wx:key="index">
+        <view class="slide-component" style="height:{{compon.style.height}};margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};padding-left:{{compon.style.paddingLeft}};padding-right:{{compon.style.paddingRight}};box-sizing:border-box;" wx:if="{{compon.type=='slide'&&compon.slideimgs.length>0}}">
+            <view bindtap="toWebview" class="icon-vr" data-cover="{{vrShareCover}}" data-title="{{vrShareTitle}}" data-vrurl="{{vrurl}}" wx:if="{{vrurl&&vrurl!=''}}">
+                <image mode="aspecFit" src="/images/icon_vr.png"></image>
+                <text>全景图</text>
+            </view>
+            <swiper autoplay="{{compon.autoplay}}" circular="true" duration="{{compon.duration}}" indicatorDots="{{true}}" indicatorActiveColor="{{compon.indicatorActiveColor}}" indicatorColor="{{compon.indicatorColor}}" interval="{{compon.interval}}">
+                <swiper-item bindtap="openFenleiLink" data-type="{{slideimg.type}}" data-url="{{slideimg.link}}" wx:for="{{compon.slideimgs}}" wx:for-item="slideimg" wx:key="index">
+                    <image class="slide-image" src="{{slideimg.img}}" style="border-radius:{{compon.borderRadius}};"></image>
+                    <navigator appId="{{slideimg.link}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{slideimg.type=='106'}}"></navigator>
+                    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{slideimg.type=='101'}}"></kefu-info>
+                </swiper-item>
+            </swiper>
+        </view>
+        <view class="video-component" style="height:{{compon.style.height}};margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};padding-left:{{compon.style.paddingLeft}};padding-right:{{compon.style.paddingRight}};" wx:if="{{compon.type=='video'&&compon.videosrc}}">
+            <video autoplay="{{compon.autoplay}}" objectFit="contain" poster="{{compon.videocover}}" src="{{compon.videosrc}}" style="height:{{compon.style.height}};" wx:if="{{compon.videosrc}}"></video>
+        </view>
+        <view class="fenlei-component" style="width:{{compon.style.width}};background-color:{{compon.style.backgroundColor}};color:{{compon.style.color}};font-size:{{compon.style.fontSize}};border-radius:{{compon.style.borderRadius}};margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='fenlei'}}">
+            <view class="style1 singleNum{{compon.navNumber}}" wx:if="{{compon.styleType==1}}">
+                <scroll-view scrollX class="{{compon.flitems.length<=compon.navNumber?'styleAver':''}}">
+                    <view bindtap="openFenleiLink" class="fl-item" data-menu-jump="{{item.bottom_menu_jump}}" data-type="{{item.link.type}}" data-url="{{item.link.url}}" wx:for="{{compon.flitems}}" wx:key="index">
+                        <image mode="aspectFill" src="{{item.icon}}" style="border-radius:{{compon.iconRadius}}"></image>
+                        <text style="font-size:{{compon.style.fontSize}};color:{{compon.style.color}};">{{item.name}}</text>
+                        <navigator appId="{{item.link.url}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.link.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.link.type=='101'}}"></kefu-info>
+                    </view>
+                </scroll-view>
+            </view>
+            <view class="style2 singleNum{{compon.navNumber}}" wx:if="{{compon.styleType==2}}">
+                <swiper autoplay="{{false}}" circular="{{false}}" class="{{compon.flPageitems[0].length<=compon.navNumber?'singleH':''}}" duration="600" indicatorDots="{{compon.flPageitems.length>1}}" indicatorActiveColor="{{compon.indicatorActiveColor}}" indicatorColor="{{compon.indicatorColor}}">
+                    <swiper-item wx:for="{{compon.flPageitems}}" wx:for-item="categoryitem" wx:key="index">
+                        <view class="fl-nav-wrap">
+                            <view bindtap="openFenleiLink" class="fl-nav-item" data-menu-jump="{{category.bottom_menu_jump}}" data-type="{{category.link.type}}" data-url="{{category.link.url}}" wx:for="{{categoryitem}}" wx:for-item="category" wx:key="index">
+                                <image mode="aspectFill" src="{{category.icon}}" style="border-radius:{{compon.iconRadius}}"></image>
+                                <text style="font-size:{{compon.style.fontSize}};color:{{compon.style.color}};">{{category.name}}</text>
+                                <navigator appId="{{category.link.url}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{category.link.type=='106'}}"></navigator>
+                                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{category.link.type=='101'}}"></kefu-info>
+                            </view>
+                        </view>
+                    </swiper-item>
+                </swiper>
+            </view>
+            <view class="style3" style="background-color:{{compon.style.backgroundColor}};" wx:if="{{compon.styleType==3}}">
+                <view bindtap="openFenleiLink" class="fl-item flex-wrap" data-type="{{item.link.type}}" data-url="{{item.link.url}}" wx:for="{{compon.flitems}}" wx:key="index">
+                    <navigator appId="{{item.link.url}}" class="kefu-btn" openType="navigate" target="miniProgram" wx:if="{{item.link.type=='106'}}"></navigator>
+                    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{item.link.type=='101'}}"></kefu-info>
+                    <image mode="aspectFill" src="{{item.icon}}" style="border-radius:{{compon.iconRadius}}"></image>
+                    <view class="item-intro flex-con">
+                        <text class="name" style="font-size:{{compon.style.fontSize}};color:{{compon.style.color}};">{{item.name}}</text>
+                        <text class="brief" style="color:{{compon.style.briefColor}};">{{item.brief}}</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="search-component" wx:if="{{compon.type=='search'}}">
+            <view class="search-wrap" style="background-color:{{compon.searchArea.backgroundColor}};padding-top:{{compon.searchArea.paddingTop}};padding-bottom:{{compon.searchArea.paddingBottom}};margin-top:{{compon.searchArea.marginTop}};margin-bottom:{{compon.searchArea.marginBottom}};">
+                <view bindtap="toSearchpage" class="search-con" style="height:{{compon.style.height}};line-height:{{compon.style.height}};width:{{compon.style.width}};font-size:{{compon.style.fontSize}};background-color:{{compon.style.backgroundColor}};border-radius:{{compon.style.borderRadius}};color:{{compon.style.color}};border-color:{{compon.style.borderColor}};">
+                    <text>{{compon.placeHolder}}</text>
+                    <image class="icon-search" mode="aspectFit" src="/images/customIcon/icon_search_black.png" wx:if="{{compon.searchiconColor=='black'}}"></image>
+                    <image class="icon-search" mode="aspectFit" src="/images/customIcon/icon_search_white.png" wx:if="{{compon.searchiconColor=='white'}}"></image>
+                </view>
+            </view>
+        </view>
+        <view class="address-component" wx:if="{{compon.type=='address'}}">
+            <view class="style1" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};color:{{compon.style.color}};font-size:{{compon.style.fontSize}};" wx:if="{{compon.addressStyle==1}}">
+                <view bindtap="openMap" class="address-wrap flex-wrap" data-address="{{compon.address.addr}}" data-lat="{{compon.address.latitude}}" data-lng="{{compon.address.longitude}}" data-name="{{compon.companyName}}">
+                    <image class="icon_addr" mode="aspectFit" src="/images/customIcon/icon_position.png"></image>
+                    <view class="flex-con">
+                        <view class="address-detail">{{compon.address.addr}}</view>
+                    </view>
+                    <image class="icon_enter" mode="aspectFit" src="/images/customIcon/icon_addr_jt.png"></image>
+                </view>
+            </view>
+            <view class="style2" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};color:{{compon.style.color}};font-size:{{compon.style.fontSize}};" wx:if="{{compon.addressStyle==2}}">
+                <view class="item-box flex-wrap">
+                    <image class="icon_addr" mode="aspectFit" src="/images/customIcon/icon_time.png"></image>
+                    <view class="flex-con">
+                        <view class="address-detail">{{compon.businessTime}}</view>
+                    </view>
+                </view>
+                <view bindtap="openFenleiLink" class="item-box flex-wrap" data-mobile="{{compon.mobile}}" data-type="102">
+                    <image class="icon_addr" mode="aspectFit" src="/images/customIcon/icon_tel1.png"></image>
+                    <view class="flex-con">
+                        <view class="address-detail">{{compon.mobile}}</view>
+                    </view>
+                    <image class="icon_enter" mode="aspectFit" src="/images/customIcon/icon_addr_jt.png"></image>
+                </view>
+                <view bindtap="openMap" class="item-box flex-wrap" data-address="{{compon.address.addr}}" data-lat="{{compon.address.latitude}}" data-lng="{{compon.address.longitude}}" data-name="{{compon.companyName}}">
+                    <image class="icon_addr" mode="aspectFit" src="/images/customIcon/icon_position1.png"></image>
+                    <view class="flex-con">
+                        <view class="address-detail">{{compon.address.addr}}</view>
+                    </view>
+                    <image class="icon_enter" mode="aspectFit" src="/images/customIcon/icon_addr_jt.png"></image>
+                </view>
+            </view>
+            <view class="style3" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.addressStyle==3}}">
+                <view class="shop-address-wrap">
+                    <view class="shop-info flex-wrap">
+                        <image class="shop-logo" mode="aspectFill" src="{{compon.companyLogo}}"></image>
+                        <view class="flex-con">
+                            <view class="shop-name">
+                                <text class="name">{{compon.companyName}}</text>
+                                <view class="tel-kefu">
+                                    <image bindtap="openMap" class="icon_tel" data-address="{{compon.address.addr}}" data-lat="{{compon.address.latitude}}" data-lng="{{compon.address.longitude}}" data-name="{{compon.companyName}}" mode="aspectFit" src="/images/customIcon/icon_dh.png"></image>
+                                    <image bindtap="openFenleiLink" class="icon_tel" data-mobile="{{compon.mobile}}" data-type="102" mode="aspectFit" src="/images/customIcon/icon_tel.png"></image>
+                                    <view class="kefu">
+                                        <image class="icon_tel" mode="aspectFit" src="/images/customIcon/icon_wechat.png"></image>
+                                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}"></kefu-info>
+                                    </view>
+                                </view>
+                            </view>
+                            <view bindtap="openMap" class="shop-address flex-wrap" data-address="{{compon.address.addr}}" data-lat="{{compon.address.latitude}}" data-lng="{{compon.address.longitude}}" data-name="{{compon.companyName}}">
+                                <image class="icon_addr" mode="aspectFit" src="/images/customIcon/icon_position.png"></image>
+                                <view class="flex-con">
+                                    <view class="address-detail">{{compon.address.addr}}</view>
+                                </view>
+                                <image class="icon_enter" mode="aspectFit" src="/images/customIcon/icon_addr_jt.png"></image>
+                            </view>
+                        </view>
+                    </view>
+                    <view bindtap="toInfoDetail" class="shop-brief" data-id="{{compon.companyLink}}"> {{compon.companyBrief}} <text>查看全部</text>
+                    </view>
+                </view>
+            </view>
+        </view>
+        <view class="notice-component" style="color:{{compon.style.color}};background-color:{{compon.style.backgroundColor}};font-size:{{compon.style.fontSize}};margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='notice'}}">
+            <view class="notice-wrap flex-wrap">
+                <view bindtap="toInformation" class="tt-title" style="color:{{compon.titleColor}}">{{compon.titleTxt}}</view>
+                <view class="beauty-toutiao flex-con">
+                    <swiper autoplay="true" circular="true" duration="600" interval="4000" vertical="true">
+                        <swiper-item wx:for="{{compon.noticeTxtPage}}" wx:for-item="noticeitem" wx:key="index">
+                            <view bindtap="toInfoDetail" class="toutiao-item" data-id="{{item.link}}" style="font-size:{{compon.style.fontSize}};" wx:for="{{noticeitem}}" wx:key="index">{{item.text}}</view>
+                        </swiper-item>
+                    </swiper>
+                </view>
+            </view>
+        </view>
+        <view class="title-component" style="color:{{compon.style.color}};background-color:{{compon.style.backgroundColor}};text-align:{{compon.style.textAlign}};font-size:{{compon.style.fontSize}};padding-top:{{compon.style.paddingTop}};padding-bottom:{{compon.style.paddingBottom}};margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='title'}}">
+            <image class="title-bg" src="{{compon.titleBg}}" wx:if="{{compon.titleStyle==5}}"></image>
+            <view class="title-label style{{compon.titleStyle}}">
+                <view class="title-txt {{compon.isBold?'bold':''}}">
+                    <text class="name" style="font-size:{{compon.style.fontSize}};">{{compon.titleTxt}}</text>
+                    <text class="line" style="background-color:{{compon.lineColor}};" wx:if="{{compon.titleStyle!=5&&compon.titleStyle!=1}}"></text>
+                </view>
+            </view>
+        </view>
+        <view class="image-component" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};padding-top:{{compon.style.paddingTop}};padding-bottom:{{compon.style.paddingBottom}};padding-left:{{compon.style.paddingLeft}};background-color:{{compon.style.backgroundColor}};text-align:{{compon.style.textAlign}};" wx:if="{{compon.type=='image'}}">
+            <view bindtap="openFenleiLink" class="img-box" data-type="{{compon.link.type}}" data-url="{{compon.link.url}}" style="width:{{compon.imageStyle.width}};height:{{compon.imageStyle.height}};">
+                <image class="{{compon.imageLocation}}" src="{{compon.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}};"></image>
+                <navigator appId="{{compon.link.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link.type=='106'}}"></navigator>
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link.type=='101'}}"></kefu-info>
+            </view>
+        </view>
+        <view class="button-component" style="padding-top:{{compon.style.paddingTop}};padding-bottom:{{compon.style.paddingBottom}};text-align:{{compon.style.textAlign}}" wx:if="{{compon.type=='button'}}">
+            <view bindtap="openFenleiLink" class="cus-btn" data-type="{{compon.link.type}}" data-url="{{compon.link.url}}" hoverClass="btn-hover" style="width:{{compon.buttonStyle.width}};height:{{compon.buttonStyle.height}};line-height:{{compon.buttonStyle.lineHeight}};color:{{compon.buttonStyle.color}};background-color:{{compon.buttonStyle.backgroundColor}};font-size:{{compon.buttonStyle.fontSize}};border-color:{{compon.buttonStyle.borderColor}};border-radius:{{compon.buttonStyle.borderRadius}};">{{compon.btntxt}} <navigator appId="{{compon.link.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link.type=='106'}}"></navigator>
+                <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link.type=='101'}}"></kefu-info>
+            </view>
+        </view>
+        <view class="space-component" style="margin-top:{{compon.style.marginTop}};padding-left:{{compon.style.paddingLeft}};" wx:if="{{compon.type=='space'}}">
+            <text class="space {{compon.style.textAlign}}" style="border-top-width:{{compon.spaceStyle.borderTopWidth}};border-top-style:{{compon.spaceStyle.borderTopStyle}};border-top-color:{{compon.spaceStyle.borderTopColor}};width:{{compon.spaceStyle.width}};" wx:if="{{compon.type=='space'}}"></text>
+        </view>
+        <view class="ad-component" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='advertisement'}}">
+            <ad unitId="{{compon.unitId}}" wx:if="{{compon.unitId}}"></ad>
+        </view>
+        <view class="goods-component" wx:if="{{compon.type=='goodlist'&&compon.goodsData.length>0}}">
+            <scroll-view class="goods-list style{{compon.goodStyle}}" scrollX="{{compon.goodStyle==4}}" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};">
+                <view bindtap="goodDetail" class="good-item {{compon.goodStyle!=2?'border-b':''}}" data-id="{{good.id}}" data-independent="{{good.independent}}" wx:for="{{compon.goodsData}}" wx:for-item="good" wx:key="index">
+                    <view class="good-item-con">
+                        <view class="good-image">
+                            <image class="img" mode="aspectFill" src="{{good.cover}}"></image>
+                            <text class="good-img-label" style="background:{{themeColor1?themeColor1:'#F94700'}};" wx:if="{{good.listLabel}}">{{good.listLabel}}</text>
+                            <view class="no-good" wx:if="{{good.stock<=0&&compon.independent==1}}">售罄</view>
+                        </view>
+                        <view class="good-intro">
+                            <view stylesheet class="good-title" style="color:{{compon.titleStyle.color}};font-size:{{compon.titleStyle.fontSize}};">{{good.name}}</view>
+                            <view class="good-brief" wx:if="{{compon.goodStyle==2}}">{{good.brief}}</view>
+                            <view class="good-price">
+                                <view class="now-price {{compon.priceBold?'bold':''}}" style="color:{{compon.priceStyle.color}};">￥ <text class="text" style="font-size:{{compon.priceStyle.fontSize}};">{{good.price}}</text>
+                                    <text class="good-oriPrice">{{good.oriPrice>0?'￥'+good.oriPrice:''}}</text>
+                                </view>
+                                <text class="sold-num" wx:if="{{compon.isShowsold}}">销量：{{good.sold}}</text>
+                            </view>
+                            <view class="appoint-btn" style="background-color:{{compon.priceStyle.color?compon.priceStyle.color:'#f00'}};">{{compon.independent==0?'预约':'查看'}}</view>
+                        </view>
+                    </view>
+                </view>
+                <view class="good-item border-b" style="width:auto;" wx:if="{{compon.goodStyle==4&&compon.isShowmore}}">
+                    <view class="good-item-con">
+                        <view bindtap="openFenleiLink" class="single-more" data-type="" data-url="{{compon.goodsLink}}" style="height:320rpx;background-color:#fff;">
+                            <text class="text">查看更多</text>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view style="padding-bottom:18rpx;" wx:if="{{compon.goodStyle!=4&&compon.isShowmore}}">
+                <view bindtap="openFenleiLink" class="see-more {{compon.goodStyle==1?'morestyle1':''}}" data-id="{{compon.goodSource}}" data-title="{{compon.sourceName}}" data-type="" data-url="{{compon.goodsLink}}">查看全部商品</view>
+            </view>
+        </view>
+        <view class="pictxt-component" wx:if="{{compon.type=='pictxt'}}">
+            <scroll-view class="pic-list style{{compon.picStyle}} imgnum{{compon.singleImgNum}}" scrollX="{{compon.picStyle==1}}" style="margin-top:{{compon.style.marginTop}};text-align:{{compon.style.textAlign}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='pictxt'}}">
+                <view bindtap="openFenleiLink" class="pic-item border-b" data-type="{{pic.link.type}}" data-url="{{pic.link.url}}" wx:for="{{compon.picData}}" wx:for-item="pic" wx:key="index">
+                    <view class="pic-item-con">
+                        <view class="img-box">
+                            <image mode="aspectFill" src="{{pic.cover}}" style="height:{{compon.imageStyle.height}};border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        </view>
+                        <view class="pic-intro style{{compon.titleStyle}}" wx:if="{{compon.titleStyle!=3}}">
+                            <view class="pic-title" style="color:{{compon.titleCss.color}};font-size:{{compon.titleCss.fontSize}};line-height:{{compon.titleCss.lineHeight}};">{{pic.title}}</view>
+                            <view class="pic-brief" style="color:{{compon.briefFontcolor}};" wx:if="{{compon.picStyle==1&&compon.titleStyle==2&&compon.isShowbrief||compon.picStyle==2&&compon.isShowbrief}}">{{pic.brief}}</view>
+                        </view>
+                    </view>
+                    <navigator appId="{{pic.link.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{pic.link.type=='106'}}"></navigator>
+                    <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{pic.link.type=='101'}}"></kefu-info>
+                </view>
+            </scroll-view>
+        </view>
+        <view class="coupon-component" wx:if="{{compon.type=='coupon'&&compon.couponData.length>0}}">
+            <view class="new-coupon-wrap" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};padding-top:{{compon.style.paddingTop}};padding-bottom:{{compon.style.paddingBottom}};">
+                <scroll-view scrollX class="scroll-view {{compon.couponData.length==1?'style1':''}} {{compon.couponData.length==2?'style2':''}} {{compon.couponData.length>2?'style3':''}}">
+                    <view class="coupon-item" wx:for="{{compon.couponData}}" wx:for-item="coupon" wx:key="index">
+                        <image class="coupon_bg fade_in" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/image_youhuijuan.png" wx:if="{{compon.couponData.length>1}}"></image>
+                        <image class="coupon_bg fade_in" src="https://tiandiantong.oss-cn-beijing.aliyuncs.com/images/couponimg/image_bj.png" wx:if="{{compon.couponData.length==1}}"></image>
+                        <view class="coupon-info" wx:if="{{compon.couponData.length>1}}">
+                            <view class="coupon-title">
+                                <view class="title">
+                                    <text>{{coupon.name}}</text>
+                                </view>
+                            </view>
+                            <view class="info-wrap flex-wrap">
+                                <view class="flex-con flex-wrap">
+                                    <view class="left-info flex-con">
+                                        <view class="money">￥<text>{{coupon.value}}</text>
+                                        </view>
+                                        <text class="limit-use">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'减'+coupon.value}}</text>
+                                    </view>
+                                    <view class="right-info">
+                                        <view class="desc">优惠券</view>
+                                        <view bindtap="getCoupon" class="coupon-btn" data-id="{{coupon.id}}" wx:if="{{coupon.needShare==0}}">{{coupon.hadReceive==1?'已':'立即'}}领取</view>
+                                        <view class="coupon-btn" wx:if="{{coupon.needShare==1}}">分享领<button bindtap="shareGet" data-id="{{coupon.id}}" data-index1="{{componIndex}}" data-index2="{{index}}" openType="share"></button>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                        <view class="coupon-info" wx:if="{{compon.couponData.length==1}}">
+                            <view class="info-wrap flex-wrap">
+                                <view class="flex-con flex-wrap">
+                                    <view class="left-info flex-wrap">
+                                        <view class="money">￥<text>{{coupon.value}}</text>
+                                        </view>
+                                    </view>
+                                    <view class="right-info flex-con">
+                                        <view class="coupon-title">
+                                            <view class="title">
+                                                <text>{{coupon.name}}</text>
+                                            </view>
+                                        </view>
+                                        <view class="con-wrap flex-wrap">
+                                            <view class="desc-con flex-con">
+                                                <view class="desc">优惠券</view>
+                                                <text class="limit-use">{{coupon.limit==0?'无使用限制':'满'+coupon.limit+'减'+coupon.value}}</text>
+                                            </view>
+                                            <view bindtap="getCoupon" class="coupon-btn" data-id="{{coupon.id}}" wx:if="{{coupon.needShare==0}}">{{coupon.hadReceive==1?'已经':'立即'}}领取</view>
+                                            <view class="coupon-btn" wx:if="{{coupon.needShare==1}}">分享领<button bindtap="shareGet" data-id="{{coupon.id}}" data-index1="{{componIndex}}" data-index2="{{index}}" openType="share"></button>
+                                            </view>
+                                        </view>
+                                    </view>
+                                </view>
+                            </view>
+                        </view>
+                    </view>
+                </scroll-view>
+            </view>
+        </view>
+        <view class="window-component" wx:if="{{compon.type=='window'}}">
+            <view class="window-wrap style{{compon.windowStyle}}" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};padding-top:{{compon.style.paddingTop}};padding-bottom:{{compon.style.paddingBottom}};padding-left:{{compon.style.paddingLeft}};padding-right:{{compon.style.paddingRight}};height:{{compon.style.height}};background-color:{{compon.style.backgroundColor}};">
+                <block wx:if="{{compon.windowStyle==1}}">
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link1.type}}" data-url="{{compon.link1.url}}" src="{{compon.link1.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link1.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link1.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link1.type=='101'}}"></kefu-info>
+                    </view>
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link2.type}}" data-url="{{compon.link2.url}}" src="{{compon.link2.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link2.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link2.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link2.type=='101'}}"></kefu-info>
+                    </view>
+                </block>
+                <block wx:if="{{compon.windowStyle==2}}">
+                    <view class="left-window">
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link1.type}}" data-url="{{compon.link1.url}}" src="{{compon.link1.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link1.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link1.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link1.type=='101'}}"></kefu-info>
+                        </view>
+                    </view>
+                    <view class="right-window">
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link2.type}}" data-url="{{compon.link2.url}}" src="{{compon.link2.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link2.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link2.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link2.type=='101'}}"></kefu-info>
+                        </view>
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link3.type}}" data-url="{{compon.link3.url}}" src="{{compon.link3.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link3.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link3.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link3.type=='101'}}"></kefu-info>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{compon.windowStyle==3}}">
+                    <view class="left-window">
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link1.type}}" data-url="{{compon.link1.url}}" src="{{compon.link1.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link1.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link1.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link1.type=='101'}}"></kefu-info>
+                        </view>
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link3.type}}" data-url="{{compon.link3.url}}" src="{{compon.link3.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link3.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link3.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link3.type=='101'}}"></kefu-info>
+                        </view>
+                    </view>
+                    <view class="right-window">
+                        <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                            <image bindtap="openFenleiLink" data-type="{{compon.link2.type}}" data-url="{{compon.link2.url}}" src="{{compon.link2.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                            <navigator appId="{{compon.link2.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link2.type=='106'}}"></navigator>
+                            <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link2.type=='101'}}"></kefu-info>
+                        </view>
+                    </view>
+                </block>
+                <block wx:if="{{compon.windowStyle==4||compon.windowStyle==5}}">
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link1.type}}" data-url="{{compon.link1.url}}" mode="aspectFill" src="{{compon.link1.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link1.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link1.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link1.type=='101'}}"></kefu-info>
+                    </view>
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link2.type}}" data-url="{{compon.link2.url}}" mode="aspectFill" src="{{compon.link2.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link2.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link2.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link2.type=='101'}}"></kefu-info>
+                    </view>
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link3.type}}" data-url="{{compon.link3.url}}" mode="aspectFill" src="{{compon.link3.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link3.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link3.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link3.type=='101'}}"></kefu-info>
+                    </view>
+                    <view class="window-item" style="padding:{{compon.imageStyle.padding}}" wx:if="{{compon.windowStyle==5}}">
+                        <image bindtap="openFenleiLink" data-type="{{compon.link4.type}}" data-url="{{compon.link4.url}}" mode="aspectFill" src="{{compon.link4.imageUrl}}" style="border-radius:{{compon.imageStyle.borderRadius}}"></image>
+                        <navigator appId="{{compon.link4.url}}" class="applet-jump" openType="navigate" target="miniProgram" wx:if="{{compon.link4.type=='106'}}"></navigator>
+                        <kefu-info bindgetreply="getreplyData" kefuSetting="{{kefuSetting}}" wx:if="{{compon.link4.type=='101'}}"></kefu-info>
+                    </view>
+                </block>
+            </view>
+        </view>
+        <view class="goods-component group-component" wx:if="{{compon.type=='group'}}">
+            <scroll-view class="goods-list style{{compon.goodStyle}}" scrollX="{{compon.goodStyle==4}}" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};">
+                <view bindtap="groupDetail" class="good-item {{compon.goodStyle!=2?'border-b':''}}" data-id="{{good.id}}" data-status="{{good.status}}" wx:for="{{compon.goodsData}}" wx:for-item="good" wx:key="index">
+                    <view class="good-item-con">
+                        <view class="good-image">
+                            <image class="img" mode="aspectFill" src="{{good.gcover}}"></image>
+                        </view>
+                        <view class="good-intro">
+                            <view stylesheet class="good-title" style="color:{{compon.titleStyle.color}};font-size:{{compon.titleStyle.fontSize}};">{{good.name}}</view>
+                            <view class="good-brief" wx:if="{{compon.goodStyle==2}}">{{good.hadTotal}}人已团</view>
+                            <view class="good-price">
+                                <view class="now-price {{compon.priceBold?'bold':''}}" style="color:{{compon.priceStyle.color}};">￥<text style="font-size:{{compon.priceStyle.fontSize}};">{{good.gprice}}</text>
+                                </view>
+                            </view>
+                            <view class="add-cart end" wx:if="{{good.status==3}}">已结束</view>
+                            <view class="add-cart" style="background-color:{{compon.openBgcolor}}" wx:else>去开团</view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view style="padding-bottom:18rpx;" wx:if="{{compon.goodStyle!=4&&compon.isShowmore}}">
+                <view bindtap="groupIndex" class="see-more {{compon.goodStyle==1?'morestyle1':''}}" data-id="{{compon.goodSource}}" data-title="{{compon.sourceName}}">查看全部拼团</view>
+            </view>
+        </view>
+        <view class="goods-component seckill-component" wx:if="{{compon.type=='seckill'}}">
+            <scroll-view class="goods-list style{{compon.goodStyle}}" scrollX="{{compon.goodStyle==4}}" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};">
+                <view bindtap="goodDetail" class="good-item {{compon.goodStyle!=2?'border-b':''}}" data-id="{{good.id}}" data-independent="{{good.independent}}" wx:for="{{compon.goodsData}}" wx:for-item="good" wx:key="index">
+                    <view class="good-item-con">
+                        <view class="good-image">
+                            <image class="img" mode="aspectFill" src="{{good.cover}}"></image>
+                        </view>
+                        <view class="good-intro">
+                            <view stylesheet class="good-title" style="color:{{compon.titleStyle.color}};font-size:{{compon.titleStyle.fontSize}};">{{good.name}}</view>
+                            <view class="good-brief" wx:if="{{compon.goodStyle==2}}">{{good.brief}}</view>
+                            <view class="sold-percent flex-wrap">
+                                <view class="flex-con">
+                                    <view class="start-time" wx:if="{{good.seckill==2}}">{{good.limitStartTime}}开始</view>
+                                    <view class="percent-show" wx:else>
+                                        <text class="percent-progress" style="width:{{good.limitHadSale}}"></text>
+                                        <text class="percent-number">{{good.limitHadSale}}</text>
+                                    </view>
+                                </view>
+                            </view>
+                            <view class="good-price">
+                                <view class="now-price {{compon.priceBold?'bold':''}}" style="color:{{compon.priceStyle.color}};">￥<text style="font-size:{{compon.priceStyle.fontSize}};">{{good.limitPrice}}</text>
+                                </view>
+                            </view>
+                            <view class="add-cart" style="background-color:#4bb036;" wx:if="{{good.seckill==2}}">即将开始</view>
+                            <view class="add-cart" style="background-color:{{compon.openBgcolor}}" wx:if="{{good.seckill==1}}">马上抢</view>
+                            <view class="add-cart" style="background-color:#ffcccc;" wx:if="{{good.seckill==0}}">已结束</view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view style="padding-bottom:18rpx;" wx:if="{{compon.goodStyle!=4&&compon.isShowmore}}">
+                <view bindtap="seckillIndex" class="see-more {{compon.goodStyle==1?'morestyle1':''}}" data-id="{{compon.goodSource}}" data-title="{{compon.sourceName}}">查看全部秒杀</view>
+            </view>
+        </view>
+        <view class="goods-component bargain-component" wx:if="{{compon.type=='bargain'}}">
+            <scroll-view class="goods-list style{{compon.goodStyle}}" scrollX="{{compon.goodStyle==4}}" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};">
+                <view bindtap="bargainDetail" class="good-item {{compon.goodStyle!=2?'border-b':''}}" data-id="{{good.id}}" wx:for="{{compon.goodsData}}" wx:for-item="good" wx:key="index">
+                    <view class="good-item-con">
+                        <view class="good-image">
+                            <image class="img" mode="aspectFill" src="{{good.cover}}"></image>
+                        </view>
+                        <view class="good-intro">
+                            <view stylesheet class="good-title" style="color:{{compon.titleStyle.color}};font-size:{{compon.titleStyle.fontSize}};">{{good.name}}</view>
+                            <view class="good-brief" wx:if="{{compon.goodStyle==2}}">{{good.brief}}</view>
+                            <view class="good-brief" wx:if="{{compon.goodStyle==2}}">{{good.sold}}人已砍</view>
+                            <view class="good-price">
+                                <view class="now-price {{compon.priceBold?'bold':''}}" style="color:{{compon.priceStyle.color}};">￥<text style="font-size:{{compon.priceStyle.fontSize}};">{{good.minPrice}}</text>
+                                </view>
+                            </view>
+                            <view class="add-cart end" wx:if="{{good.status==2}}">已结束</view>
+                            <view class="add-cart" style="background-color:{{compon.openBgcolor}}" wx:else>去砍价</view>
+                        </view>
+                    </view>
+                </view>
+            </scroll-view>
+            <view style="padding-bottom:18rpx;" wx:if="{{compon.goodStyle!=4&&compon.isShowmore}}">
+                <view bindtap="bargainIndex" class="see-more {{compon.goodStyle==1?'morestyle1':''}}" data-id="{{compon.goodSource}}" data-title="{{compon.sourceName}}">查看全部砍价</view>
+            </view>
+        </view>
+        <view class="liver-component" style="margin-top:{{compon.style.marginTop}};margin-bottom:{{compon.style.marginBottom}};" wx:if="{{compon.type=='live'}}">
+            <live-components componentInfo="{{compon}}"></live-components>
+        </view>
+    </block>
+</view>
+<buy-modal curGoodinfo="{{curGoodinfo}}"></buy-modal>
+<view class="error-tip fade_in" wx:if="{{errorTip.isShow}}"> {{errorTip.text}}
+</view>

@@ -1,0 +1,1 @@
+button.btn{border:0;border-radius:0;display:inline;line-height:1.5;margin:0;padding:0;position:static;text-align:left;white-space:normal;word-break:break-all}button.btn::after{background-color:transparent;content:"";display:none;height:0;transform:scale(1);width:0}
